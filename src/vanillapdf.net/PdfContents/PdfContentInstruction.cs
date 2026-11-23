@@ -25,7 +25,7 @@ namespace vanillapdf.net.PdfContents
         {
             UInt32 result = NativeMethods.ContentInstruction_GetInstructionType(InstructionHandle, out PdfContentInstructionType data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetErrorException(result);
             }
 
             return EnumUtil<PdfContentInstructionType>.CheckedCast(data);

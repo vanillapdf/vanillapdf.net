@@ -24,7 +24,7 @@ namespace vanillapdf.net.PdfUtils
         {
             UInt32 result = NativeMethods.SignatureVerificationSettings_Create(out var handle);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new SignatureVerificationSettings(handle);
@@ -46,7 +46,7 @@ namespace vanillapdf.net.PdfUtils
             {
                 UInt32 result = NativeMethods.SignatureVerificationSettings_GetSkipCertificateValidation(Handle, out var value);
                 if (result != PdfReturnValues.ERROR_SUCCESS) {
-                    throw PdfErrors.GetLastErrorException();
+                    throw PdfErrors.GetLastErrorException(result);
                 }
                 return value;
             }
@@ -54,7 +54,7 @@ namespace vanillapdf.net.PdfUtils
             {
                 UInt32 result = NativeMethods.SignatureVerificationSettings_SetSkipCertificateValidation(Handle, value);
                 if (result != PdfReturnValues.ERROR_SUCCESS) {
-                    throw PdfErrors.GetLastErrorException();
+                    throw PdfErrors.GetLastErrorException(result);
                 }
             }
         }
@@ -68,7 +68,7 @@ namespace vanillapdf.net.PdfUtils
             {
                 UInt32 result = NativeMethods.SignatureVerificationSettings_GetCheckSigningTimeFlag(Handle, out var value);
                 if (result != PdfReturnValues.ERROR_SUCCESS) {
-                    throw PdfErrors.GetLastErrorException();
+                    throw PdfErrors.GetLastErrorException(result);
                 }
                 return value;
             }
@@ -76,7 +76,7 @@ namespace vanillapdf.net.PdfUtils
             {
                 UInt32 result = NativeMethods.SignatureVerificationSettings_SetCheckSigningTimeFlag(Handle, value);
                 if (result != PdfReturnValues.ERROR_SUCCESS) {
-                    throw PdfErrors.GetLastErrorException();
+                    throw PdfErrors.GetLastErrorException(result);
                 }
             }
         }
@@ -90,7 +90,7 @@ namespace vanillapdf.net.PdfUtils
             {
                 UInt32 result = NativeMethods.SignatureVerificationSettings_GetAllowWeakAlgorithmsFlag(Handle, out var value);
                 if (result != PdfReturnValues.ERROR_SUCCESS) {
-                    throw PdfErrors.GetLastErrorException();
+                    throw PdfErrors.GetLastErrorException(result);
                 }
                 return value;
             }
@@ -98,7 +98,7 @@ namespace vanillapdf.net.PdfUtils
             {
                 UInt32 result = NativeMethods.SignatureVerificationSettings_SetAllowWeakAlgorithmsFlag(Handle, value);
                 if (result != PdfReturnValues.ERROR_SUCCESS) {
-                    throw PdfErrors.GetLastErrorException();
+                    throw PdfErrors.GetLastErrorException(result);
                 }
             }
         }

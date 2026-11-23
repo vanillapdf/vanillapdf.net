@@ -53,7 +53,7 @@ namespace vanillapdf.net.PdfContents
         {
             UInt32 result = NativeMethods.BaseFontRange_Create(out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfBaseFontRange(data);
@@ -63,7 +63,7 @@ namespace vanillapdf.net.PdfContents
         {
             UInt32 result = NativeMethods.BaseFontRange_GetRangeLow(Handle, out var value);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfHexadecimalStringObject(value);
@@ -73,7 +73,7 @@ namespace vanillapdf.net.PdfContents
         {
             UInt32 result = NativeMethods.BaseFontRange_SetRangeLow(Handle, value.Handle);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
         }
 
@@ -81,7 +81,7 @@ namespace vanillapdf.net.PdfContents
         {
             UInt32 result = NativeMethods.BaseFontRange_GetRangeHigh(Handle, out var value);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfHexadecimalStringObject(value);
@@ -91,7 +91,7 @@ namespace vanillapdf.net.PdfContents
         {
             UInt32 result = NativeMethods.BaseFontRange_SetRangeHigh(Handle, value.Handle);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
         }
 
@@ -99,7 +99,7 @@ namespace vanillapdf.net.PdfContents
         {
             UInt32 result = NativeMethods.BaseFontRange_GetDestination(Handle, out var value);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfObject(value);
@@ -109,7 +109,7 @@ namespace vanillapdf.net.PdfContents
         {
             UInt32 result = NativeMethods.BaseFontRange_SetDestination(Handle, value.ObjectHandle);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
         }
 
@@ -122,7 +122,7 @@ namespace vanillapdf.net.PdfContents
         {
             UInt32 result = NativeMethods.BaseFontRange_Contains(Handle, value.Handle, out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return data;
@@ -137,7 +137,7 @@ namespace vanillapdf.net.PdfContents
         {
             UInt32 result = NativeMethods.BaseFontRange_GetMappedValue(Handle, value.Handle, out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfBuffer(data);

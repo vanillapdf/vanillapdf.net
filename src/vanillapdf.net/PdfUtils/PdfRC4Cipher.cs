@@ -30,7 +30,7 @@ namespace vanillapdf.net.PdfUtils
         {
             UInt32 result = NativeMethods.RC4Cipher_CreateFromKey(key.Handle, out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfRC4Cipher(data);
@@ -45,7 +45,7 @@ namespace vanillapdf.net.PdfUtils
         {
             UInt32 result = NativeMethods.RC4Cipher_Process(Handle, data.Handle, out var output);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfBuffer(output);

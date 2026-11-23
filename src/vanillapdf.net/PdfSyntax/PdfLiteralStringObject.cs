@@ -25,7 +25,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             UInt32 result = NativeMethods.LiteralStringObject_Create(out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfLiteralStringObject(data);
@@ -40,7 +40,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             UInt32 result = NativeMethods.LiteralStringObject_CreateFromEncodedBuffer(value.Handle, out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfLiteralStringObject(data);
@@ -55,7 +55,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             UInt32 result = NativeMethods.LiteralStringObject_CreateFromEncodedString(value, out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfLiteralStringObject(data);
@@ -70,7 +70,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             UInt32 result = NativeMethods.LiteralStringObject_CreateFromDecodedBuffer(value.Handle, out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfLiteralStringObject(data);
@@ -85,7 +85,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             UInt32 result = NativeMethods.LiteralStringObject_CreateFromDecodedString(value, out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfLiteralStringObject(data);

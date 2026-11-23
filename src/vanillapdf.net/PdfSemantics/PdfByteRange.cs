@@ -35,7 +35,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.ByteRange_GetOffset(Handle, out PdfIntegerObjectSafeHandle data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
             return new PdfIntegerObject(data);
         }
@@ -44,7 +44,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.ByteRange_GetLength(Handle, out PdfIntegerObjectSafeHandle data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
             return new PdfIntegerObject(data);
         }

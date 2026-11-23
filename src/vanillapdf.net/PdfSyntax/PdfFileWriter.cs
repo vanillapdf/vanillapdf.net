@@ -25,7 +25,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             UInt32 result = NativeMethods.FileWriter_Create(out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfFileWriter(data);
@@ -40,7 +40,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             UInt32 result = NativeMethods.FileWriter_Write(Handle, source.Handle, destination.Handle);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
         }
 
@@ -53,7 +53,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             UInt32 result = NativeMethods.FileWriter_WriteIncremental(Handle, source.Handle, destination.Handle);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
         }
 
@@ -65,7 +65,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             UInt32 result = NativeMethods.FileWriter_Subscribe(Handle, observer.Handle);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
         }
 
@@ -77,7 +77,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             UInt32 result = NativeMethods.FileWriter_Unsubscribe(Handle, observer.Handle);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
         }
 

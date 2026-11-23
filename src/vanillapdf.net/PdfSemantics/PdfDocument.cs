@@ -28,7 +28,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.Document_Open(filename, out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfDocument(data);
@@ -44,7 +44,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.Document_OpenWithStrategy(filename, strategy, out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfDocument(data);
@@ -59,7 +59,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.Document_OpenFile(file.Handle, out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfDocument(data);
@@ -74,7 +74,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.Document_Create(filename, out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfDocument(data);
@@ -90,7 +90,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.Document_CreateWithStrategy(filename, strategy, out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfDocument(data);
@@ -105,7 +105,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.Document_CreateFile(file.Handle, out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfDocument(data);
@@ -119,7 +119,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.Document_AppendDocument(Handle, source.Handle);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
         }
 
@@ -131,7 +131,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.Document_GetCatalog(Handle, out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfCatalog(data);
@@ -145,7 +145,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.Document_Save(Handle, filename);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
         }
 
@@ -157,7 +157,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.Document_SaveFile(Handle, destination.Handle);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
         }
 
@@ -170,7 +170,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.Document_Sign(Handle, destination.Handle, settings.Handle);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
         }
 
@@ -193,7 +193,7 @@ namespace vanillapdf.net.PdfSemantics
 
             UInt32 result = NativeMethods.Document_SignField(Handle, destination.Handle, name, new UIntPtr((uint)name.Length), settings.Handle);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
         }
 
@@ -205,7 +205,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.Document_AddEncryption(Handle, settings.Handle);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
         }
 
@@ -216,7 +216,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.Document_RemoveEncryption(Handle);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
         }
 
@@ -228,7 +228,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.Document_GetDocumentInfo(Handle, out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfDocumentInfo(data);
@@ -249,7 +249,7 @@ namespace vanillapdf.net.PdfSemantics
 
             UInt32 result = NativeMethods.Document_SetDocumentInfo(Handle, documentInfo.Handle);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
         }
 

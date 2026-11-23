@@ -27,7 +27,7 @@ namespace vanillapdf.net.PdfContents
         {
             UInt32 result = NativeMethods.ContentObjectText_GetOperationsSize(Handle, out UIntPtr data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return data.ToUInt64();
@@ -41,7 +41,7 @@ namespace vanillapdf.net.PdfContents
         {
             UInt32 result = NativeMethods.ContentObjectText_GetOperationAt(Handle, new UIntPtr(index), out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             if (LibraryInstance.UpgradePolicy == UpgradePolicy.None) {

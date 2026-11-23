@@ -101,7 +101,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.Rectangle_Create(out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfRectangle(data);
@@ -111,7 +111,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.Rectangle_GetLowerLeftX(Handle, out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return data;
@@ -121,7 +121,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.Rectangle_SetLowerLeftX(Handle, data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
         }
 
@@ -129,7 +129,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.Rectangle_GetLowerLeftY(Handle, out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return data;
@@ -139,7 +139,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.Rectangle_SetLowerLeftY(Handle, data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
         }
 
@@ -147,7 +147,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.Rectangle_GetUpperRightX(Handle, out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return data;
@@ -157,7 +157,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.Rectangle_SetUpperRightX(Handle, data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
         }
 
@@ -165,7 +165,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.Rectangle_GetUpperRightY(Handle, out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return data;
@@ -175,7 +175,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.Rectangle_SetUpperRightY(Handle, data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
         }
 
@@ -183,7 +183,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.Rectangle_GetLowerLeftXReal(Handle, out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return data;
@@ -193,7 +193,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.Rectangle_SetLowerLeftXReal(Handle, data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
         }
 
@@ -201,7 +201,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.Rectangle_GetLowerLeftYReal(Handle, out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return data;
@@ -211,7 +211,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.Rectangle_SetLowerLeftYReal(Handle, data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
         }
 
@@ -219,7 +219,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.Rectangle_GetUpperRightXReal(Handle, out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return data;
@@ -229,7 +229,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.Rectangle_SetUpperRightXReal(Handle, data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
         }
 
@@ -237,7 +237,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.Rectangle_GetUpperRightYReal(Handle, out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return data;
@@ -247,7 +247,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.Rectangle_SetUpperRightYReal(Handle, data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
         }
 

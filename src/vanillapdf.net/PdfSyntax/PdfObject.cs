@@ -38,7 +38,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             UInt32 result = NativeMethods.Object_GetObjectType(ObjectHandle, out PdfObjectType data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetErrorException(result);
             }
 
             return EnumUtil<PdfObjectType>.CheckedCast(data);
@@ -56,7 +56,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             UInt32 result = NativeMethods.Object_GetOffset(ObjectHandle, out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetErrorException(result);
             }
 
             return data;
@@ -66,7 +66,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             UInt32 result = NativeMethods.Object_Hash(ObjectHandle, out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return data.ToUInt64();
@@ -76,7 +76,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             UInt32 result = NativeMethods.Object_ToString(ObjectHandle, out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfBuffer(data);
@@ -90,7 +90,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             UInt32 result = NativeMethods.Object_ToPdf(ObjectHandle, out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfBuffer(data);
@@ -104,7 +104,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             UInt32 result = NativeMethods.Object_GetAttributeList(ObjectHandle, out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfObjectAttributeList(data);

@@ -52,7 +52,7 @@ namespace vanillapdf.net.Utils
         {
             UInt32 result = NativeMethods.XrefFreeEntry_ToEntry(handle, out PdfXrefEntrySafeHandle data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetErrorException(result);
             }
             return data;
         }
@@ -61,7 +61,7 @@ namespace vanillapdf.net.Utils
         {
             UInt32 result = NativeMethods.XrefFreeEntry_FromEntry(handle, out PdfXrefFreeEntrySafeHandle data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetErrorException(result);
             }
             return data;
         }
@@ -75,7 +75,7 @@ namespace vanillapdf.net.Utils
         {
             UInt32 result = NativeMethods.XrefUsedEntry_ToEntry(handle, out PdfXrefEntrySafeHandle data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetErrorException(result);
             }
             return data;
         }
@@ -84,7 +84,7 @@ namespace vanillapdf.net.Utils
         {
             UInt32 result = NativeMethods.XrefUsedEntry_FromEntry(handle, out PdfXrefUsedEntrySafeHandle data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetErrorException(result);
             }
             return data;
         }
@@ -98,7 +98,7 @@ namespace vanillapdf.net.Utils
         {
             UInt32 result = NativeMethods.XrefCompressedEntry_ToEntry(handle, out PdfXrefEntrySafeHandle data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetErrorException(result);
             }
             return data;
         }
@@ -107,7 +107,7 @@ namespace vanillapdf.net.Utils
         {
             UInt32 result = NativeMethods.XrefCompressedEntry_FromEntry(handle, out PdfXrefCompressedEntrySafeHandle data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetErrorException(result);
             }
             return data;
         }
@@ -126,7 +126,7 @@ namespace vanillapdf.net.Utils
         {
             UInt32 result = NativeMethods.IntegerObject_ToObject(handle, out PdfObjectSafeHandle data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetErrorException(result);
             }
             return data;
         }
@@ -135,7 +135,7 @@ namespace vanillapdf.net.Utils
         {
             UInt32 result = NativeMethods.IntegerObject_FromObject(handle, out PdfIntegerObjectSafeHandle data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
             return data;
         }
@@ -149,7 +149,7 @@ namespace vanillapdf.net.Utils
         {
             UInt32 result = NativeMethods.ArrayObject_ToObject(handle, out PdfObjectSafeHandle data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetErrorException(result);
             }
             return data;
         }
@@ -158,7 +158,7 @@ namespace vanillapdf.net.Utils
         {
             UInt32 result = NativeMethods.ArrayObject_FromObject(handle, out PdfArrayObjectSafeHandle data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetErrorException(result);
             }
             return data;
         }
@@ -172,7 +172,7 @@ namespace vanillapdf.net.Utils
         {
             UInt32 result = NativeMethods.BooleanObject_ToObject(handle, out PdfObjectSafeHandle data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetErrorException(result);
             }
             return data;
         }
@@ -181,7 +181,7 @@ namespace vanillapdf.net.Utils
         {
             UInt32 result = NativeMethods.BooleanObject_FromObject(handle, out PdfBooleanObjectSafeHandle data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetErrorException(result);
             }
             return data;
         }
@@ -195,7 +195,7 @@ namespace vanillapdf.net.Utils
         {
             UInt32 result = NativeMethods.DictionaryObject_ToObject(handle, out PdfObjectSafeHandle data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetErrorException(result);
             }
             return data;
         }
@@ -204,7 +204,7 @@ namespace vanillapdf.net.Utils
         {
             UInt32 result = NativeMethods.DictionaryObject_FromObject(handle, out PdfDictionaryObjectSafeHandle data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetErrorException(result);
             }
             return data;
         }
@@ -223,7 +223,7 @@ namespace vanillapdf.net.Utils
         {
             UInt32 result = NativeMethods.IndirectReferenceObject_ToObject(handle, out PdfObjectSafeHandle data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetErrorException(result);
             }
             return data;
         }
@@ -232,7 +232,7 @@ namespace vanillapdf.net.Utils
         {
             UInt32 result = NativeMethods.IndirectReferenceObject_FromObject(handle, out PdfIndirectReferenceObjectSafeHandle data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetErrorException(result);
             }
             return data;
         }
@@ -246,7 +246,7 @@ namespace vanillapdf.net.Utils
         {
             UInt32 result = NativeMethods.NameObject_ToObject(handle, out PdfObjectSafeHandle data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetErrorException(result);
             }
             return data;
         }
@@ -255,7 +255,7 @@ namespace vanillapdf.net.Utils
         {
             UInt32 result = NativeMethods.NameObject_FromObject(handle, out PdfNameObjectSafeHandle data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetErrorException(result);
             }
             return data;
         }
@@ -269,7 +269,7 @@ namespace vanillapdf.net.Utils
         {
             UInt32 result = NativeMethods.NullObject_ToObject(handle, out PdfObjectSafeHandle data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetErrorException(result);
             }
             return data;
         }
@@ -278,7 +278,7 @@ namespace vanillapdf.net.Utils
         {
             UInt32 result = NativeMethods.NullObject_FromObject(handle, out PdfNullObjectSafeHandle data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetErrorException(result);
             }
             return data;
         }
@@ -292,7 +292,7 @@ namespace vanillapdf.net.Utils
         {
             UInt32 result = NativeMethods.RealObject_ToObject(handle, out PdfObjectSafeHandle data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetErrorException(result);
             }
             return data;
         }
@@ -301,7 +301,7 @@ namespace vanillapdf.net.Utils
         {
             UInt32 result = NativeMethods.RealObject_FromObject(handle, out PdfRealObjectSafeHandle data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
             return data;
         }
@@ -315,7 +315,7 @@ namespace vanillapdf.net.Utils
         {
             UInt32 result = NativeMethods.StreamObject_ToObject(handle, out PdfObjectSafeHandle data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetErrorException(result);
             }
             return data;
         }
@@ -324,7 +324,7 @@ namespace vanillapdf.net.Utils
         {
             UInt32 result = NativeMethods.StreamObject_FromObject(handle, out PdfStreamObjectSafeHandle data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetErrorException(result);
             }
             return data;
         }
@@ -338,7 +338,7 @@ namespace vanillapdf.net.Utils
         {
             UInt32 result = NativeMethods.StringObject_ToObject(handle, out PdfObjectSafeHandle data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetErrorException(result);
             }
             return data;
         }
@@ -347,7 +347,7 @@ namespace vanillapdf.net.Utils
         {
             UInt32 result = NativeMethods.StringObject_FromObject(handle, out PdfStringObjectSafeHandle data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetErrorException(result);
             }
             return data;
         }
@@ -361,7 +361,7 @@ namespace vanillapdf.net.Utils
         {
             UInt32 result = NativeMethods.LiteralStringObject_ToStringObject(handle, out PdfStringObjectSafeHandle data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetErrorException(result);
             }
             return data;
         }
@@ -370,7 +370,7 @@ namespace vanillapdf.net.Utils
         {
             UInt32 result = NativeMethods.LiteralStringObject_FromStringObject(handle, out PdfLiteralStringObjectSafeHandle data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetErrorException(result);
             }
             return data;
         }
@@ -384,7 +384,7 @@ namespace vanillapdf.net.Utils
         {
             UInt32 result = NativeMethods.HexadecimalStringObject_ToStringObject(handle, out PdfStringObjectSafeHandle data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetErrorException(result);
             }
             return data;
         }
@@ -393,7 +393,7 @@ namespace vanillapdf.net.Utils
         {
             UInt32 result = NativeMethods.HexadecimalStringObject_FromStringObject(handle, out PdfHexadecimalStringObjectSafeHandle data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetErrorException(result);
             }
             return data;
         }
@@ -414,7 +414,7 @@ namespace vanillapdf.net.Utils
         {
             UInt32 result = NativeMethods.ImageMetadataObjectAttribute_ToBaseAttribute(handle, out PdfBaseObjectAttributeSafeHandle data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetErrorException(result);
             }
             return data;
         }
@@ -423,7 +423,7 @@ namespace vanillapdf.net.Utils
         {
             UInt32 result = NativeMethods.ImageMetadataObjectAttribute_FromBaseAttribute(handle, out PdfImageMetadataObjectAttributeSafeHandle data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetErrorException(result);
             }
             return data;
         }

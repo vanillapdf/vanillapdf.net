@@ -24,7 +24,7 @@ namespace vanillapdf.net.PdfUtils
         {
             UInt32 result = NativeMethods.TrustedCertificateStore_Create(out var handle);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new TrustedCertificateStore(handle);
@@ -38,7 +38,7 @@ namespace vanillapdf.net.PdfUtils
         {
             UInt32 result = NativeMethods.TrustedCertificateStore_AddCertificateFromPEM(Handle, pemData.Handle);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
         }
 
@@ -50,7 +50,7 @@ namespace vanillapdf.net.PdfUtils
         {
             UInt32 result = NativeMethods.TrustedCertificateStore_AddCertificateFromDER(Handle, derData.Handle);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
         }
 
@@ -62,7 +62,7 @@ namespace vanillapdf.net.PdfUtils
         {
             UInt32 result = NativeMethods.TrustedCertificateStore_LoadFromDirectory(Handle, directoryPath);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
         }
 
@@ -75,7 +75,7 @@ namespace vanillapdf.net.PdfUtils
         {
             UInt32 result = NativeMethods.TrustedCertificateStore_LoadSystemDefaults(Handle);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
         }
 

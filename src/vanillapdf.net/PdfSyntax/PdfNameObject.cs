@@ -42,7 +42,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             UInt32 result = NativeMethods.NameObject_Create(out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfNameObject(data);
@@ -57,7 +57,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             UInt32 result = NativeMethods.NameObject_CreateFromEncodedString(data, out var handle);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfNameObject(handle);
@@ -72,7 +72,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             UInt32 result = NativeMethods.NameObject_CreateFromDecodedString(data, out var handle);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfNameObject(handle);
@@ -82,7 +82,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             UInt32 result = NativeMethods.NameObject_GetValue(Handle, out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfBuffer(data);
@@ -92,7 +92,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             UInt32 result = NativeMethods.NameObject_SetValue(Handle, data.Handle);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
         }
 
@@ -100,7 +100,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             UInt32 result = NativeMethods.NameObject_Hash(Handle, out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return data.ToUInt64();
@@ -157,7 +157,7 @@ namespace vanillapdf.net.PdfSyntax
 
             UInt32 result = NativeMethods.NameObject_Equals(Handle, other.Handle, out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return data;

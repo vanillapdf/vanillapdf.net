@@ -40,7 +40,7 @@ namespace vanillapdf.net.PdfContents
         {
             UInt32 result = NativeMethods.ContentOperationTextFont_GetName(Handle, out var value);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfNameObject(value);
@@ -50,7 +50,7 @@ namespace vanillapdf.net.PdfContents
         {
             UInt32 result = NativeMethods.ContentOperationTextFont_SetName(Handle, value.Handle);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
         }
 
@@ -58,7 +58,7 @@ namespace vanillapdf.net.PdfContents
         {
             UInt32 result = NativeMethods.ContentOperationTextFont_GetScale(Handle, out var value);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfRealObject(value);
@@ -68,7 +68,7 @@ namespace vanillapdf.net.PdfContents
         {
             UInt32 result = NativeMethods.ContentOperationTextFont_SetScale(Handle, value.Handle);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
         }
 

@@ -34,7 +34,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             UInt32 result = NativeMethods.IndirectReferenceObject_Create(out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfIndirectReferenceObject(data);
@@ -48,7 +48,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             UInt32 result = NativeMethods.IndirectReferenceObject_GetReferencedObjectNumber(Handle, out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return data;
@@ -62,7 +62,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             UInt32 result = NativeMethods.IndirectReferenceObject_GetReferencedGenerationNumber(Handle, out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return data;
@@ -72,7 +72,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             UInt32 result = NativeMethods.IndirectReferenceObject_GetReferencedObject(Handle, out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfObject(data);
@@ -82,7 +82,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             UInt32 result = NativeMethods.IndirectReferenceObject_SetReferencedObject(Handle, value.ObjectHandle);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
         }
 

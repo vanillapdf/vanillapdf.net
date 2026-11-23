@@ -32,7 +32,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             UInt32 result = NativeMethods.XrefCompressedEntry_GetReference(Handle, out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfObject(data);
@@ -42,7 +42,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             UInt32 result = NativeMethods.XrefCompressedEntry_SetReference(Handle, value.ObjectHandle);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
         }
 
@@ -54,7 +54,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             UInt32 result = NativeMethods.XrefCompressedEntry_GetIndex(Handle, out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return data.ToUInt64();
@@ -69,7 +69,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             UInt32 result = NativeMethods.XrefCompressedEntry_GetObjectStreamNumber(Handle, out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return data;

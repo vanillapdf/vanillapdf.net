@@ -27,7 +27,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             UInt32 result = NativeMethods.DictionaryObjectIterator_GetKey(Handle, out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfNameObject(data);
@@ -41,7 +41,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             UInt32 result = NativeMethods.DictionaryObjectIterator_GetValue(Handle, out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfObject(data);
@@ -54,7 +54,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             UInt32 result = NativeMethods.DictionaryObjectIterator_Next(Handle);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
         }
 
@@ -66,7 +66,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             UInt32 result = NativeMethods.DictionaryObjectIterator_IsValid(Handle, out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return data;

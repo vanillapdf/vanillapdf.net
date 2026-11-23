@@ -42,7 +42,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.WidgetAnnotation_CreateFromDocument(document.Handle, out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfWidgetAnnotation(data);
@@ -57,7 +57,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.WidgetAnnotation_FromBaseAnnotation(annotation.AnnotationHandle, out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetErrorException(result);
             }
 
             return new PdfWidgetAnnotation(data);
@@ -71,7 +71,7 @@ namespace vanillapdf.net.PdfSemantics
             }
 
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfAppearanceCharacteristics(data);
@@ -85,7 +85,7 @@ namespace vanillapdf.net.PdfSemantics
 
             UInt32 result = NativeMethods.WidgetAnnotation_SetAppearanceCharacteristics(Handle, value.Handle);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
         }
 

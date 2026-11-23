@@ -34,7 +34,7 @@ namespace vanillapdf.net.PdfUtils
         {
             UInt32 result = NativeMethods.CryptoSettings_Create(out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfCryptoSettings(data);
@@ -44,7 +44,7 @@ namespace vanillapdf.net.PdfUtils
         {
             UInt32 result = NativeMethods.CryptoSettings_GetLegacyAlgorithmsPolicy(Handle, out PdfLegacyAlgorithmsPolicyType data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return EnumUtil<PdfLegacyAlgorithmsPolicyType>.CheckedCast(data);
@@ -54,7 +54,7 @@ namespace vanillapdf.net.PdfUtils
         {
             UInt32 result = NativeMethods.CryptoSettings_SetLegacyAlgorithmsPolicy(Handle, (Int32)value);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
         }
 

@@ -61,7 +61,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             UInt32 result = NativeMethods.ImageMetadataObjectAttribute_Create(out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfImageMetadataObjectAttribute(data);
@@ -71,7 +71,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             UInt32 result = NativeMethods.ImageMetadataObjectAttribute_GetColorComponents(Handle, out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetErrorException(result);
             }
 
             return data;
@@ -81,7 +81,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             UInt32 result = NativeMethods.ImageMetadataObjectAttribute_SetColorComponents(Handle, value);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetErrorException(result);
             }
         }
 
@@ -89,7 +89,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             UInt32 result = NativeMethods.ImageMetadataObjectAttribute_GetColorSpace(Handle, out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetErrorException(result);
             }
 
             return EnumUtil<PdfImageColorSpaceType>.CheckedCast(data);
@@ -99,7 +99,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             UInt32 result = NativeMethods.ImageMetadataObjectAttribute_SetColorSpace(Handle, (int)value);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetErrorException(result);
             }
         }
 
@@ -107,7 +107,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             UInt32 result = NativeMethods.ImageMetadataObjectAttribute_GetWidth(Handle, out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetErrorException(result);
             }
 
             return data;
@@ -117,7 +117,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             UInt32 result = NativeMethods.ImageMetadataObjectAttribute_SetWidth(Handle, value);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetErrorException(result);
             }
         }
 
@@ -125,7 +125,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             UInt32 result = NativeMethods.ImageMetadataObjectAttribute_GetHeight(Handle, out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetErrorException(result);
             }
 
             return data;
@@ -135,7 +135,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             UInt32 result = NativeMethods.ImageMetadataObjectAttribute_SetHeight(Handle, value);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetErrorException(result);
             }
         }
 

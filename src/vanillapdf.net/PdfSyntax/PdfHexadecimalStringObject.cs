@@ -25,7 +25,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             UInt32 result = NativeMethods.HexadecimalStringObject_Create(out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfHexadecimalStringObject(data);
@@ -40,7 +40,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             UInt32 result = NativeMethods.HexadecimalStringObject_CreateFromEncodedBuffer(value.Handle, out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfHexadecimalStringObject(data);
@@ -55,7 +55,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             UInt32 result = NativeMethods.HexadecimalStringObject_CreateFromEncodedString(value, out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfHexadecimalStringObject(data);
@@ -70,7 +70,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             UInt32 result = NativeMethods.HexadecimalStringObject_CreateFromDecodedBuffer(value.Handle, out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfHexadecimalStringObject(data);
@@ -85,7 +85,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             UInt32 result = NativeMethods.HexadecimalStringObject_CreateFromDecodedString(value, out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfHexadecimalStringObject(data);

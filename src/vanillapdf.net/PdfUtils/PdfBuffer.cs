@@ -95,7 +95,7 @@ namespace vanillapdf.net.PdfUtils
         {
             UInt32 result = NativeMethods.Buffer_Create(out PdfBufferSafeHandle handle);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfBuffer(handle);
@@ -120,7 +120,7 @@ namespace vanillapdf.net.PdfUtils
             fixed (byte* ptr = data) {
                 UInt32 result = NativeMethods.Buffer_CreateFromData((IntPtr)ptr, new UIntPtr((uint)data.Length), out PdfBufferSafeHandle handle);
                 if (result != PdfReturnValues.ERROR_SUCCESS) {
-                    throw PdfErrors.GetLastErrorException();
+                    throw PdfErrors.GetLastErrorException(result);
                 }
 
                 return new PdfBuffer(handle);
@@ -134,7 +134,7 @@ namespace vanillapdf.net.PdfUtils
 
                 UInt32 result = NativeMethods.Buffer_GetData(Handle, out IntPtr data, out UIntPtr size);
                 if (result != PdfReturnValues.ERROR_SUCCESS) {
-                    throw PdfErrors.GetLastErrorException();
+                    throw PdfErrors.GetErrorException(result);
                 }
 
                 int sizeConverted = (int)size.ToUInt64();
@@ -157,7 +157,7 @@ namespace vanillapdf.net.PdfUtils
 
                 UInt32 result = NativeMethods.Buffer_GetData(Handle, out IntPtr data, out UIntPtr size);
                 if (result != PdfReturnValues.ERROR_SUCCESS) {
-                    throw PdfErrors.GetLastErrorException();
+                    throw PdfErrors.GetErrorException(result);
                 }
 
                 // TODO: might overflow
@@ -184,7 +184,7 @@ namespace vanillapdf.net.PdfUtils
                 fixed (byte* ptr = data) {
                     UInt32 result = NativeMethods.Buffer_SetData(Handle, (IntPtr)ptr, new UIntPtr((uint)data.Length));
                     if (result != PdfReturnValues.ERROR_SUCCESS) {
-                        throw PdfErrors.GetLastErrorException();
+                        throw PdfErrors.GetLastErrorException(result);
                     }
                 }
             }
@@ -212,7 +212,7 @@ namespace vanillapdf.net.PdfUtils
 
                 UInt32 result = NativeMethods.Buffer_GetData(Handle, out IntPtr data, out UIntPtr size);
                 if (result != PdfReturnValues.ERROR_SUCCESS) {
-                    throw PdfErrors.GetLastErrorException();
+                    throw PdfErrors.GetErrorException(result);
                 }
 
                 int sizeConverted = (int)size.ToUInt64();
@@ -244,7 +244,7 @@ namespace vanillapdf.net.PdfUtils
 
             UInt32 result = NativeMethods.Buffer_Equals(Handle, other.Handle, out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return data;
@@ -258,7 +258,7 @@ namespace vanillapdf.net.PdfUtils
         {
             UInt32 result = NativeMethods.Buffer_Hash(Handle, out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return data.ToUInt64();
@@ -272,7 +272,7 @@ namespace vanillapdf.net.PdfUtils
         {
             UInt32 result = NativeMethods.Buffer_ToInputStream(Handle, out PdfInputStreamSafeHandle handle);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfInputStream(handle);

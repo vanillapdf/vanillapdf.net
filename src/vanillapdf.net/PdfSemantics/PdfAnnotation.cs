@@ -28,7 +28,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.Annotation_GetAnnotationType(AnnotationHandle, out PdfAnnotationType data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetErrorException(result);
             }
 
             return EnumUtil<PdfAnnotationType>.CheckedCast(data);
@@ -43,7 +43,7 @@ namespace vanillapdf.net.PdfSemantics
             {
                 UInt32 result = NativeMethods.Annotation_GetRect(AnnotationHandle, out var data);
                 if (result != PdfReturnValues.ERROR_SUCCESS) {
-                    throw PdfErrors.GetLastErrorException();
+                    throw PdfErrors.GetLastErrorException(result);
                 }
                 return new PdfRectangle(data);
             }
@@ -51,7 +51,7 @@ namespace vanillapdf.net.PdfSemantics
             {
                 UInt32 result = NativeMethods.Annotation_SetRect(AnnotationHandle, value.Handle);
                 if (result != PdfReturnValues.ERROR_SUCCESS) {
-                    throw PdfErrors.GetLastErrorException();
+                    throw PdfErrors.GetLastErrorException(result);
                 }
             }
         }
@@ -66,7 +66,7 @@ namespace vanillapdf.net.PdfSemantics
                 UInt32 result = NativeMethods.Annotation_GetContents(AnnotationHandle, out var data);
                 if (result == PdfReturnValues.ERROR_OBJECT_MISSING) return null;
                 if (result != PdfReturnValues.ERROR_SUCCESS) {
-                    throw PdfErrors.GetLastErrorException();
+                    throw PdfErrors.GetLastErrorException(result);
                 }
                 return new PdfLiteralStringObject(data);
             }
@@ -74,7 +74,7 @@ namespace vanillapdf.net.PdfSemantics
             {
                 UInt32 result = NativeMethods.Annotation_SetContents(AnnotationHandle, value.Handle);
                 if (result != PdfReturnValues.ERROR_SUCCESS) {
-                    throw PdfErrors.GetLastErrorException();
+                    throw PdfErrors.GetLastErrorException(result);
                 }
             }
         }
@@ -89,7 +89,7 @@ namespace vanillapdf.net.PdfSemantics
                 UInt32 result = NativeMethods.Annotation_GetColor(AnnotationHandle, out var data);
                 if (result == PdfReturnValues.ERROR_OBJECT_MISSING) return null;
                 if (result != PdfReturnValues.ERROR_SUCCESS) {
-                    throw PdfErrors.GetLastErrorException();
+                    throw PdfErrors.GetLastErrorException(result);
                 }
                 return new PdfColor(data);
             }
@@ -97,7 +97,7 @@ namespace vanillapdf.net.PdfSemantics
             {
                 UInt32 result = NativeMethods.Annotation_SetColor(AnnotationHandle, value.Handle);
                 if (result != PdfReturnValues.ERROR_SUCCESS) {
-                    throw PdfErrors.GetLastErrorException();
+                    throw PdfErrors.GetLastErrorException(result);
                 }
             }
         }
@@ -111,7 +111,7 @@ namespace vanillapdf.net.PdfSemantics
             {
                 UInt32 result = NativeMethods.Annotation_GetFlags(AnnotationHandle, out Int32 data);
                 if (result != PdfReturnValues.ERROR_SUCCESS) {
-                    throw PdfErrors.GetLastErrorException();
+                    throw PdfErrors.GetLastErrorException(result);
                 }
                 return EnumUtil<PdfAnnotationFlags>.FlagsCast(data);
             }
@@ -119,7 +119,7 @@ namespace vanillapdf.net.PdfSemantics
             {
                 UInt32 result = NativeMethods.Annotation_SetFlags(AnnotationHandle, (Int32)value);
                 if (result != PdfReturnValues.ERROR_SUCCESS) {
-                    throw PdfErrors.GetLastErrorException();
+                    throw PdfErrors.GetLastErrorException(result);
                 }
             }
         }
@@ -163,7 +163,7 @@ namespace vanillapdf.net.PdfSemantics
             }
 
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfFormXObject(data);
@@ -182,7 +182,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.Annotation_SetAppearance(AnnotationHandle, (Int32)type, value.Handle);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
         }
 
@@ -194,7 +194,7 @@ namespace vanillapdf.net.PdfSemantics
             }
 
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfNameObject(data);
@@ -208,7 +208,7 @@ namespace vanillapdf.net.PdfSemantics
 
             UInt32 result = NativeMethods.Annotation_SetAppearanceState(AnnotationHandle, value.Handle);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
         }
 
@@ -216,7 +216,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.Annotation_GetBaseObject(AnnotationHandle, out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfDictionaryObject(data);

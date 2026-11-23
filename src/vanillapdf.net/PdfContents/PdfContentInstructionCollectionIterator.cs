@@ -28,7 +28,7 @@ namespace vanillapdf.net.PdfContents
         {
             UInt32 result = NativeMethods.ContentInstructionCollectionIterator_GetValue(Handle, out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             if (LibraryInstance.UpgradePolicy == UpgradePolicy.None) {
@@ -47,7 +47,7 @@ namespace vanillapdf.net.PdfContents
         {
             UInt32 result = NativeMethods.ContentInstructionCollectionIterator_Next(Handle);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
         }
 
@@ -59,7 +59,7 @@ namespace vanillapdf.net.PdfContents
         {
             UInt32 result = NativeMethods.ContentInstructionCollectionIterator_IsValid(Handle, out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return data;

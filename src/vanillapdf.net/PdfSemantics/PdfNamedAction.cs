@@ -36,7 +36,7 @@ namespace vanillapdf.net.PdfSemantics
             {
                 UInt32 result = NativeMethods.NamedAction_GetName(Handle, out var data);
                 if (result != PdfReturnValues.ERROR_SUCCESS) {
-                    throw PdfErrors.GetLastErrorException();
+                    throw PdfErrors.GetLastErrorException(result);
                 }
 
                 return new PdfNameObject(data);

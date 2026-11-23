@@ -25,7 +25,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.CharacterMap_GetCharacterMapType(CharacterMapHandle, out PdfCharacterMapType data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetErrorException(result);
             }
 
             return EnumUtil<PdfCharacterMapType>.CheckedCast(data);

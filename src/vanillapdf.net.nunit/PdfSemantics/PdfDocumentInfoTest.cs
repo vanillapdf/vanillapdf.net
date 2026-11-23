@@ -53,6 +53,27 @@ namespace vanillapdf.net.nunit.PdfSemantics
         }
 
         [Test]
+        public void TestExceptionMatchesReturnCodeAfterPreviousFailure()
+        {
+            string sourceFile = Path.Combine("Resources", "19005-1_FAQ.PDF");
+            string missingFile = Path.Combine("Resources", "does-not-exist.pdf");
+
+            // Leave a different error behind on this thread
+            Assert.Throws<PdfIOErrorException>(() => PdfFile.Open(missingFile));
+
+            using var sourceStream = PdfInputOutputStream.CreateFromFile(sourceFile);
+            using var file = PdfFile.OpenStream(sourceStream, "sourceStream");
+            file.Initialize();
+
+            using var document = PdfDocument.OpenFile(file);
+            using var documentInfo = document.GetDocumentInfo();
+
+            // The native setter rejects an unknown value without setting the last error
+            var invalidValue = (PdfDocumentTrappedType)99;
+            Assert.Throws<PdfParameterValueException>(() => documentInfo.SetTrapped(invalidValue));
+        }
+
+        [Test]
         public void TestStability()
         {
             string sourceFile = Path.Combine("Resources", "19005-1_FAQ.PDF");

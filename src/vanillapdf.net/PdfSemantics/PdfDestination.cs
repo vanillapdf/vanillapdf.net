@@ -29,7 +29,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.Destination_CreateFromArray(array.Handle, out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfDestination(data);
@@ -45,7 +45,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.Destination_CreateFromDictionary(dictionary.Handle, out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfDestination(data);
@@ -62,7 +62,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.Destination_Resolve(obj.ObjectHandle, out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfDestination(data);
@@ -77,7 +77,7 @@ namespace vanillapdf.net.PdfSemantics
             {
                 UInt32 result = NativeMethods.Destination_GetDestinationType(DestinationHandle, out PdfDestinationType data);
                 if (result != PdfReturnValues.ERROR_SUCCESS) {
-                    throw PdfErrors.GetLastErrorException();
+                    throw PdfErrors.GetLastErrorException(result);
                 }
 
                 return EnumUtil<PdfDestinationType>.CheckedCast(data);
@@ -95,7 +95,7 @@ namespace vanillapdf.net.PdfSemantics
             {
                 UInt32 result = NativeMethods.Destination_GetPageNumber(DestinationHandle, out var data);
                 if (result != PdfReturnValues.ERROR_SUCCESS) {
-                    throw PdfErrors.GetLastErrorException();
+                    throw PdfErrors.GetLastErrorException(result);
                 }
 
                 return new PdfObject(data);

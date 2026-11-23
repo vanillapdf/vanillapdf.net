@@ -34,7 +34,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             UInt32 result = NativeMethods.BooleanObject_Create(out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfBooleanObject(data);
@@ -44,7 +44,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             UInt32 result = NativeMethods.BooleanObject_GetValue(Handle, out bool data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetErrorException(result);
             }
 
             return data;
@@ -54,7 +54,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             UInt32 result = NativeMethods.BooleanObject_SetValue(Handle, data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
         }
 

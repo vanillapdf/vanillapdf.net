@@ -28,7 +28,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             UInt32 result = NativeMethods.ArrayObject_Create(out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfArrayObject(data);
@@ -42,7 +42,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             UInt32 result = NativeMethods.ArrayObject_GetSize(Handle, out UIntPtr data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return data.ToUInt64();
@@ -58,7 +58,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             UInt32 result = NativeMethods.ArrayObject_GetValue(Handle, new UIntPtr(index), out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             if (LibraryInstance.UpgradePolicy == UpgradePolicy.None) {
@@ -135,7 +135,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             UInt32 result = NativeMethods.ArrayObject_SetValue(Handle, new UIntPtr(index), item.ObjectHandle);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
         }
 
@@ -147,7 +147,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             UInt32 result = NativeMethods.ArrayObject_Append(Handle, item.ObjectHandle);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
         }
 
@@ -160,7 +160,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             UInt32 result = NativeMethods.ArrayObject_Insert(Handle, new UIntPtr(index), item.ObjectHandle);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
         }
 
@@ -177,7 +177,7 @@ namespace vanillapdf.net.PdfSyntax
             }
 
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return true;
@@ -190,7 +190,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             UInt32 result = NativeMethods.ArrayObject_Clear(Handle);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
         }
 

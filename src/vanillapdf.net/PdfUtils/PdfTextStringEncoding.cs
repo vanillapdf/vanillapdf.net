@@ -21,7 +21,7 @@ namespace vanillapdf.net.PdfUtils
 
             UInt32 result = NativeMethods.TextStringEncoding_Detect(data, new UIntPtr((uint)data.Length), out PdfTextStringEncodingType value);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return EnumUtil<PdfTextStringEncodingType>.CheckedCast(value);
@@ -36,7 +36,7 @@ namespace vanillapdf.net.PdfUtils
         {
             UInt32 result = NativeMethods.TextStringEncoding_PDFDocEncodingByteToUnicode(value, out UInt32 codepoint);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetErrorException(result);
             }
 
             return codepoint;

@@ -34,7 +34,7 @@ namespace vanillapdf.net.PdfUtils
         {
             UInt32 result = NativeMethods.OutputStream_CreateFromFile(filename, out PdfOutputStreamSafeHandle data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfOutputStream(data);
@@ -44,7 +44,7 @@ namespace vanillapdf.net.PdfUtils
         {
             UInt32 result = NativeMethods.OutputStream_GetOutputPosition(Handle, out Int64 data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return data;
@@ -54,7 +54,7 @@ namespace vanillapdf.net.PdfUtils
         {
             UInt32 result = NativeMethods.OutputStream_SetOutputPosition(Handle, data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
         }
 
@@ -66,7 +66,7 @@ namespace vanillapdf.net.PdfUtils
         {
             UInt32 result = NativeMethods.OutputStream_WriteString(Handle, data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
         }
 
@@ -78,7 +78,7 @@ namespace vanillapdf.net.PdfUtils
         {
             UInt32 result = NativeMethods.OutputStream_WriteBuffer(Handle, data.Handle);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
         }
 
@@ -89,7 +89,7 @@ namespace vanillapdf.net.PdfUtils
         {
             UInt32 result = NativeMethods.OutputStream_Flush(Handle);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
         }
 

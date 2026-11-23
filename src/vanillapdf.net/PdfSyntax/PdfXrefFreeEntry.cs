@@ -26,7 +26,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             UInt32 result = NativeMethods.XrefFreeEntry_GetNextFreeObjectNumber(Handle, out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return data;

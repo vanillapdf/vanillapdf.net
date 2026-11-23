@@ -92,7 +92,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.AppearanceCharacteristics_Create(out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfAppearanceCharacteristics(data);
@@ -110,7 +110,7 @@ namespace vanillapdf.net.PdfSemantics
             }
 
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return data;
@@ -124,7 +124,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.AppearanceCharacteristics_SetRotation(Handle, value);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
         }
 
@@ -136,7 +136,7 @@ namespace vanillapdf.net.PdfSemantics
             }
 
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfColor(data);
@@ -150,7 +150,7 @@ namespace vanillapdf.net.PdfSemantics
 
             UInt32 result = NativeMethods.AppearanceCharacteristics_SetBorderColor(Handle, value.Handle);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
         }
 
@@ -162,7 +162,7 @@ namespace vanillapdf.net.PdfSemantics
             }
 
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfColor(data);
@@ -176,7 +176,7 @@ namespace vanillapdf.net.PdfSemantics
 
             UInt32 result = NativeMethods.AppearanceCharacteristics_SetBackgroundColor(Handle, value.Handle);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
         }
 
@@ -188,7 +188,7 @@ namespace vanillapdf.net.PdfSemantics
             }
 
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfStringObject(data);
@@ -202,7 +202,7 @@ namespace vanillapdf.net.PdfSemantics
 
             UInt32 result = NativeMethods.AppearanceCharacteristics_SetNormalCaption(Handle, value.StringHandle);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
         }
 
@@ -214,7 +214,7 @@ namespace vanillapdf.net.PdfSemantics
             }
 
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfStringObject(data);
@@ -228,7 +228,7 @@ namespace vanillapdf.net.PdfSemantics
 
             UInt32 result = NativeMethods.AppearanceCharacteristics_SetRolloverCaption(Handle, value.StringHandle);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
         }
 
@@ -240,7 +240,7 @@ namespace vanillapdf.net.PdfSemantics
             }
 
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfStringObject(data);
@@ -254,7 +254,7 @@ namespace vanillapdf.net.PdfSemantics
 
             UInt32 result = NativeMethods.AppearanceCharacteristics_SetDownCaption(Handle, value.StringHandle);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
         }
 
@@ -262,7 +262,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.AppearanceCharacteristics_GetBaseObject(Handle, out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfDictionaryObject(data);

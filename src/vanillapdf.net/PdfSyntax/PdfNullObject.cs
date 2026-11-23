@@ -25,7 +25,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             UInt32 result = NativeMethods.NullObject_Create(out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfNullObject(data);

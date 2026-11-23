@@ -73,7 +73,7 @@ namespace vanillapdf.net.PdfUtils
         {
             UInt32 result = NativeMethods.LibraryInfo_GetVersionMajor(out int data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetErrorException(result);
             }
 
             return data;
@@ -83,7 +83,7 @@ namespace vanillapdf.net.PdfUtils
         {
             UInt32 result = NativeMethods.LibraryInfo_GetVersionMinor(out int data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetErrorException(result);
             }
 
             return data;
@@ -93,7 +93,7 @@ namespace vanillapdf.net.PdfUtils
         {
             UInt32 result = NativeMethods.LibraryInfo_GetVersionPatch(out int data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetErrorException(result);
             }
 
             return data;
@@ -103,7 +103,7 @@ namespace vanillapdf.net.PdfUtils
         {
             UInt32 result = NativeMethods.LibraryInfo_GetVersionBuild(out int data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetErrorException(result);
             }
 
             return data;
@@ -113,7 +113,7 @@ namespace vanillapdf.net.PdfUtils
         {
             UInt32 result = NativeMethods.LibraryInfo_GetAuthor(out IntPtr data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetErrorException(result);
             }
 
             // The author is a static, null-terminated ASCII string owned by the
@@ -125,7 +125,7 @@ namespace vanillapdf.net.PdfUtils
         {
             UInt32 result = NativeMethods.LibraryInfo_GetBuildDay(out int data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetErrorException(result);
             }
 
             return data;
@@ -135,7 +135,7 @@ namespace vanillapdf.net.PdfUtils
         {
             UInt32 result = NativeMethods.LibraryInfo_GetBuildMonth(out int data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetErrorException(result);
             }
 
             return data;
@@ -145,7 +145,7 @@ namespace vanillapdf.net.PdfUtils
         {
             UInt32 result = NativeMethods.LibraryInfo_GetBuildYear(out int data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetErrorException(result);
             }
 
             return data;

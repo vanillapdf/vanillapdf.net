@@ -19,7 +19,7 @@ namespace vanillapdf.net.Utils
         {
             UInt32 result = NativeMethods.ObjectDiagnostics_GetActiveObjectCount(out Int64 count);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return count;
@@ -33,7 +33,7 @@ namespace vanillapdf.net.Utils
         {
             UInt32 result = NativeMethods.ObjectDiagnostics_GetPeakObjectCount(out Int64 count);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return count;
@@ -47,7 +47,7 @@ namespace vanillapdf.net.Utils
         {
             UInt32 result = NativeMethods.ObjectDiagnostics_GetTotalObjectsCreated(out Int64 count);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return count;
@@ -60,7 +60,7 @@ namespace vanillapdf.net.Utils
         {
             UInt32 result = NativeMethods.ObjectDiagnostics_ResetCounters();
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
         }
     }

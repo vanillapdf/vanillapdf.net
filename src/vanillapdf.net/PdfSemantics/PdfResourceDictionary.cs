@@ -41,7 +41,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.ResourceDictionary_Create(out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfResourceDictionary(data);
@@ -56,7 +56,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.ResourceDictionary_CreateFromDictionary(dictionary.Handle, out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfResourceDictionary(data);
@@ -74,7 +74,7 @@ namespace vanillapdf.net.PdfSemantics
             }
 
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfFontMap(data);
@@ -88,7 +88,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.ResourceDictionary_GetXObjectCount(Handle, out UIntPtr data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return data.ToUInt64();
@@ -103,7 +103,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.ResourceDictionary_GetXObjectName(Handle, new UIntPtr(index), out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfNameObject(data);
@@ -126,7 +126,7 @@ namespace vanillapdf.net.PdfSemantics
             }
 
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfXObject(data);
@@ -145,7 +145,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.ResourceDictionary_AddXObject(Handle, name.Handle, value.XObjectHandle);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
         }
 
@@ -158,7 +158,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.ResourceDictionary_RemoveXObject(Handle, name.Handle, out bool data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return data;
@@ -168,7 +168,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.ResourceDictionary_GetBaseObject(Handle, out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             // Native declares a plain object, but a resource dictionary is always backed by a dictionary

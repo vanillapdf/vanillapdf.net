@@ -27,7 +27,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.LinkAnnotation_FromBaseAnnotation(annotation.AnnotationHandle, out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetErrorException(result);
             }
             return new PdfLinkAnnotation(data);
         }
@@ -43,7 +43,7 @@ namespace vanillapdf.net.PdfSemantics
                 UInt32 result = NativeMethods.LinkAnnotation_GetDestination(Handle, out var data);
                 if (result == PdfReturnValues.ERROR_OBJECT_MISSING) return null;
                 if (result != PdfReturnValues.ERROR_SUCCESS) {
-                    throw PdfErrors.GetLastErrorException();
+                    throw PdfErrors.GetLastErrorException(result);
                 }
 
                 return new PdfDestination(data);
@@ -61,7 +61,7 @@ namespace vanillapdf.net.PdfSemantics
                 UInt32 result = NativeMethods.LinkAnnotation_GetAction(Handle, out var data);
                 if (result == PdfReturnValues.ERROR_OBJECT_MISSING) return null;
                 if (result != PdfReturnValues.ERROR_SUCCESS) {
-                    throw PdfErrors.GetLastErrorException();
+                    throw PdfErrors.GetLastErrorException(result);
                 }
 
                 return new PdfAction(data);

@@ -45,7 +45,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.SignatureField_CreateFromDocument(document.Handle, name.StringHandle, out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfSignatureField(data);
@@ -64,7 +64,7 @@ namespace vanillapdf.net.PdfSemantics
             }
 
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfDigitalSignature(data);

@@ -44,7 +44,7 @@ namespace vanillapdf.net.PdfUtils
         {
             UInt32 result = NativeMethods.InputOutputStream_CreateFromFile(filename, out PdfInputOutputStreamSafeHandle data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfInputOutputStream(data);
@@ -58,7 +58,7 @@ namespace vanillapdf.net.PdfUtils
         {
             UInt32 result = NativeMethods.InputOutputStream_CreateFromMemory(out PdfInputOutputStreamSafeHandle data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfInputOutputStream(data);
@@ -68,7 +68,7 @@ namespace vanillapdf.net.PdfUtils
         {
             UInt32 result = NativeMethods.InputOutputStream_GetInputPosition(Handle, out Int64 data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return data;
@@ -78,7 +78,7 @@ namespace vanillapdf.net.PdfUtils
         {
             UInt32 result = NativeMethods.InputOutputStream_SetInputPosition(Handle, data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
         }
 
@@ -95,7 +95,7 @@ namespace vanillapdf.net.PdfUtils
             try {
                 UInt32 result = NativeMethods.InputOutputStream_Read(Handle, length, pinnedArray.AddrOfPinnedObject(), out Int64 readLength);
                 if (result != PdfReturnValues.ERROR_SUCCESS) {
-                    throw PdfErrors.GetLastErrorException();
+                    throw PdfErrors.GetLastErrorException(result);
                 }
 
                 var convertedLength = Convert.ToInt32(readLength);
@@ -118,7 +118,7 @@ namespace vanillapdf.net.PdfUtils
         {
             UInt32 result = NativeMethods.InputOutputStream_ReadBuffer(Handle, length, out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfBuffer(data);
@@ -128,7 +128,7 @@ namespace vanillapdf.net.PdfUtils
         {
             UInt32 result = NativeMethods.InputOutputStream_GetOutputPosition(Handle, out Int64 data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return data;
@@ -138,7 +138,7 @@ namespace vanillapdf.net.PdfUtils
         {
             UInt32 result = NativeMethods.InputOutputStream_SetOutputPosition(Handle, data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
         }
 
@@ -150,7 +150,7 @@ namespace vanillapdf.net.PdfUtils
         {
             UInt32 result = NativeMethods.InputOutputStream_WriteString(Handle, data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
         }
 
@@ -162,7 +162,7 @@ namespace vanillapdf.net.PdfUtils
         {
             UInt32 result = NativeMethods.InputOutputStream_WriteBuffer(Handle, data.Handle);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
         }
 
@@ -173,7 +173,7 @@ namespace vanillapdf.net.PdfUtils
         {
             UInt32 result = NativeMethods.InputOutputStream_Flush(Handle);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
         }
 

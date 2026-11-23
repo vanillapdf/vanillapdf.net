@@ -26,7 +26,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.UnderlineAnnotation_Create(out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
             return new PdfUnderlineAnnotation(data);
         }
@@ -39,7 +39,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.UnderlineAnnotation_CreateFromRect(rect.Handle, out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
             return new PdfUnderlineAnnotation(data);
         }
@@ -52,7 +52,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.UnderlineAnnotation_FromBaseAnnotation(annotation.AnnotationHandle, out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetErrorException(result);
             }
             return new PdfUnderlineAnnotation(data);
         }
@@ -67,7 +67,7 @@ namespace vanillapdf.net.PdfSemantics
                 UInt32 result = NativeMethods.UnderlineAnnotation_GetQuadPoints(Handle, out var data);
                 if (result == PdfReturnValues.ERROR_OBJECT_MISSING) return null;
                 if (result != PdfReturnValues.ERROR_SUCCESS) {
-                    throw PdfErrors.GetLastErrorException();
+                    throw PdfErrors.GetLastErrorException(result);
                 }
                 return new PdfArrayObject(data);
             }
@@ -75,7 +75,7 @@ namespace vanillapdf.net.PdfSemantics
             {
                 UInt32 result = NativeMethods.UnderlineAnnotation_SetQuadPoints(Handle, value.Handle);
                 if (result != PdfReturnValues.ERROR_SUCCESS) {
-                    throw PdfErrors.GetLastErrorException();
+                    throw PdfErrors.GetLastErrorException(result);
                 }
             }
         }
@@ -90,7 +90,7 @@ namespace vanillapdf.net.PdfSemantics
                 UInt32 result = NativeMethods.UnderlineAnnotation_GetAuthor(Handle, out var data);
                 if (result == PdfReturnValues.ERROR_OBJECT_MISSING) return null;
                 if (result != PdfReturnValues.ERROR_SUCCESS) {
-                    throw PdfErrors.GetLastErrorException();
+                    throw PdfErrors.GetLastErrorException(result);
                 }
                 return new PdfStringObject(data);
             }
@@ -98,7 +98,7 @@ namespace vanillapdf.net.PdfSemantics
             {
                 UInt32 result = NativeMethods.UnderlineAnnotation_SetAuthor(Handle, value.StringHandle);
                 if (result != PdfReturnValues.ERROR_SUCCESS) {
-                    throw PdfErrors.GetLastErrorException();
+                    throw PdfErrors.GetLastErrorException(result);
                 }
             }
         }
@@ -113,7 +113,7 @@ namespace vanillapdf.net.PdfSemantics
                 UInt32 result = NativeMethods.UnderlineAnnotation_GetModificationDate(Handle, out var data);
                 if (result == PdfReturnValues.ERROR_OBJECT_MISSING) return null;
                 if (result != PdfReturnValues.ERROR_SUCCESS) {
-                    throw PdfErrors.GetLastErrorException();
+                    throw PdfErrors.GetLastErrorException(result);
                 }
                 return new PdfDate(data);
             }
@@ -121,7 +121,7 @@ namespace vanillapdf.net.PdfSemantics
             {
                 UInt32 result = NativeMethods.UnderlineAnnotation_SetModificationDate(Handle, value.Handle);
                 if (result != PdfReturnValues.ERROR_SUCCESS) {
-                    throw PdfErrors.GetLastErrorException();
+                    throw PdfErrors.GetLastErrorException(result);
                 }
             }
         }
@@ -136,7 +136,7 @@ namespace vanillapdf.net.PdfSemantics
                 UInt32 result = NativeMethods.UnderlineAnnotation_GetCreationDate(Handle, out var data);
                 if (result == PdfReturnValues.ERROR_OBJECT_MISSING) return null;
                 if (result != PdfReturnValues.ERROR_SUCCESS) {
-                    throw PdfErrors.GetLastErrorException();
+                    throw PdfErrors.GetLastErrorException(result);
                 }
                 return new PdfDate(data);
             }
@@ -144,7 +144,7 @@ namespace vanillapdf.net.PdfSemantics
             {
                 UInt32 result = NativeMethods.UnderlineAnnotation_SetCreationDate(Handle, value.Handle);
                 if (result != PdfReturnValues.ERROR_SUCCESS) {
-                    throw PdfErrors.GetLastErrorException();
+                    throw PdfErrors.GetLastErrorException(result);
                 }
             }
         }

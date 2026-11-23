@@ -28,7 +28,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             UInt32 result = NativeMethods.DictionaryObject_Create(out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfDictionaryObject(data);
@@ -42,7 +42,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             UInt32 result = NativeMethods.DictionaryObject_GetSize(Handle, out UIntPtr data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return data.ToUInt64();
@@ -58,7 +58,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             UInt32 result = NativeMethods.DictionaryObject_Find(Handle, key.Handle, out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             if (LibraryInstance.UpgradePolicy == UpgradePolicy.None) {
@@ -85,7 +85,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             UInt32 result = NativeMethods.DictionaryObject_TryFind(Handle, key.Handle, out var contains, out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             if (!contains) {
@@ -173,7 +173,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             UInt32 result = NativeMethods.DictionaryObject_Contains(Handle, key.Handle, out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return data;
@@ -187,7 +187,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             UInt32 result = NativeMethods.DictionaryObject_GetIterator(Handle, out var value);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfDictionaryObjectIterator(value);
@@ -203,7 +203,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             UInt32 result = NativeMethods.DictionaryObject_Insert(Handle, key.Handle, data.ObjectHandle, overwrite);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
         }
 
@@ -212,7 +212,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             UInt32 result = NativeMethods.DictionaryObject_Remove(Handle, key.Handle, out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return data;
@@ -223,7 +223,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             UInt32 result = NativeMethods.DictionaryObject_Clear(Handle);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
         }
 
