@@ -45,7 +45,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             UInt32 result = NativeMethods.IntegerObject_Create(out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfIntegerObject(data);
@@ -55,7 +55,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             UInt32 result = NativeMethods.IntegerObject_GetIntegerValue(Handle, out var value);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return value;
@@ -65,7 +65,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             UInt32 result = NativeMethods.IntegerObject_SetIntegerValue(Handle, value);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
         }
 
@@ -73,7 +73,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             UInt32 result = NativeMethods.IntegerObject_GetUnsignedIntegerValue(Handle, out var value);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return value;
@@ -83,7 +83,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             UInt32 result = NativeMethods.IntegerObject_SetUnsignedIntegerValue(Handle, value);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
         }
 

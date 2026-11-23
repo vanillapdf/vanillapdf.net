@@ -62,7 +62,7 @@ namespace vanillapdf.net.PdfContents
         {
             UInt32 result = NativeMethods.ContentObjectInlineImage_GetDictionary(Handle, out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfDictionaryObject(data);
@@ -72,7 +72,7 @@ namespace vanillapdf.net.PdfContents
         {
             UInt32 result = NativeMethods.ContentObjectInlineImage_GetData(Handle, out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfBuffer(data);
@@ -82,7 +82,7 @@ namespace vanillapdf.net.PdfContents
         {
             UInt32 result = NativeMethods.ContentObjectInlineImage_GetSamples(Handle, out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfBuffer(data);

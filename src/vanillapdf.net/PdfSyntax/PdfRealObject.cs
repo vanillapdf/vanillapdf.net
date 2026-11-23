@@ -36,7 +36,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             UInt32 result = NativeMethods.RealObject_Create(out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfRealObject(data);
@@ -46,7 +46,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             UInt32 result = NativeMethods.RealObject_GetValue(Handle, out var value);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return value;
@@ -56,7 +56,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             UInt32 result = NativeMethods.RealObject_SetValue(Handle, value);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
         }
 

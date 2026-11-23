@@ -26,7 +26,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.FieldCollection_GetSize(Handle, out UIntPtr data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return data.ToUInt64();
@@ -41,7 +41,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.FieldCollection_At(Handle, new UIntPtr(index), out PdfFieldSafeHandle data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfField(data);

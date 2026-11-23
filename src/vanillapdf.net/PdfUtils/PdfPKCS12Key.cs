@@ -26,7 +26,7 @@ namespace vanillapdf.net.PdfUtils
         {
             UInt32 result = NativeMethods.PKCS12Key_CreateFromFile(filename, password, out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfPKCS12Key(data);
@@ -42,7 +42,7 @@ namespace vanillapdf.net.PdfUtils
         {
             UInt32 result = NativeMethods.PKCS12Key_CreateFromBuffer(buffer.Handle, password, out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfPKCS12Key(data);

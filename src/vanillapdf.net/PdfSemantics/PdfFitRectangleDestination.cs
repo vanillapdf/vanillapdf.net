@@ -38,7 +38,7 @@ namespace vanillapdf.net.PdfSemantics
                 UInt32 result = NativeMethods.FitRectangleDestination_GetLeft(Handle, out var data);
                 if (result == PdfReturnValues.ERROR_OBJECT_MISSING) return null;
                 if (result != PdfReturnValues.ERROR_SUCCESS) {
-                    throw PdfErrors.GetLastErrorException();
+                    throw PdfErrors.GetLastErrorException(result);
                 }
 
                 return new PdfObject(data);
@@ -55,7 +55,7 @@ namespace vanillapdf.net.PdfSemantics
                 UInt32 result = NativeMethods.FitRectangleDestination_GetBottom(Handle, out var data);
                 if (result == PdfReturnValues.ERROR_OBJECT_MISSING) return null;
                 if (result != PdfReturnValues.ERROR_SUCCESS) {
-                    throw PdfErrors.GetLastErrorException();
+                    throw PdfErrors.GetLastErrorException(result);
                 }
 
                 return new PdfObject(data);
@@ -72,7 +72,7 @@ namespace vanillapdf.net.PdfSemantics
                 UInt32 result = NativeMethods.FitRectangleDestination_GetRight(Handle, out var data);
                 if (result == PdfReturnValues.ERROR_OBJECT_MISSING) return null;
                 if (result != PdfReturnValues.ERROR_SUCCESS) {
-                    throw PdfErrors.GetLastErrorException();
+                    throw PdfErrors.GetLastErrorException(result);
                 }
 
                 return new PdfObject(data);
@@ -89,7 +89,7 @@ namespace vanillapdf.net.PdfSemantics
                 UInt32 result = NativeMethods.FitRectangleDestination_GetTop(Handle, out var data);
                 if (result == PdfReturnValues.ERROR_OBJECT_MISSING) return null;
                 if (result != PdfReturnValues.ERROR_SUCCESS) {
-                    throw PdfErrors.GetLastErrorException();
+                    throw PdfErrors.GetLastErrorException(result);
                 }
 
                 return new PdfObject(data);

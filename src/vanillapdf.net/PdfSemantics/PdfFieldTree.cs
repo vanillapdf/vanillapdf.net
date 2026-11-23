@@ -44,7 +44,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.FieldTree_CreateFromDocument(document.Handle, out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfFieldTree(data);
@@ -58,7 +58,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.FieldTree_GetFieldCount(Handle, out UIntPtr data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return data.ToUInt64();
@@ -73,7 +73,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.FieldTree_GetField(Handle, new UIntPtr(index), out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfField(data);
@@ -98,7 +98,7 @@ namespace vanillapdf.net.PdfSemantics
             }
 
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfField(data);
@@ -113,7 +113,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.FieldTree_GetRootChildCount(Handle, out UIntPtr data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return data.ToUInt64();
@@ -128,7 +128,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.FieldTree_GetRootChild(Handle, new UIntPtr(index), out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfField(data);
@@ -146,7 +146,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.FieldTree_AddRootChild(Handle, child.Handle);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
         }
 
@@ -159,7 +159,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.FieldTree_InsertRootChild(Handle, new UIntPtr(index), child.Handle);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
         }
 
@@ -175,7 +175,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.FieldTree_AddChild(Handle, parent.Handle, child.Handle);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
         }
 
@@ -189,7 +189,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.FieldTree_InsertChild(Handle, parent.Handle, new UIntPtr(index), child.Handle);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
         }
 
@@ -205,7 +205,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.FieldTree_RemoveChild(Handle, field.Handle);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
         }
 
@@ -219,7 +219,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.FieldTree_Invalidate(Handle);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
         }
 

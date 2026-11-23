@@ -27,7 +27,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             UInt32 result = NativeMethods.XrefChainIterator_GetValue(Handle, out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfXref(data);
@@ -40,7 +40,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             UInt32 result = NativeMethods.XrefChainIterator_Next(Handle);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
         }
 
@@ -52,7 +52,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             UInt32 result = NativeMethods.XrefChainIterator_IsValid(Handle, out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return data;

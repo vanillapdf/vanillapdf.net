@@ -30,7 +30,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.NamedDestinations_Contains(Handle, name.Handle, out bool contains);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return contains;
@@ -46,7 +46,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.NamedDestinations_Find(Handle, name.Handle, out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfDestination(data);

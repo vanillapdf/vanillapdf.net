@@ -41,7 +41,7 @@ namespace vanillapdf.net.PdfUtils
                 out var resultHandle);
 
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new SignatureVerificationResult(resultHandle);

@@ -31,7 +31,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.FreeTextAnnotation_Create(rect.Handle, contents.Handle, defaultAppearance.Handle, out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
             return new PdfFreeTextAnnotation(data);
         }
@@ -59,7 +59,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.FreeTextAnnotation_FromBaseAnnotation(annotation.AnnotationHandle, out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetErrorException(result);
             }
             return new PdfFreeTextAnnotation(data);
         }
@@ -76,7 +76,7 @@ namespace vanillapdf.net.PdfSemantics
                 UInt32 result = NativeMethods.FreeTextAnnotation_GetDefaultAppearance(Handle, out var data);
                 if (result == PdfReturnValues.ERROR_OBJECT_MISSING) return null;
                 if (result != PdfReturnValues.ERROR_SUCCESS) {
-                    throw PdfErrors.GetLastErrorException();
+                    throw PdfErrors.GetLastErrorException(result);
                 }
                 return new PdfLiteralStringObject(data);
             }
@@ -84,7 +84,7 @@ namespace vanillapdf.net.PdfSemantics
             {
                 UInt32 result = NativeMethods.FreeTextAnnotation_SetDefaultAppearance(Handle, value.Handle);
                 if (result != PdfReturnValues.ERROR_SUCCESS) {
-                    throw PdfErrors.GetLastErrorException();
+                    throw PdfErrors.GetLastErrorException(result);
                 }
             }
         }
@@ -132,7 +132,7 @@ namespace vanillapdf.net.PdfSemantics
                 UInt32 result = NativeMethods.FreeTextAnnotation_GetAuthor(Handle, out var data);
                 if (result == PdfReturnValues.ERROR_OBJECT_MISSING) return null;
                 if (result != PdfReturnValues.ERROR_SUCCESS) {
-                    throw PdfErrors.GetLastErrorException();
+                    throw PdfErrors.GetLastErrorException(result);
                 }
                 return new PdfStringObject(data);
             }
@@ -140,7 +140,7 @@ namespace vanillapdf.net.PdfSemantics
             {
                 UInt32 result = NativeMethods.FreeTextAnnotation_SetAuthor(Handle, value.StringHandle);
                 if (result != PdfReturnValues.ERROR_SUCCESS) {
-                    throw PdfErrors.GetLastErrorException();
+                    throw PdfErrors.GetLastErrorException(result);
                 }
             }
         }
@@ -155,7 +155,7 @@ namespace vanillapdf.net.PdfSemantics
                 UInt32 result = NativeMethods.FreeTextAnnotation_GetModificationDate(Handle, out var data);
                 if (result == PdfReturnValues.ERROR_OBJECT_MISSING) return null;
                 if (result != PdfReturnValues.ERROR_SUCCESS) {
-                    throw PdfErrors.GetLastErrorException();
+                    throw PdfErrors.GetLastErrorException(result);
                 }
                 return new PdfDate(data);
             }
@@ -163,7 +163,7 @@ namespace vanillapdf.net.PdfSemantics
             {
                 UInt32 result = NativeMethods.FreeTextAnnotation_SetModificationDate(Handle, value.Handle);
                 if (result != PdfReturnValues.ERROR_SUCCESS) {
-                    throw PdfErrors.GetLastErrorException();
+                    throw PdfErrors.GetLastErrorException(result);
                 }
             }
         }
@@ -178,7 +178,7 @@ namespace vanillapdf.net.PdfSemantics
                 UInt32 result = NativeMethods.FreeTextAnnotation_GetCreationDate(Handle, out var data);
                 if (result == PdfReturnValues.ERROR_OBJECT_MISSING) return null;
                 if (result != PdfReturnValues.ERROR_SUCCESS) {
-                    throw PdfErrors.GetLastErrorException();
+                    throw PdfErrors.GetLastErrorException(result);
                 }
                 return new PdfDate(data);
             }
@@ -186,7 +186,7 @@ namespace vanillapdf.net.PdfSemantics
             {
                 UInt32 result = NativeMethods.FreeTextAnnotation_SetCreationDate(Handle, value.Handle);
                 if (result != PdfReturnValues.ERROR_SUCCESS) {
-                    throw PdfErrors.GetLastErrorException();
+                    throw PdfErrors.GetLastErrorException(result);
                 }
             }
         }

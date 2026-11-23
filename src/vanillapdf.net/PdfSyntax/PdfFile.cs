@@ -59,7 +59,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             UInt32 result = NativeMethods.File_Open(filename, out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfFile(data);
@@ -75,7 +75,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             UInt32 result = NativeMethods.File_OpenWithStrategy(filename, strategy, out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfFile(data);
@@ -91,7 +91,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             UInt32 result = NativeMethods.File_OpenStream(stream.Handle, name, out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfFile(data);
@@ -107,7 +107,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             UInt32 result = NativeMethods.File_Create(filename, out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfFile(data);
@@ -124,7 +124,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             UInt32 result = NativeMethods.File_CreateWithStrategy(filename, strategy, out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfFile(data);
@@ -140,7 +140,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             UInt32 result = NativeMethods.File_CreateStream(stream.Handle, name, out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfFile(data);
@@ -153,7 +153,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             UInt32 result = NativeMethods.File_Initialize(Handle);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
         }
 
@@ -161,7 +161,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             UInt32 result = NativeMethods.File_GetVersion(Handle, out PdfVersion data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return EnumUtil<PdfVersion>.CheckedCast(data);
@@ -171,7 +171,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             UInt32 result = NativeMethods.File_GetFilename(Handle, out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             using (var buffer = new PdfBuffer(data)) {
@@ -183,7 +183,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             UInt32 result = NativeMethods.File_IsEncrypted(Handle, out bool data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return data;
@@ -226,7 +226,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             UInt32 result = NativeMethods.File_XrefChain(Handle, out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfXrefChain(data);
