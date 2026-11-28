@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Diagnostics;
 using System.Text;
 using vanillapdf.net.Interop;
 using vanillapdf.net.Utils;
@@ -83,6 +84,9 @@ namespace vanillapdf.net.PdfUtils
         /// <param name="result">Return code of the failed native call</param>
         internal static PdfUnmanagedException GetLastErrorException(uint result)
         {
+            // Every failing non-trivial native call stores its own code as the last error
+            Debug.Assert(GetLastError() == result, "Native call failed without storing its return code as the last error");
+
             string message = GetLastErrorMessage();
             return PdfUnmanagedException.GetException(result, message);
         }
