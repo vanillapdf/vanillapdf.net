@@ -57,6 +57,17 @@ namespace vanillapdf.net.PdfSemantics
         }
 
         /// <summary>
+        /// The NeedAppearances flag. When true, the viewer should regenerate the field
+        /// appearances from their values instead of using the stored appearance streams.
+        /// Returns false when the entry is absent, which is the spec default.
+        /// </summary>
+        public bool NeedAppearances
+        {
+            get => GetNeedAppearances();
+            set => SetNeedAppearances(value);
+        }
+
+        /// <summary>
         /// Get the collection of all fields in this AcroForm.
         /// </summary>
         /// <returns>The <see cref="PdfFieldCollection"/>, or null if no fields entry exists.</returns>
@@ -203,6 +214,28 @@ namespace vanillapdf.net.PdfSemantics
             }
 
             return new PdfStringObject(data);
+        }
+
+        private bool GetNeedAppearances()
+        {
+            UInt32 result = NativeMethods.InteractiveForm_GetNeedAppearances(Handle, out bool data);
+            if (result == PdfReturnValues.ERROR_OBJECT_MISSING) {
+                return false;
+            }
+
+            if (result != PdfReturnValues.ERROR_SUCCESS) {
+                throw PdfErrors.GetLastErrorException();
+            }
+
+            return data;
+        }
+
+        private void SetNeedAppearances(bool value)
+        {
+            UInt32 result = NativeMethods.InteractiveForm_SetNeedAppearances(Handle, value);
+            if (result != PdfReturnValues.ERROR_SUCCESS) {
+                throw PdfErrors.GetLastErrorException();
+            }
         }
 
         /// <summary>
