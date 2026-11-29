@@ -36,7 +36,7 @@ namespace vanillapdf.net.PdfSemantics
         /// <summary>
         /// Get \ref PdfPageObject at index in the current \ref PdfPageTree
         /// </summary>
-        /// <param name="index">Index of \ref PdfPageObject to be returned</param>
+        /// <param name="index">1-based index of \ref PdfPageObject to be returned</param>
         /// <returns>Handle to \ref PdfPageObject at <p>index</p> on success, throws exception on failure</returns>
         public PdfPageObject GetPage(UInt64 index)
         {
@@ -51,7 +51,7 @@ namespace vanillapdf.net.PdfSemantics
         /// <summary>
         /// Insert a page into the tree at the given index.
         /// </summary>
-        /// <param name="index">Zero based position where the page should be inserted.</param>
+        /// <param name="index">1-based position where the page should be inserted; the page count plus one appends.</param>
         /// <param name="data">Page object to insert.</param>
         public void InsertPage(UInt64 index, PdfPageObject data)
         {
@@ -76,7 +76,7 @@ namespace vanillapdf.net.PdfSemantics
         /// <summary>
         /// Remove the page at the specified index from the tree.
         /// </summary>
-        /// <param name="index">Zero based index of the page to remove.</param>
+        /// <param name="index">1-based index of the page to remove.</param>
         public void RemovePage(UInt64 index)
         {
             UInt32 result = NativeMethods.PageTree_RemovePage(Handle, new UIntPtr(index));
