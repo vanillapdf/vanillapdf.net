@@ -79,8 +79,12 @@ namespace vanillapdf.net.PdfUtils
         }
 
         /// <summary>
-        /// ANSI string representation of the binary data
+        /// ASCII string representation of the binary data
         /// </summary>
+        /// <remarks>
+        /// Every byte above 127 reads back as '?', and every non-ASCII character is written as '?'.
+        /// For the text of a PDF string object use <see cref="PdfSyntax.PdfStringObject.TextValue"/>.
+        /// </remarks>
         public string StringData
         {
             get { return GetDataString(); }
