@@ -104,7 +104,7 @@ namespace vanillapdf.net.PdfContents
         }
 
         /// <summary>
-        /// Get contant instruction iterator
+        /// Get content instruction iterator
         /// </summary>
         /// <returns>Handle to iterator for enumerating content instructions on success, throws exception on failure</returns>
         public PdfContentInstructionCollectionIterator GetIterator()
@@ -124,7 +124,7 @@ namespace vanillapdf.net.PdfContents
             Handle?.Dispose();
         }
 
-        #region IEnumerable<PdfXref>
+        #region IEnumerable<PdfContentInstruction>
 
         /// <inheritdoc cref="IEnumerable.GetEnumerator" />
         public IEnumerator<PdfContentInstruction> GetEnumerator()
