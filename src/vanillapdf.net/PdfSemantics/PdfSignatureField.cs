@@ -56,7 +56,7 @@ namespace vanillapdf.net.PdfSemantics
         /// Returns null if no signature value is present.
         /// </summary>
         /// <returns>The <see cref="PdfDigitalSignature"/>, or null if the field is unsigned.</returns>
-        public PdfDigitalSignature GetValue()
+        public PdfDigitalSignature? GetValue()
         {
             UInt32 result = NativeMethods.SignatureField_GetValue(SignatureFieldHandle, out PdfDigitalSignatureSafeHandle data);
             if (result == PdfReturnValues.ERROR_OBJECT_MISSING) {

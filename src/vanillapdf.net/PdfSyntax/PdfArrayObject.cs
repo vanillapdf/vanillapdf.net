@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using vanillapdf.net.Interop;
 using vanillapdf.net.PdfSyntax.Extensions;
 using vanillapdf.net.PdfUtils;
@@ -109,7 +110,7 @@ namespace vanillapdf.net.PdfSyntax
         /// <param name="index">Zero based position of the element.</param>
         /// <param name="value">The element converted to <typeparamref name="T"/> if type matches.</param>
         /// <returns><c>true</c> if the element is of the expected type.</returns>
-        public bool TryGetValueAs<T>(UInt64 index, out T value) where T : PdfObject
+        public bool TryGetValueAs<T>(UInt64 index, [NotNullWhen(true)] out T? value) where T : PdfObject
         {
             var pdfObject = GetValue(index);
 
@@ -209,7 +210,7 @@ namespace vanillapdf.net.PdfSyntax
         /// </summary>
         /// <param name="data">Handle to \ref PdfObject to be converted</param>
         /// <returns>A new instance of \ref PdfArrayObject if the object is an array, null otherwise</returns>
-        public static PdfArrayObject TryFromObject(PdfObject data)
+        public static PdfArrayObject? TryFromObject(PdfObject data)
         {
             if (data.GetObjectType() != PdfObjectType.Array) {
                 return null;

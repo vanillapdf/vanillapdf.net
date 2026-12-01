@@ -19,7 +19,7 @@ namespace vanillapdf.net.PdfUtils
             PdfBuffer signedData,
             PdfBuffer signatureContents,
             TrustedCertificateStore trustedStore,
-            SignatureVerificationSettings settings = null)
+            SignatureVerificationSettings? settings = null)
         {
             return SignatureVerifier.Verify(signedData, signatureContents, trustedStore, settings);
         }

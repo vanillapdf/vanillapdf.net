@@ -21,7 +21,7 @@ namespace vanillapdf.net.PdfSyntax.Extensions
         /// Returns the entry as the specified type, or null if type doesn't match.
         /// Caller must dispose the returned object.
         /// </summary>
-        public static T As<T>(this PdfXrefEntry entry) where T : PdfXrefEntry
+        public static T? As<T>(this PdfXrefEntry entry) where T : PdfXrefEntry
         {
             var upgraded = entry.Upgrade();
             if (upgraded is T result) {

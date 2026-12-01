@@ -46,7 +46,7 @@ namespace vanillapdf.net.PdfSyntax
         /// </summary>
         /// <param name="data">Handle to \ref PdfObject to be converted</param>
         /// <returns>A new instance of \ref PdfNullObject if the object is null type, null otherwise</returns>
-        public static PdfNullObject TryFromObject(PdfObject data)
+        public static PdfNullObject? TryFromObject(PdfObject data)
         {
             if (data.GetObjectType() != PdfObjectType.Null) {
                 return null;

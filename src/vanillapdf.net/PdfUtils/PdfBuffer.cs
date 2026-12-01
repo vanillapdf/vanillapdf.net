@@ -236,7 +236,7 @@ namespace vanillapdf.net.PdfUtils
         /// </summary>
         /// <param name="other">Other buffer to be compared</param>
         /// <returns>True when the buffer data are equal, false if not equal, throws exception on failure</returns>
-        public bool Equals(PdfBuffer other)
+        public bool Equals(PdfBuffer? other)
         {
             if (other == null) {
                 return false;
@@ -279,7 +279,7 @@ namespace vanillapdf.net.PdfUtils
         }
 
         /// <inheritdoc/>
-        public override bool Equals(object obj)
+        public override bool Equals(object? obj)
         {
             if (obj is PdfBuffer) {
                 return Equals(obj as PdfBuffer);

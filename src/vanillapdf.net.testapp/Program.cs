@@ -42,6 +42,12 @@ namespace vanillapdf.net.testapp
                     using (var catalog = document.GetCatalog())
                     using (var pages = catalog.GetPages())
                     {
+                        if (pages == null)
+                        {
+                            Console.Error.WriteLine("The document has no page tree.");
+                            return 1;
+                        }
+
                         var pageCount = pages.GetPageCount();
                         Console.WriteLine($"  Page Count: {pageCount}");
 

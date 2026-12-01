@@ -73,7 +73,7 @@ namespace vanillapdf.net.PdfSyntax
         /// </summary>
         /// <param name="data">Handle to \ref PdfObject to be converted</param>
         /// <returns>A new instance of \ref PdfStringObject if the object is a string, null otherwise</returns>
-        public static PdfStringObject TryFromObject(PdfObject data)
+        public static PdfStringObject? TryFromObject(PdfObject data)
         {
             if (data.GetObjectType() != PdfObjectType.String) {
                 return null;

@@ -35,7 +35,7 @@ namespace vanillapdf.net.PdfSemantics
         /// Returns null if absent.
         /// </summary>
         /// <returns>The <see cref="PdfStringObject"/> holding the value, or null.</returns>
-        public PdfStringObject GetValue()
+        public PdfStringObject? GetValue()
         {
             UInt32 result = NativeMethods.ChoiceField_GetValue(ChoiceFieldHandle, out PdfStringObjectSafeHandle data);
             if (result == PdfReturnValues.ERROR_OBJECT_MISSING) {

@@ -21,7 +21,7 @@ namespace vanillapdf.net.PdfSemantics.Extensions
         /// Returns the action as the specified type, or null if type doesn't match.
         /// Caller must dispose the returned object.
         /// </summary>
-        public static T As<T>(this PdfAction action) where T : PdfAction
+        public static T? As<T>(this PdfAction action) where T : PdfAction
         {
             var upgraded = action.Upgrade();
             if (upgraded is T result) {

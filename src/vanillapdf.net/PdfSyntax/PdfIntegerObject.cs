@@ -118,7 +118,7 @@ namespace vanillapdf.net.PdfSyntax
         /// </summary>
         /// <param name="data">Handle to \ref PdfObject to be converted</param>
         /// <returns>A new instance of \ref PdfIntegerObject if the object is an integer, null otherwise</returns>
-        public static PdfIntegerObject TryFromObject(PdfObject data)
+        public static PdfIntegerObject? TryFromObject(PdfObject data)
         {
             var objectType = data.GetObjectType();
             if (objectType != PdfObjectType.Integer && objectType != PdfObjectType.Real) {

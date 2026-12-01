@@ -1,4 +1,5 @@
 using System;
+using System.Diagnostics.CodeAnalysis;
 using vanillapdf.net.Interop;
 using vanillapdf.net.PdfSyntax;
 using vanillapdf.net.PdfUtils;
@@ -59,7 +60,8 @@ namespace vanillapdf.net.PdfSemantics
         /// <summary>
         /// Get or set the annotation contents (text).
         /// </summary>
-        public PdfLiteralStringObject Contents
+        [DisallowNull]
+        public PdfLiteralStringObject? Contents
         {
             get
             {
@@ -82,7 +84,8 @@ namespace vanillapdf.net.PdfSemantics
         /// <summary>
         /// Get or set the annotation color.
         /// </summary>
-        public PdfColor Color
+        [DisallowNull]
+        public PdfColor? Color
         {
             get
             {
@@ -129,7 +132,8 @@ namespace vanillapdf.net.PdfSemantics
         /// stream out of an appearance slot's state subdictionary.
         /// Returns null if the entry is not present.
         /// </summary>
-        public PdfNameObject AppearanceState
+        [DisallowNull]
+        public PdfNameObject? AppearanceState
         {
             get => GetAppearanceState();
             set => SetAppearanceState(value);
@@ -155,7 +159,7 @@ namespace vanillapdf.net.PdfSemantics
         /// The appearance stream, or null when the annotation has no appearance dictionary,
         /// the slot is absent, or none of its appearance states is selected.
         /// </returns>
-        public PdfFormXObject GetAppearance(PdfAppearanceType type)
+        public PdfFormXObject? GetAppearance(PdfAppearanceType type)
         {
             UInt32 result = NativeMethods.Annotation_GetAppearance(AnnotationHandle, (Int32)type, out var data);
             if (result == PdfReturnValues.ERROR_OBJECT_MISSING) {
@@ -186,7 +190,7 @@ namespace vanillapdf.net.PdfSemantics
             }
         }
 
-        private PdfNameObject GetAppearanceState()
+        private PdfNameObject? GetAppearanceState()
         {
             UInt32 result = NativeMethods.Annotation_GetAppearanceState(AnnotationHandle, out var data);
             if (result == PdfReturnValues.ERROR_OBJECT_MISSING) {

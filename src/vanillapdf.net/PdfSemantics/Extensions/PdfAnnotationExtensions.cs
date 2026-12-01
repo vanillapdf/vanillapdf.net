@@ -21,7 +21,7 @@ namespace vanillapdf.net.PdfSemantics.Extensions
         /// Returns the annotation as the specified type, or null if type doesn't match.
         /// Caller must dispose the returned object.
         /// </summary>
-        public static T As<T>(this PdfAnnotation annotation) where T : PdfAnnotation
+        public static T? As<T>(this PdfAnnotation annotation) where T : PdfAnnotation
         {
             var upgraded = annotation.Upgrade();
             if (upgraded is T result) {

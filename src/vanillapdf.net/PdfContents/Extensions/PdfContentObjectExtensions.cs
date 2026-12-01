@@ -19,7 +19,7 @@ namespace vanillapdf.net.PdfContents.Extensions
         /// Returns the content object as the specified type, or null if type doesn't match.
         /// Caller must dispose the returned object.
         /// </summary>
-        public static T As<T>(this PdfContentObject obj) where T : PdfContentObject
+        public static T? As<T>(this PdfContentObject obj) where T : PdfContentObject
         {
             var upgraded = obj.Upgrade();
             if (upgraded is T result) {

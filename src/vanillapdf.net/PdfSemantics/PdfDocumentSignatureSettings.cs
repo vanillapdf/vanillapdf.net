@@ -1,4 +1,5 @@
 using System;
+using System.Diagnostics.CodeAnalysis;
 using vanillapdf.net.Interop;
 using vanillapdf.net.PdfSyntax;
 using vanillapdf.net.PdfUtils;
@@ -109,7 +110,8 @@ namespace vanillapdf.net.PdfSemantics
         /// Defaults to adbe.pkcs7.detached. The library does not interpret the value: a custom
         /// signing key has to produce what the declared encoding requires.
         /// </remarks>
-        public PdfNameObject SubFilter
+        [DisallowNull]
+        public PdfNameObject? SubFilter
         {
             get { return GetSubFilter(); }
             set { SetSubFilter(value); }
@@ -273,7 +275,7 @@ namespace vanillapdf.net.PdfSemantics
             }
         }
 
-        private PdfNameObject GetSubFilter()
+        private PdfNameObject? GetSubFilter()
         {
             UInt32 result = NativeMethods.DocumentSignatureSettings_GetSubFilter(Handle, out var data);
             if (result == PdfReturnValues.ERROR_OBJECT_MISSING) {

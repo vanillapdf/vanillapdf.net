@@ -1,4 +1,5 @@
 using System;
+using System.Diagnostics.CodeAnalysis;
 using vanillapdf.net.Interop;
 using vanillapdf.net.PdfSyntax;
 using vanillapdf.net.PdfUtils;
@@ -71,7 +72,7 @@ namespace vanillapdf.net.PdfSemantics
         /// <param name="name">The string name to look up.</param>
         /// <param name="destination">The destination if found.</param>
         /// <returns>True if the name was found.</returns>
-        public bool TryFind(PdfStringObject name, out PdfDestination destination)
+        public bool TryFind(PdfStringObject name, [NotNullWhen(true)] out PdfDestination? destination)
         {
             UInt32 result = NativeMethods.DestinationNameTree_TryFind(Handle, name.StringHandle, out var data, out bool found);
             if (result != PdfReturnValues.ERROR_SUCCESS) {

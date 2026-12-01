@@ -31,7 +31,7 @@ namespace vanillapdf.net.PdfSemantics
         /// <summary>
         /// Get the left coordinate (null means no change from current position).
         /// </summary>
-        public PdfObject Left
+        public PdfObject? Left
         {
             get
             {
@@ -48,7 +48,7 @@ namespace vanillapdf.net.PdfSemantics
         /// <summary>
         /// Get the top coordinate (null means no change from current position).
         /// </summary>
-        public PdfObject Top
+        public PdfObject? Top
         {
             get
             {
@@ -65,7 +65,7 @@ namespace vanillapdf.net.PdfSemantics
         /// <summary>
         /// Get the zoom factor (null means no change from current zoom).
         /// </summary>
-        public PdfObject Zoom
+        public PdfObject? Zoom
         {
             get
             {

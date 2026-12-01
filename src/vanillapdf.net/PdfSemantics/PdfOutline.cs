@@ -29,7 +29,7 @@ namespace vanillapdf.net.PdfSemantics
         /// <summary>
         /// An outline item dictionary representing the first top-level item in the outline.
         /// </summary>
-        public PdfOutlineItem First
+        public PdfOutlineItem? First
         {
             get { return GetFirst(); }
         }
@@ -37,7 +37,7 @@ namespace vanillapdf.net.PdfSemantics
         /// <summary>
         /// An outline item dictionary representing the last top-level item in the outline.
         /// </summary>
-        public PdfOutlineItem Last
+        public PdfOutlineItem? Last
         {
             get { return GetLast(); }
         }
@@ -47,12 +47,12 @@ namespace vanillapdf.net.PdfSemantics
         /// The value cannot be negative.
         /// This entry shall be omitted if there are no open outline items.
         /// </summary>
-        public PdfIntegerObject Count
+        public PdfIntegerObject? Count
         {
             get { return GetCount(); }
         }
 
-        private PdfOutlineItem GetFirst()
+        private PdfOutlineItem? GetFirst()
         {
             UInt32 result = NativeMethods.Outline_GetFirst(Handle, out var data);
             if (result == PdfReturnValues.ERROR_OBJECT_MISSING) {
@@ -66,7 +66,7 @@ namespace vanillapdf.net.PdfSemantics
             return new PdfOutlineItem(data);
         }
 
-        private PdfOutlineItem GetLast()
+        private PdfOutlineItem? GetLast()
         {
             UInt32 result = NativeMethods.Outline_GetLast(Handle, out var data);
             if (result == PdfReturnValues.ERROR_OBJECT_MISSING) {
@@ -80,7 +80,7 @@ namespace vanillapdf.net.PdfSemantics
             return new PdfOutlineItem(data);
         }
 
-        private PdfIntegerObject GetCount()
+        private PdfIntegerObject? GetCount()
         {
             UInt32 result = NativeMethods.Outline_GetCount(Handle, out var data);
             if (result == PdfReturnValues.ERROR_OBJECT_MISSING) {

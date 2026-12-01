@@ -137,7 +137,7 @@ namespace vanillapdf.net.PdfSyntax
         /// </summary>
         /// <param name="data">Handle to \ref PdfObject to be converted</param>
         /// <returns>A new instance of \ref PdfNameObject if the object is a name, null otherwise</returns>
-        public static PdfNameObject TryFromObject(PdfObject data)
+        public static PdfNameObject? TryFromObject(PdfObject data)
         {
             if (data.GetObjectType() != PdfObjectType.Name) {
                 return null;
@@ -149,7 +149,7 @@ namespace vanillapdf.net.PdfSyntax
         #region IEquatable<PdfNameObject>
 
         /// <inheritdoc/>
-        public bool Equals(PdfNameObject other)
+        public bool Equals(PdfNameObject? other)
         {
             if (other == null) {
                 return false;
@@ -168,7 +168,7 @@ namespace vanillapdf.net.PdfSyntax
         #region object
 
         /// <inheritdoc/>
-        public override bool Equals(object obj)
+        public override bool Equals(object? obj)
         {
             if (obj is PdfNameObject) {
                 return Equals(obj as PdfNameObject);

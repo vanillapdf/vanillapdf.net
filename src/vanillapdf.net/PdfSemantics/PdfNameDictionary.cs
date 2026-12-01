@@ -51,7 +51,7 @@ namespace vanillapdf.net.PdfSemantics
         /// Use ContainsDestinations() to check if it exists first.
         /// </summary>
         /// <returns>The destination name tree, or null if it does not exist.</returns>
-        public PdfDestinationNameTree GetDestinations()
+        public PdfDestinationNameTree? GetDestinations()
         {
             UInt32 result = NativeMethods.NameDictionary_GetDestinations(Handle, out var data);
             if (result == PdfReturnValues.ERROR_OBJECT_MISSING) {

@@ -52,7 +52,7 @@ namespace vanillapdf.net.PdfSemantics
         /// (see 9.10, "Extraction of Text Content").
         /// </summary>
         /// <returns>New instance of PdfUnicodeCharacterMap on success, throws exception on failure</returns>
-        public PdfUnicodeCharacterMap GetUnicodeMap()
+        public PdfUnicodeCharacterMap? GetUnicodeMap()
         {
             UInt32 result = NativeMethods.Font_GetUnicodeMap(FontHandle, out var data);
             if (result == PdfReturnValues.ERROR_OBJECT_MISSING) {

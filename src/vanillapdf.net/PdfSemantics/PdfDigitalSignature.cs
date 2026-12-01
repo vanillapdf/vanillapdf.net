@@ -22,62 +22,62 @@ namespace vanillapdf.net.PdfSemantics
         /// The name of the person or authority signing the document (/Name entry),
         /// or null if not present.
         /// </summary>
-        public PdfStringObject Name => GetName();
+        public PdfStringObject? Name => GetName();
 
         /// <summary>
         /// The reason for the signing (/Reason entry), such as "I agree...",
         /// or null if not present.
         /// </summary>
-        public PdfStringObject Reason => GetReason();
+        public PdfStringObject? Reason => GetReason();
 
         /// <summary>
         /// The CPU host name or physical location of the signing (/Location entry),
         /// or null if not present.
         /// </summary>
-        public PdfStringObject Location => GetLocation();
+        public PdfStringObject? Location => GetLocation();
 
         /// <summary>
         /// The information provided by the signer to enable a recipient
         /// to contact the signer (/ContactInfo entry), or null if not present.
         /// </summary>
-        public PdfStringObject ContactInfo => GetContactInfo();
+        public PdfStringObject? ContactInfo => GetContactInfo();
 
         /// <summary>
         /// The time of signing (/M entry), or null if not present.
         /// Depending on the signature handler, this may be a normal unverified computer time
         /// or a time generated in a verifiable way from a secure time server.
         /// </summary>
-        public PdfDate SigningTime => GetSigningTime();
+        public PdfDate? SigningTime => GetSigningTime();
 
         /// <summary>
         /// The version of the signature handler that was used to create the signature (/R entry),
         /// or null if not present.
         /// </summary>
-        public PdfIntegerObject Revision => GetRevision();
+        public PdfIntegerObject? Revision => GetRevision();
 
         /// <summary>
         /// The X.509 certificate chain used when signing (/Cert entry),
         /// or null if not present. The signing certificate appears first.
         /// </summary>
-        public PdfStringObject Certificate => GetCertificate();
+        public PdfStringObject? Certificate => GetCertificate();
 
         /// <summary>
         /// The signature value (/Contents entry), or null if not present.
         /// For public-key signatures this is a DER-encoded PKCS#1 or PKCS#7 binary data object.
         /// </summary>
-        public PdfHexadecimalStringObject Contents => GetContents();
+        public PdfHexadecimalStringObject? Contents => GetContents();
 
         /// <summary>
         /// The exact byte ranges used for the digest calculation (/ByteRange entry),
         /// or null if not present.
         /// </summary>
-        public PdfByteRangeCollection ByteRange => GetByteRange();
+        public PdfByteRangeCollection? ByteRange => GetByteRange();
 
         /// <summary>
         /// The encoding of the signature value (/SubFilter entry), such as adbe.pkcs7.detached,
         /// ETSI.CAdES.detached or ETSI.RFC3161, the last one marking a document timestamp.
         /// </summary>
-        public PdfNameObject SubFilter => GetSubFilter();
+        public PdfNameObject? SubFilter => GetSubFilter();
 
         /// <summary>
         /// Verify this digital signature against the given document and trust store.
@@ -86,7 +86,7 @@ namespace vanillapdf.net.PdfSemantics
         /// <param name="store">Trusted certificate store for chain validation.</param>
         /// <param name="settings">Verification settings (optional, null for defaults).</param>
         /// <returns>Verification result with status and details.</returns>
-        public SignatureVerificationResult Verify(PdfDocument document, TrustedCertificateStore store, SignatureVerificationSettings settings = null)
+        public SignatureVerificationResult Verify(PdfDocument document, TrustedCertificateStore store, SignatureVerificationSettings? settings = null)
         {
             if (document == null) throw new ArgumentNullException(nameof(document));
             if (store == null) throw new ArgumentNullException(nameof(store));
@@ -109,7 +109,7 @@ namespace vanillapdf.net.PdfSemantics
 
         #region Private Methods
 
-        private PdfStringObject GetName()
+        private PdfStringObject? GetName()
         {
             UInt32 result = NativeMethods.DigitalSignature_GetName(Handle, out PdfStringObjectSafeHandle data);
             if (result == PdfReturnValues.ERROR_OBJECT_MISSING) {
@@ -121,7 +121,7 @@ namespace vanillapdf.net.PdfSemantics
             return new PdfStringObject(data);
         }
 
-        private PdfStringObject GetReason()
+        private PdfStringObject? GetReason()
         {
             UInt32 result = NativeMethods.DigitalSignature_GetReason(Handle, out PdfStringObjectSafeHandle data);
             if (result == PdfReturnValues.ERROR_OBJECT_MISSING) {
@@ -133,7 +133,7 @@ namespace vanillapdf.net.PdfSemantics
             return new PdfStringObject(data);
         }
 
-        private PdfStringObject GetLocation()
+        private PdfStringObject? GetLocation()
         {
             UInt32 result = NativeMethods.DigitalSignature_GetLocation(Handle, out PdfStringObjectSafeHandle data);
             if (result == PdfReturnValues.ERROR_OBJECT_MISSING) {
@@ -145,7 +145,7 @@ namespace vanillapdf.net.PdfSemantics
             return new PdfStringObject(data);
         }
 
-        private PdfStringObject GetContactInfo()
+        private PdfStringObject? GetContactInfo()
         {
             UInt32 result = NativeMethods.DigitalSignature_GetContactInfo(Handle, out PdfStringObjectSafeHandle data);
             if (result == PdfReturnValues.ERROR_OBJECT_MISSING) {
@@ -157,7 +157,7 @@ namespace vanillapdf.net.PdfSemantics
             return new PdfStringObject(data);
         }
 
-        private PdfDate GetSigningTime()
+        private PdfDate? GetSigningTime()
         {
             UInt32 result = NativeMethods.DigitalSignature_GetSigningTime(Handle, out PdfDateSafeHandle data);
             if (result == PdfReturnValues.ERROR_OBJECT_MISSING) {
@@ -169,7 +169,7 @@ namespace vanillapdf.net.PdfSemantics
             return new PdfDate(data);
         }
 
-        private PdfIntegerObject GetRevision()
+        private PdfIntegerObject? GetRevision()
         {
             UInt32 result = NativeMethods.DigitalSignature_GetRevision(Handle, out PdfIntegerObjectSafeHandle data);
             if (result == PdfReturnValues.ERROR_OBJECT_MISSING) {
@@ -181,7 +181,7 @@ namespace vanillapdf.net.PdfSemantics
             return new PdfIntegerObject(data);
         }
 
-        private PdfStringObject GetCertificate()
+        private PdfStringObject? GetCertificate()
         {
             UInt32 result = NativeMethods.DigitalSignature_GetCertificate(Handle, out PdfStringObjectSafeHandle data);
             if (result == PdfReturnValues.ERROR_OBJECT_MISSING) {
@@ -193,7 +193,7 @@ namespace vanillapdf.net.PdfSemantics
             return new PdfStringObject(data);
         }
 
-        private PdfHexadecimalStringObject GetContents()
+        private PdfHexadecimalStringObject? GetContents()
         {
             UInt32 result = NativeMethods.DigitalSignature_GetContents(Handle, out PdfHexadecimalStringObjectSafeHandle data);
             if (result == PdfReturnValues.ERROR_OBJECT_MISSING) {
@@ -205,7 +205,7 @@ namespace vanillapdf.net.PdfSemantics
             return new PdfHexadecimalStringObject(data);
         }
 
-        private PdfByteRangeCollection GetByteRange()
+        private PdfByteRangeCollection? GetByteRange()
         {
             UInt32 result = NativeMethods.DigitalSignature_GetByteRange(Handle, out PdfByteRangeCollectionSafeHandle data);
             if (result == PdfReturnValues.ERROR_OBJECT_MISSING) {
@@ -217,7 +217,7 @@ namespace vanillapdf.net.PdfSemantics
             return new PdfByteRangeCollection(data);
         }
 
-        private PdfNameObject GetSubFilter()
+        private PdfNameObject? GetSubFilter()
         {
             UInt32 result = NativeMethods.DigitalSignature_GetSubFilter(Handle, out var data);
             if (result == PdfReturnValues.ERROR_OBJECT_MISSING) {

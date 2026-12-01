@@ -1,4 +1,5 @@
 using System;
+using System.Diagnostics.CodeAnalysis;
 using vanillapdf.net.Interop;
 using vanillapdf.net.PdfSyntax;
 using vanillapdf.net.PdfUtils;
@@ -58,7 +59,7 @@ namespace vanillapdf.net.PdfSemantics
         /// <param name="name">The name to look up.</param>
         /// <param name="destination">The destination if found.</param>
         /// <returns>True if the name was found.</returns>
-        public bool TryFind(PdfNameObject name, out PdfDestination destination)
+        public bool TryFind(PdfNameObject name, [NotNullWhen(true)] out PdfDestination? destination)
         {
             if (!Contains(name)) {
                 destination = null;

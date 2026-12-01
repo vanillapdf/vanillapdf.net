@@ -13,13 +13,13 @@ namespace vanillapdf.net.PdfUtils
         /// </summary>
         public UInt32 ErrorCode { get; protected set; }
 
-        internal PdfUnmanagedException(string message, UInt32 errorCode)
+        internal PdfUnmanagedException(string? message, UInt32 errorCode)
             : base(message)
         {
             ErrorCode = errorCode;
         }
 
-        internal static PdfUnmanagedException GetException(uint value, string errorMessage = null)
+        internal static PdfUnmanagedException GetException(uint value, string? errorMessage = null)
         {
             // Global errors
             if (value == PdfReturnValues.ERROR_PARAMETER_VALUE) {
@@ -118,13 +118,13 @@ namespace vanillapdf.net.PdfUtils
     /// </summary>
     public class PdfParameterValueException : PdfUnmanagedException
     {
-        internal static PdfParameterValueException Create(string message)
+        internal static PdfParameterValueException Create(string? message)
         {
             UInt32 code = PdfReturnValues.ERROR_PARAMETER_VALUE;
             return new PdfParameterValueException(message, code);
         }
 
-        private PdfParameterValueException(string message, UInt32 errorCode)
+        private PdfParameterValueException(string? message, UInt32 errorCode)
             : base(message, errorCode)
         {
         }
@@ -135,13 +135,13 @@ namespace vanillapdf.net.PdfUtils
     /// </summary>
     public class PdfNotSupportedException : PdfUnmanagedException
     {
-        internal static PdfNotSupportedException Create(string message)
+        internal static PdfNotSupportedException Create(string? message)
         {
             UInt32 code = PdfReturnValues.ERROR_NOT_SUPPORTED;
             return new PdfNotSupportedException(message, code);
         }
 
-        private PdfNotSupportedException(string message, UInt32 errorCode)
+        private PdfNotSupportedException(string? message, UInt32 errorCode)
             : base(message, errorCode)
         {
         }
@@ -152,13 +152,13 @@ namespace vanillapdf.net.PdfUtils
     /// </summary>
     public class PdfUserCancelledException : PdfUnmanagedException
     {
-        internal static PdfUserCancelledException Create(string message)
+        internal static PdfUserCancelledException Create(string? message)
         {
             UInt32 code = PdfReturnValues.ERROR_USER_CANCELLED;
             return new PdfUserCancelledException(message, code);
         }
 
-        private PdfUserCancelledException(string message, UInt32 errorCode)
+        private PdfUserCancelledException(string? message, UInt32 errorCode)
             : base(message, errorCode)
         {
         }
@@ -169,13 +169,13 @@ namespace vanillapdf.net.PdfUtils
     /// </summary>
     public class PdfZlibDataException : PdfUnmanagedException
     {
-        internal static PdfZlibDataException Create(string message)
+        internal static PdfZlibDataException Create(string? message)
         {
             UInt32 code = PdfReturnValues.ERROR_ZLIB_DATA;
             return new PdfZlibDataException(message, code);
         }
 
-        private PdfZlibDataException(string message, UInt32 errorCode)
+        private PdfZlibDataException(string? message, UInt32 errorCode)
             : base(message, errorCode)
         {
         }
@@ -186,13 +186,13 @@ namespace vanillapdf.net.PdfUtils
     /// </summary>
     public class PdfInvalidLicenseException : PdfUnmanagedException
     {
-        internal static PdfInvalidLicenseException Create(string message)
+        internal static PdfInvalidLicenseException Create(string? message)
         {
             UInt32 code = PdfReturnValues.ERROR_INVALID_LICENSE;
             return new PdfInvalidLicenseException(message, code);
         }
 
-        private PdfInvalidLicenseException(string message, UInt32 errorCode)
+        private PdfInvalidLicenseException(string? message, UInt32 errorCode)
             : base(message, errorCode)
         {
         }
@@ -203,13 +203,13 @@ namespace vanillapdf.net.PdfUtils
     /// </summary>
     public class PdfLicenseRequiredException : PdfUnmanagedException
     {
-        internal static PdfLicenseRequiredException Create(string message)
+        internal static PdfLicenseRequiredException Create(string? message)
         {
             UInt32 code = PdfReturnValues.ERROR_LICENSE_REQUIRED;
             return new PdfLicenseRequiredException(message, code);
         }
 
-        private PdfLicenseRequiredException(string message, UInt32 errorCode)
+        private PdfLicenseRequiredException(string? message, UInt32 errorCode)
             : base(message, errorCode)
         {
         }
@@ -220,13 +220,13 @@ namespace vanillapdf.net.PdfUtils
     /// </summary>
     public class PdfGeneralException : PdfUnmanagedException
     {
-        internal static PdfGeneralException Create(string message)
+        internal static PdfGeneralException Create(string? message)
         {
             UInt32 code = PdfReturnValues.ERROR_GENERAL;
             return new PdfGeneralException(message, code);
         }
 
-        private PdfGeneralException(string message, UInt32 errorCode)
+        private PdfGeneralException(string? message, UInt32 errorCode)
             : base(message, errorCode)
         {
         }
@@ -237,13 +237,13 @@ namespace vanillapdf.net.PdfUtils
     /// </summary>
     public class PdfConversionException : PdfUnmanagedException
     {
-        internal static PdfConversionException Create(string message)
+        internal static PdfConversionException Create(string? message)
         {
             UInt32 code = PdfReturnValues.ERROR_CONVERSION;
             return new PdfConversionException(message, code);
         }
 
-        private PdfConversionException(string message, UInt32 errorCode)
+        private PdfConversionException(string? message, UInt32 errorCode)
             : base(message, errorCode)
         {
         }
@@ -254,13 +254,13 @@ namespace vanillapdf.net.PdfUtils
     /// </summary>
     public class PdfFileDisposedException : PdfUnmanagedException
     {
-        internal static PdfFileDisposedException Create(string message)
+        internal static PdfFileDisposedException Create(string? message)
         {
             UInt32 code = PdfReturnValues.ERROR_FILE_DISPOSED;
             return new PdfFileDisposedException(message, code);
         }
 
-        private PdfFileDisposedException(string message, UInt32 errorCode)
+        private PdfFileDisposedException(string? message, UInt32 errorCode)
             : base(message, errorCode)
         {
         }
@@ -272,13 +272,13 @@ namespace vanillapdf.net.PdfUtils
     /// </summary>
     public class PdfFileNotInitializedException : PdfUnmanagedException
     {
-        internal static PdfFileNotInitializedException Create(string message)
+        internal static PdfFileNotInitializedException Create(string? message)
         {
             UInt32 code = PdfReturnValues.ERROR_FILE_NOT_INITIALIZED;
             return new PdfFileNotInitializedException(message, code);
         }
 
-        private PdfFileNotInitializedException(string message, UInt32 errorCode)
+        private PdfFileNotInitializedException(string? message, UInt32 errorCode)
             : base(message, errorCode)
         {
         }
@@ -289,13 +289,13 @@ namespace vanillapdf.net.PdfUtils
     /// </summary>
     public class PdfObjectMissingException : PdfUnmanagedException
     {
-        internal static PdfObjectMissingException Create(string message)
+        internal static PdfObjectMissingException Create(string? message)
         {
             UInt32 code = PdfReturnValues.ERROR_OBJECT_MISSING;
             return new PdfObjectMissingException(message, code);
         }
 
-        private PdfObjectMissingException(string message, UInt32 errorCode)
+        private PdfObjectMissingException(string? message, UInt32 errorCode)
             : base(message, errorCode)
         {
         }
@@ -306,13 +306,13 @@ namespace vanillapdf.net.PdfUtils
     /// </summary>
     public class PdfParseException : PdfUnmanagedException
     {
-        internal static PdfParseException Create(string message)
+        internal static PdfParseException Create(string? message)
         {
             UInt32 code = PdfReturnValues.ERROR_PARSE_EXCEPTION;
             return new PdfParseException(message, code);
         }
 
-        private PdfParseException(string message, UInt32 errorCode)
+        private PdfParseException(string? message, UInt32 errorCode)
             : base(message, errorCode)
         {
         }
@@ -323,13 +323,13 @@ namespace vanillapdf.net.PdfUtils
     /// </summary>
     public class PdfInvalidPasswordException : PdfUnmanagedException
     {
-        internal static PdfInvalidPasswordException Create(string message)
+        internal static PdfInvalidPasswordException Create(string? message)
         {
             UInt32 code = PdfReturnValues.ERROR_INVALID_PASSWORD;
             return new PdfInvalidPasswordException(message, code);
         }
 
-        private PdfInvalidPasswordException(string message, UInt32 errorCode)
+        private PdfInvalidPasswordException(string? message, UInt32 errorCode)
             : base(message, errorCode)
         {
         }
@@ -340,13 +340,13 @@ namespace vanillapdf.net.PdfUtils
     /// </summary>
     public class PdfInsufficientSpaceException : PdfUnmanagedException
     {
-        internal static PdfInsufficientSpaceException Create(string message)
+        internal static PdfInsufficientSpaceException Create(string? message)
         {
             UInt32 code = PdfReturnValues.ERROR_INSUFFICIENT_SPACE;
             return new PdfInsufficientSpaceException(message, code);
         }
 
-        private PdfInsufficientSpaceException(string message, UInt32 errorCode)
+        private PdfInsufficientSpaceException(string? message, UInt32 errorCode)
             : base(message, errorCode)
         {
         }
@@ -357,13 +357,13 @@ namespace vanillapdf.net.PdfUtils
     /// </summary>
     public class PdfDataCorruptionException : PdfUnmanagedException
     {
-        internal static PdfDataCorruptionException Create(string message)
+        internal static PdfDataCorruptionException Create(string? message)
         {
             UInt32 code = PdfReturnValues.ERROR_DATA_CORRUPTION;
             return new PdfDataCorruptionException(message, code);
         }
 
-        private PdfDataCorruptionException(string message, UInt32 errorCode)
+        private PdfDataCorruptionException(string? message, UInt32 errorCode)
             : base(message, errorCode)
         {
         }
@@ -374,13 +374,13 @@ namespace vanillapdf.net.PdfUtils
     /// </summary>
     public class PdfIOErrorException : PdfUnmanagedException
     {
-        internal static PdfIOErrorException Create(string message)
+        internal static PdfIOErrorException Create(string? message)
         {
             UInt32 code = PdfReturnValues.ERROR_IO_ERROR;
             return new PdfIOErrorException(message, code);
         }
 
-        private PdfIOErrorException(string message, UInt32 errorCode)
+        private PdfIOErrorException(string? message, UInt32 errorCode)
             : base(message, errorCode)
         {
         }
@@ -391,13 +391,13 @@ namespace vanillapdf.net.PdfUtils
     /// </summary>
     public class PdfCryptoErrorException : PdfUnmanagedException
     {
-        internal static PdfCryptoErrorException Create(string message)
+        internal static PdfCryptoErrorException Create(string? message)
         {
             UInt32 code = PdfReturnValues.ERROR_CRYPTO_ERROR;
             return new PdfCryptoErrorException(message, code);
         }
 
-        private PdfCryptoErrorException(string message, UInt32 errorCode)
+        private PdfCryptoErrorException(string? message, UInt32 errorCode)
             : base(message, errorCode)
         {
         }
@@ -408,13 +408,13 @@ namespace vanillapdf.net.PdfUtils
     /// </summary>
     public class PdfImageCodecErrorException : PdfUnmanagedException
     {
-        internal static PdfImageCodecErrorException Create(string message)
+        internal static PdfImageCodecErrorException Create(string? message)
         {
             UInt32 code = PdfReturnValues.ERROR_IMAGE_CODEC_ERROR;
             return new PdfImageCodecErrorException(message, code);
         }
 
-        private PdfImageCodecErrorException(string message, UInt32 errorCode)
+        private PdfImageCodecErrorException(string? message, UInt32 errorCode)
             : base(message, errorCode)
         {
         }
@@ -425,13 +425,13 @@ namespace vanillapdf.net.PdfUtils
     /// </summary>
     public class PdfDuplicateKeyException : PdfUnmanagedException
     {
-        internal static PdfDuplicateKeyException Create(string message)
+        internal static PdfDuplicateKeyException Create(string? message)
         {
             UInt32 code = PdfReturnValues.ERROR_DUPLICATE_KEY;
             return new PdfDuplicateKeyException(message, code);
         }
 
-        private PdfDuplicateKeyException(string message, UInt32 errorCode)
+        private PdfDuplicateKeyException(string? message, UInt32 errorCode)
             : base(message, errorCode)
         {
         }
@@ -442,13 +442,13 @@ namespace vanillapdf.net.PdfUtils
     /// </summary>
     public class PdfOptionalEntryMissingException : PdfUnmanagedException
     {
-        internal static PdfOptionalEntryMissingException Create(string message)
+        internal static PdfOptionalEntryMissingException Create(string? message)
         {
             UInt32 code = PdfReturnValues.ERROR_OPTIONAL_ENTRY_MISSING;
             return new PdfOptionalEntryMissingException(message, code);
         }
 
-        private PdfOptionalEntryMissingException(string message, UInt32 errorCode)
+        private PdfOptionalEntryMissingException(string? message, UInt32 errorCode)
             : base(message, errorCode)
         {
         }
@@ -459,13 +459,13 @@ namespace vanillapdf.net.PdfUtils
     /// </summary>
     public class PdfSemanticContextException : PdfUnmanagedException
     {
-        internal static PdfSemanticContextException Create(string message)
+        internal static PdfSemanticContextException Create(string? message)
         {
             UInt32 code = PdfReturnValues.ERROR_SEMANTIC_CONTEXT;
             return new PdfSemanticContextException(message, code);
         }
 
-        private PdfSemanticContextException(string message, UInt32 errorCode)
+        private PdfSemanticContextException(string? message, UInt32 errorCode)
             : base(message, errorCode)
         {
         }

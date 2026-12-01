@@ -31,7 +31,7 @@ namespace vanillapdf.net.PdfSemantics
         /// <summary>
         /// Get the left coordinate (null means no change from current position).
         /// </summary>
-        public PdfObject Left
+        public PdfObject? Left
         {
             get
             {

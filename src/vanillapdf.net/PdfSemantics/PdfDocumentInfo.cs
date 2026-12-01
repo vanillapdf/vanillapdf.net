@@ -1,4 +1,5 @@
 using System;
+using System.Diagnostics.CodeAnalysis;
 using vanillapdf.net.Interop;
 using vanillapdf.net.PdfSyntax;
 using vanillapdf.net.PdfUtils;
@@ -21,7 +22,8 @@ namespace vanillapdf.net.PdfSemantics
         /// <summary>
         /// The document's title.
         /// </summary>
-        public PdfStringObject Title
+        [DisallowNull]
+        public PdfStringObject? Title
         {
             get => GetTitle();
             set => SetTitle(value);
@@ -30,7 +32,8 @@ namespace vanillapdf.net.PdfSemantics
         /// <summary>
         /// The name of the person who created the document.
         /// </summary>
-        public PdfStringObject Author
+        [DisallowNull]
+        public PdfStringObject? Author
         {
             get => GetAuthor();
             set => SetAuthor(value);
@@ -39,7 +42,8 @@ namespace vanillapdf.net.PdfSemantics
         /// <summary>
         /// The subject of the document.
         /// </summary>
-        public PdfStringObject Subject
+        [DisallowNull]
+        public PdfStringObject? Subject
         {
             get => GetSubject();
             set => SetSubject(value);
@@ -48,7 +52,8 @@ namespace vanillapdf.net.PdfSemantics
         /// <summary>
         /// Keywords associated with the document.
         /// </summary>
-        public PdfStringObject Keywords
+        [DisallowNull]
+        public PdfStringObject? Keywords
         {
             get => GetKeywords();
             set => SetKeywords(value);
@@ -57,7 +62,8 @@ namespace vanillapdf.net.PdfSemantics
         /// <summary>
         /// The name of the application that created the original document.
         /// </summary>
-        public PdfStringObject Creator
+        [DisallowNull]
+        public PdfStringObject? Creator
         {
             get => GetCreator();
             set => SetCreator(value);
@@ -66,7 +72,8 @@ namespace vanillapdf.net.PdfSemantics
         /// <summary>
         /// The name of the application that produced the PDF.
         /// </summary>
-        public PdfStringObject Producer
+        [DisallowNull]
+        public PdfStringObject? Producer
         {
             get => GetProducer();
             set => SetProducer(value);
@@ -75,7 +82,8 @@ namespace vanillapdf.net.PdfSemantics
         /// <summary>
         /// The date and time the document was created.
         /// </summary>
-        public PdfDate CreationDate
+        [DisallowNull]
+        public PdfDate? CreationDate
         {
             get => GetCreationDate();
             set => SetCreationDate(value);
@@ -84,7 +92,8 @@ namespace vanillapdf.net.PdfSemantics
         /// <summary>
         /// The date and time the document was most recently modified.
         /// </summary>
-        public PdfDate ModificationDate
+        [DisallowNull]
+        public PdfDate? ModificationDate
         {
             get => GetModificationDate();
             set => SetModificationDate(value);
@@ -140,7 +149,7 @@ namespace vanillapdf.net.PdfSemantics
 
         #region Private Methods
 
-        private PdfStringObject GetTitle()
+        private PdfStringObject? GetTitle()
         {
             UInt32 result = NativeMethods.DocumentInfo_GetTitle(Handle, out var data);
             if (result == PdfReturnValues.ERROR_OBJECT_MISSING) {
@@ -152,7 +161,7 @@ namespace vanillapdf.net.PdfSemantics
             return new PdfStringObject(data);
         }
 
-        private PdfStringObject GetAuthor()
+        private PdfStringObject? GetAuthor()
         {
             UInt32 result = NativeMethods.DocumentInfo_GetAuthor(Handle, out var data);
             if (result == PdfReturnValues.ERROR_OBJECT_MISSING) {
@@ -164,7 +173,7 @@ namespace vanillapdf.net.PdfSemantics
             return new PdfStringObject(data);
         }
 
-        private PdfStringObject GetSubject()
+        private PdfStringObject? GetSubject()
         {
             UInt32 result = NativeMethods.DocumentInfo_GetSubject(Handle, out var data);
             if (result == PdfReturnValues.ERROR_OBJECT_MISSING) {
@@ -176,7 +185,7 @@ namespace vanillapdf.net.PdfSemantics
             return new PdfStringObject(data);
         }
 
-        private PdfStringObject GetKeywords()
+        private PdfStringObject? GetKeywords()
         {
             UInt32 result = NativeMethods.DocumentInfo_GetKeywords(Handle, out var data);
             if (result == PdfReturnValues.ERROR_OBJECT_MISSING) {
@@ -188,7 +197,7 @@ namespace vanillapdf.net.PdfSemantics
             return new PdfStringObject(data);
         }
 
-        private PdfStringObject GetCreator()
+        private PdfStringObject? GetCreator()
         {
             UInt32 result = NativeMethods.DocumentInfo_GetCreator(Handle, out var data);
             if (result == PdfReturnValues.ERROR_OBJECT_MISSING) {
@@ -200,7 +209,7 @@ namespace vanillapdf.net.PdfSemantics
             return new PdfStringObject(data);
         }
 
-        private PdfStringObject GetProducer()
+        private PdfStringObject? GetProducer()
         {
             UInt32 result = NativeMethods.DocumentInfo_GetProducer(Handle, out var data);
             if (result == PdfReturnValues.ERROR_OBJECT_MISSING) {
@@ -212,7 +221,7 @@ namespace vanillapdf.net.PdfSemantics
             return new PdfStringObject(data);
         }
 
-        private PdfDate GetCreationDate()
+        private PdfDate? GetCreationDate()
         {
             UInt32 result = NativeMethods.DocumentInfo_GetCreationDate(Handle, out var data);
             if (result == PdfReturnValues.ERROR_OBJECT_MISSING) {
@@ -224,7 +233,7 @@ namespace vanillapdf.net.PdfSemantics
             return new PdfDate(data);
         }
 
-        private PdfDate GetModificationDate()
+        private PdfDate? GetModificationDate()
         {
             UInt32 result = NativeMethods.DocumentInfo_GetModificationDate(Handle, out var data);
             if (result == PdfReturnValues.ERROR_OBJECT_MISSING) {

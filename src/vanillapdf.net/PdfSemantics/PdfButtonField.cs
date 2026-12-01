@@ -35,7 +35,7 @@ namespace vanillapdf.net.PdfSemantics
         /// Returns null if absent.
         /// </summary>
         /// <returns>The <see cref="PdfNameObject"/> holding the value, or null.</returns>
-        public PdfNameObject GetValue()
+        public PdfNameObject? GetValue()
         {
             UInt32 result = NativeMethods.ButtonField_GetValue(ButtonFieldHandle, out PdfNameObjectSafeHandle data);
             if (result == PdfReturnValues.ERROR_OBJECT_MISSING) {

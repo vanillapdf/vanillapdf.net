@@ -48,7 +48,7 @@ namespace vanillapdf.net.PdfSemantics
         /// The root of the document's page tree (see 7.7.3, "Page Tree").
         /// </summary>
         /// <returns>Handle to a \ref PdfPageTree on success, throws exception on failure</returns>
-        public PdfPageTree GetPages()
+        public PdfPageTree? GetPages()
         {
             UInt32 result = NativeMethods.Catalog_GetPages(Handle, out PdfPageTreeSafeHandle data);
             if (result == PdfReturnValues.ERROR_OBJECT_MISSING) {
@@ -66,7 +66,7 @@ namespace vanillapdf.net.PdfSemantics
         /// Retrieve the outline hierarchy of the document.
         /// </summary>
         /// <returns>The root <see cref="PdfOutline"/> object or <c>null</c> if none exists.</returns>
-        public PdfOutline GetOutlines()
+        public PdfOutline? GetOutlines()
         {
             UInt32 result = NativeMethods.Catalog_GetOutlines(Handle, out var data);
             if (result == PdfReturnValues.ERROR_OBJECT_MISSING) {
@@ -86,7 +86,7 @@ namespace vanillapdf.net.PdfSemantics
         /// document objects, including destinations.
         /// </summary>
         /// <returns>The <see cref="PdfNameDictionary"/> object or <c>null</c> if none exists.</returns>
-        public PdfNameDictionary GetNames()
+        public PdfNameDictionary? GetNames()
         {
             UInt32 result = NativeMethods.Catalog_GetNames(Handle, out var data);
             if (result == PdfReturnValues.ERROR_OBJECT_MISSING) {
@@ -118,7 +118,7 @@ namespace vanillapdf.net.PdfSemantics
         /// rather than by explicit page and coordinates.
         /// </summary>
         /// <returns>The <see cref="PdfNamedDestinations"/> object or <c>null</c> if none exists.</returns>
-        public PdfNamedDestinations GetDestinations()
+        public PdfNamedDestinations? GetDestinations()
         {
             UInt32 result = NativeMethods.Catalog_GetDestinations(Handle, out var data);
             if (result == PdfReturnValues.ERROR_OBJECT_MISSING) {
@@ -140,7 +140,7 @@ namespace vanillapdf.net.PdfSemantics
         /// <see cref="PdfDestination.CreateFromArray"/> or <see cref="PdfAction.CreateFromDictionary"/>.
         /// Returns null if no open action is specified.
         /// </summary>
-        public PdfObject GetOpenAction()
+        public PdfObject? GetOpenAction()
         {
             UInt32 result = NativeMethods.Catalog_GetOpenAction(Handle, out var data);
             if (result == PdfReturnValues.ERROR_OBJECT_MISSING) {
@@ -158,7 +158,7 @@ namespace vanillapdf.net.PdfSemantics
         /// Retrieve the document's interactive form (AcroForm).
         /// </summary>
         /// <returns>The <see cref="PdfAcroForm"/> object or <c>null</c> if none exists.</returns>
-        public PdfAcroForm GetAcroForm()
+        public PdfAcroForm? GetAcroForm()
         {
             UInt32 result = NativeMethods.Catalog_GetAcroForm(Handle, out var data);
             if (result == PdfReturnValues.ERROR_OBJECT_MISSING) {
@@ -215,7 +215,7 @@ namespace vanillapdf.net.PdfSemantics
         /// shall be presented on the screen or in print.
         /// </summary>
         /// <returns>The <see cref="PdfViewerPreferences"/> object or <c>null</c> if none exists.</returns>
-        public PdfViewerPreferences GetViewerPreferences()
+        public PdfViewerPreferences? GetViewerPreferences()
         {
             UInt32 result = NativeMethods.Catalog_GetViewerPreferences(Handle, out var data);
             if (result == PdfReturnValues.ERROR_OBJECT_MISSING) {

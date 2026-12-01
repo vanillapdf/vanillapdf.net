@@ -42,7 +42,7 @@ namespace vanillapdf.net.PdfUtils
         {
             try {
                 GCHandle handle = GCHandle.FromIntPtr(userdata);
-                PdfSigningKeyContext context = (handle.Target as PdfSigningKeyContext);
+                PdfSigningKeyContext context = (PdfSigningKeyContext)handle.Target!;
 
                 return context.Initialize(digest);
             }
@@ -55,7 +55,7 @@ namespace vanillapdf.net.PdfUtils
         {
             try {
                 GCHandle handle = GCHandle.FromIntPtr(userdata);
-                PdfSigningKeyContext context = (handle.Target as PdfSigningKeyContext);
+                PdfSigningKeyContext context = (PdfSigningKeyContext)handle.Target!;
 
                 // This is unfortunately neccessary, because of the error
                 // "Cannot marshal 'parameter #2': SafeHandles cannot be marshaled from unmanaged to managed."
@@ -83,7 +83,7 @@ namespace vanillapdf.net.PdfUtils
         {
             try {
                 GCHandle handle = GCHandle.FromIntPtr(userdata);
-                PdfSigningKeyContext context = (handle.Target as PdfSigningKeyContext);
+                PdfSigningKeyContext context = (PdfSigningKeyContext)handle.Target!;
 
                 UInt32 rv = context.Final(out PdfBuffer finalResult);
                 if (rv != PdfReturnValues.ERROR_SUCCESS) {
@@ -106,7 +106,7 @@ namespace vanillapdf.net.PdfUtils
         {
             try {
                 GCHandle handle = GCHandle.FromIntPtr(userdata);
-                PdfSigningKeyContext context = (handle.Target as PdfSigningKeyContext);
+                PdfSigningKeyContext context = (PdfSigningKeyContext)handle.Target!;
 
                 return context.Cleanup();
             }

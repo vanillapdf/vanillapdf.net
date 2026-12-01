@@ -56,7 +56,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             try {
                 GCHandle handle = GCHandle.FromIntPtr(userdata);
-                PdfFileWriterObserverContext context = (handle.Target as PdfFileWriterObserverContext);
+                PdfFileWriterObserverContext context = (PdfFileWriterObserverContext)handle.Target!;
 
                 PdfInputOutputStreamSafeHandle streamSafeHandle = new PdfInputOutputStreamSafeHandle();
                 streamSafeHandle.DangerousSetHandle(data);
@@ -74,7 +74,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             try {
                 GCHandle handle = GCHandle.FromIntPtr(userdata);
-                PdfFileWriterObserverContext context = (handle.Target as PdfFileWriterObserverContext);
+                PdfFileWriterObserverContext context = (PdfFileWriterObserverContext)handle.Target!;
 
                 PdfInputOutputStreamSafeHandle streamSafeHandle = new PdfInputOutputStreamSafeHandle();
                 streamSafeHandle.DangerousSetHandle(data);
@@ -92,7 +92,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             try {
                 GCHandle handle = GCHandle.FromIntPtr(userdata);
-                PdfFileWriterObserverContext context = (handle.Target as PdfFileWriterObserverContext);
+                PdfFileWriterObserverContext context = (PdfFileWriterObserverContext)handle.Target!;
 
                 using (PdfObjectSafeHandle objectSafeHandle = new PdfObjectSafeHandle()) {
                     bool success = false;
@@ -114,7 +114,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             try {
                 GCHandle handle = GCHandle.FromIntPtr(userdata);
-                PdfFileWriterObserverContext context = (handle.Target as PdfFileWriterObserverContext);
+                PdfFileWriterObserverContext context = (PdfFileWriterObserverContext)handle.Target!;
 
                 using (PdfObjectSafeHandle objectSafeHandle = new PdfObjectSafeHandle()) {
                     bool success = false;
@@ -136,7 +136,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             try {
                 GCHandle handle = GCHandle.FromIntPtr(userdata);
-                PdfFileWriterObserverContext context = (handle.Target as PdfFileWriterObserverContext);
+                PdfFileWriterObserverContext context = (PdfFileWriterObserverContext)handle.Target!;
 
                 using (PdfObjectSafeHandle objectSafeHandle = new PdfObjectSafeHandle()) {
                     bool success = false;
@@ -158,7 +158,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             try {
                 GCHandle handle = GCHandle.FromIntPtr(userdata);
-                PdfFileWriterObserverContext context = (handle.Target as PdfFileWriterObserverContext);
+                PdfFileWriterObserverContext context = (PdfFileWriterObserverContext)handle.Target!;
 
                 using (PdfObjectSafeHandle objectSafeHandle = new PdfObjectSafeHandle()) {
                     bool success = false;
@@ -180,7 +180,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             try {
                 GCHandle handle = GCHandle.FromIntPtr(userdata);
-                PdfFileWriterObserverContext context = (handle.Target as PdfFileWriterObserverContext);
+                PdfFileWriterObserverContext context = (PdfFileWriterObserverContext)handle.Target!;
 
                 using (PdfXrefEntrySafeHandle entrySafeHandle = new PdfXrefEntrySafeHandle()) {
                     bool success = false;
@@ -202,7 +202,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             try {
                 GCHandle handle = GCHandle.FromIntPtr(userdata);
-                PdfFileWriterObserverContext context = (handle.Target as PdfFileWriterObserverContext);
+                PdfFileWriterObserverContext context = (PdfFileWriterObserverContext)handle.Target!;
 
                 using (PdfXrefEntrySafeHandle entrySafeHandle = new PdfXrefEntrySafeHandle()) {
                     bool success = false;
@@ -224,7 +224,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             try {
                 GCHandle handle = GCHandle.FromIntPtr(userdata);
-                PdfFileWriterObserverContext context = (handle.Target as PdfFileWriterObserverContext);
+                PdfFileWriterObserverContext context = (PdfFileWriterObserverContext)handle.Target!;
 
                 using (PdfInputOutputStreamSafeHandle streamSafeHandle = new PdfInputOutputStreamSafeHandle()) {
                     bool success = false;
@@ -246,7 +246,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             try {
                 GCHandle handle = GCHandle.FromIntPtr(userdata);
-                PdfFileWriterObserverContext context = (handle.Target as PdfFileWriterObserverContext);
+                PdfFileWriterObserverContext context = (PdfFileWriterObserverContext)handle.Target!;
 
                 using (PdfInputOutputStreamSafeHandle streamSafeHandle = new PdfInputOutputStreamSafeHandle()) {
                     bool success = false;

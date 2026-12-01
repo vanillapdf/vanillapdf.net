@@ -82,7 +82,7 @@ namespace vanillapdf.net.PdfSyntax
         /// </summary>
         /// <param name="data">Handle to \ref PdfObject to be converted</param>
         /// <returns>A new instance of \ref PdfRealObject if the object is a real, null otherwise</returns>
-        public static PdfRealObject TryFromObject(PdfObject data)
+        public static PdfRealObject? TryFromObject(PdfObject data)
         {
             var objectType = data.GetObjectType();
             if (objectType != PdfObjectType.Real && objectType != PdfObjectType.Integer) {

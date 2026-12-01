@@ -44,7 +44,7 @@ namespace vanillapdf.net.PdfUtils
         /// <summary>
         /// Library author name.
         /// </summary>
-        public static string Author {
+        public static string? Author {
             get { return GetAuthor(); }
         }
 
@@ -109,7 +109,7 @@ namespace vanillapdf.net.PdfUtils
             return data;
         }
 
-        private static string GetAuthor()
+        private static string? GetAuthor()
         {
             UInt32 result = NativeMethods.LibraryInfo_GetAuthor(out IntPtr data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {

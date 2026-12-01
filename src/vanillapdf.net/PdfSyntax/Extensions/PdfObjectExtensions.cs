@@ -26,7 +26,7 @@ namespace vanillapdf.net.PdfSyntax.Extensions
         /// </summary>
         /// <typeparam name="T">The PDF object type to convert to.</typeparam>
         /// <returns>The object as <typeparamref name="T"/>, or null if type doesn't match.</returns>
-        public static T As<T>(this PdfObject obj) where T : PdfObject
+        public static T? As<T>(this PdfObject obj) where T : PdfObject
         {
             var upgraded = obj.Upgrade();
             if (upgraded is T result) {
