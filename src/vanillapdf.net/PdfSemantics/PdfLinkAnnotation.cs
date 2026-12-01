@@ -36,7 +36,7 @@ namespace vanillapdf.net.PdfSemantics
         /// Get the destination associated with this link annotation.
         /// Returns null if no destination is specified (e.g. if the annotation uses an action instead).
         /// </summary>
-        public PdfDestination Destination
+        public PdfDestination? Destination
         {
             get
             {
@@ -54,7 +54,7 @@ namespace vanillapdf.net.PdfSemantics
         /// Get the action associated with this link annotation.
         /// Returns null if no action is specified (e.g. if the annotation uses a destination instead).
         /// </summary>
-        public PdfAction Action
+        public PdfAction? Action
         {
             get
             {

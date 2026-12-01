@@ -1,4 +1,5 @@
 using System;
+using System.Diagnostics.CodeAnalysis;
 using vanillapdf.net.Interop;
 using vanillapdf.net.PdfUtils;
 using vanillapdf.net.Utils;
@@ -23,7 +24,8 @@ namespace vanillapdf.net.PdfSemantics
         /// Get or set the bounding box (BBox entry) in form coordinate space.
         /// Returns null if the entry is not present.
         /// </summary>
-        public PdfRectangle BoundingBox
+        [DisallowNull]
+        public PdfRectangle? BoundingBox
         {
             get => GetBoundingBox();
             set => SetBoundingBox(value);
@@ -33,7 +35,8 @@ namespace vanillapdf.net.PdfSemantics
         /// Get or set the transformation matrix (Matrix entry) mapping form space into user space.
         /// Returns null if the entry is not present.
         /// </summary>
-        public PdfMatrix Matrix
+        [DisallowNull]
+        public PdfMatrix? Matrix
         {
             get => GetMatrix();
             set => SetMatrix(value);
@@ -43,7 +46,8 @@ namespace vanillapdf.net.PdfSemantics
         /// Get or set the resource dictionary (Resources entry) of the form.
         /// Returns null if the entry is not present.
         /// </summary>
-        public PdfResourceDictionary Resources
+        [DisallowNull]
+        public PdfResourceDictionary? Resources
         {
             get => GetResources();
             set => SetResources(value);
@@ -53,7 +57,8 @@ namespace vanillapdf.net.PdfSemantics
         /// Get or set the group attributes dictionary (Group entry) that makes the form
         /// a transparency group XObject. Returns null if the entry is not present.
         /// </summary>
-        public PdfTransparencyGroup Group
+        [DisallowNull]
+        public PdfTransparencyGroup? Group
         {
             get => GetGroup();
             set => SetGroup(value);
@@ -90,7 +95,7 @@ namespace vanillapdf.net.PdfSemantics
             return new PdfFormXObject(data);
         }
 
-        private PdfRectangle GetBoundingBox()
+        private PdfRectangle? GetBoundingBox()
         {
             UInt32 result = NativeMethods.FormXObject_GetBoundingBox(Handle, out var data);
             if (result == PdfReturnValues.ERROR_OBJECT_MISSING) {
@@ -116,7 +121,7 @@ namespace vanillapdf.net.PdfSemantics
             }
         }
 
-        private PdfMatrix GetMatrix()
+        private PdfMatrix? GetMatrix()
         {
             UInt32 result = NativeMethods.FormXObject_GetMatrix(Handle, out var data);
             if (result == PdfReturnValues.ERROR_OBJECT_MISSING) {
@@ -142,7 +147,7 @@ namespace vanillapdf.net.PdfSemantics
             }
         }
 
-        private PdfResourceDictionary GetResources()
+        private PdfResourceDictionary? GetResources()
         {
             UInt32 result = NativeMethods.FormXObject_GetResources(Handle, out var data);
             if (result == PdfReturnValues.ERROR_OBJECT_MISSING) {
@@ -168,7 +173,7 @@ namespace vanillapdf.net.PdfSemantics
             }
         }
 
-        private PdfTransparencyGroup GetGroup()
+        private PdfTransparencyGroup? GetGroup()
         {
             UInt32 result = NativeMethods.FormXObject_GetGroup(Handle, out var data);
             if (result == PdfReturnValues.ERROR_OBJECT_MISSING) {

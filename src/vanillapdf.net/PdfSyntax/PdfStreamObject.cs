@@ -118,7 +118,7 @@ namespace vanillapdf.net.PdfSyntax
         /// </summary>
         /// <param name="data">Handle to \ref PdfObject to be converted</param>
         /// <returns>A new instance of \ref PdfStreamObject if the object is a stream, null otherwise</returns>
-        public static PdfStreamObject TryFromObject(PdfObject data)
+        public static PdfStreamObject? TryFromObject(PdfObject data)
         {
             if (data.GetObjectType() != PdfObjectType.Stream) {
                 return null;

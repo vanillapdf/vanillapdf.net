@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using vanillapdf.net.Interop;
 using vanillapdf.net.PdfSyntax.Extensions;
 using vanillapdf.net.PdfUtils;
@@ -81,7 +82,7 @@ namespace vanillapdf.net.PdfSyntax
         /// <param name="key">Dictionary key.</param>
         /// <param name="value">Value if found.</param>
         /// <returns><c>true</c> if the key exists.</returns>
-        public bool TryFind(PdfNameObject key, out PdfObject value)
+        public bool TryFind(PdfNameObject key, [NotNullWhen(true)] out PdfObject? value)
         {
             UInt32 result = NativeMethods.DictionaryObject_TryFind(Handle, key.Handle, out var contains, out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
@@ -144,7 +145,7 @@ namespace vanillapdf.net.PdfSyntax
         /// <param name="key">Dictionary key.</param>
         /// <param name="value">Converted value when found and type matches.</param>
         /// <returns><c>true</c> when the key exists and the value is of the expected type.</returns>
-        public bool TryFindAs<T>(PdfNameObject key, out T value) where T : PdfObject
+        public bool TryFindAs<T>(PdfNameObject key, [NotNullWhen(true)] out T? value) where T : PdfObject
         {
             if (!TryFind(key, out var pdfObject)) {
                 value = null;
@@ -242,7 +243,7 @@ namespace vanillapdf.net.PdfSyntax
         /// </summary>
         /// <param name="data">Handle to \ref PdfObject to be converted</param>
         /// <returns>A new instance of \ref PdfDictionaryObject if the object is a dictionary, null otherwise</returns>
-        public static PdfDictionaryObject TryFromObject(PdfObject data)
+        public static PdfDictionaryObject? TryFromObject(PdfObject data)
         {
             if (data.GetObjectType() != PdfObjectType.Dictionary) {
                 return null;
@@ -311,7 +312,7 @@ namespace vanillapdf.net.PdfSyntax
         }
 
         /// <inheritdoc/>
-        public bool TryGetValue(PdfNameObject key, out PdfObject value)
+        public bool TryGetValue(PdfNameObject key, [MaybeNullWhen(false)] out PdfObject value)
         {
             return TryFind(key, out value);
         }

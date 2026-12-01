@@ -51,12 +51,12 @@ namespace vanillapdf.net.PdfSyntax
         /// Converter delegate registered by PdfObjectConverters static constructor.
         /// Does not validate type - use for performance when type is known.
         /// </summary>
-        public static Func<PdfObject, T> FromObject { get; set; }
+        public static Func<PdfObject, T> FromObject { get; set; } = null!;
 
         /// <summary>
         /// Safe converter delegate that validates type and returns null on mismatch.
         /// </summary>
-        public static Func<PdfObject, T> TryFromObject { get; set; }
+        public static Func<PdfObject, T?> TryFromObject { get; set; } = null!;
 
         /// <summary>
         /// Converts a PdfObject to the target type using the registered converter.
@@ -82,7 +82,7 @@ namespace vanillapdf.net.PdfSyntax
         /// <param name="obj">The object to convert.</param>
         /// <returns>The converted object, or null if type doesn't match.</returns>
         /// <exception cref="PdfManagedException">Thrown if no converter is registered for this type.</exception>
-        public static T TryConvert(PdfObject obj)
+        public static T? TryConvert(PdfObject obj)
         {
             // Triggers PdfObjectConverters static constructor if not already initialized
             _ = PdfObjectConverters.Initialized;

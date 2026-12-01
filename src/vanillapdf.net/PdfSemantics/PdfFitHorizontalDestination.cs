@@ -31,7 +31,7 @@ namespace vanillapdf.net.PdfSemantics
         /// <summary>
         /// Get the top coordinate (null means no change from current position).
         /// </summary>
-        public PdfObject Top
+        public PdfObject? Top
         {
             get
             {

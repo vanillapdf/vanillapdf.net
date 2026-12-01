@@ -1,4 +1,5 @@
 using System;
+using System.Diagnostics.CodeAnalysis;
 using vanillapdf.net.Interop;
 using vanillapdf.net.PdfUtils;
 using vanillapdf.net.Utils;
@@ -22,7 +23,8 @@ namespace vanillapdf.net.PdfSemantics
         /// Get or set the appearance characteristics dictionary (MK entry).
         /// Returns null if the entry is not present.
         /// </summary>
-        public PdfAppearanceCharacteristics AppearanceCharacteristics
+        [DisallowNull]
+        public PdfAppearanceCharacteristics? AppearanceCharacteristics
         {
             get => GetAppearanceCharacteristics();
             set => SetAppearanceCharacteristics(value);
@@ -63,7 +65,7 @@ namespace vanillapdf.net.PdfSemantics
             return new PdfWidgetAnnotation(data);
         }
 
-        private PdfAppearanceCharacteristics GetAppearanceCharacteristics()
+        private PdfAppearanceCharacteristics? GetAppearanceCharacteristics()
         {
             UInt32 result = NativeMethods.WidgetAnnotation_GetAppearanceCharacteristics(Handle, out var data);
             if (result == PdfReturnValues.ERROR_OBJECT_MISSING) {

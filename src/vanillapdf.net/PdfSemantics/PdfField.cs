@@ -38,7 +38,7 @@ namespace vanillapdf.net.PdfSemantics
         /// Returns null if absent.
         /// </summary>
         /// <returns>The <see cref="PdfStringObject"/> holding the field name, or null.</returns>
-        public PdfStringObject GetName()
+        public PdfStringObject? GetName()
         {
             UInt32 result = NativeMethods.Field_GetName(Handle, out PdfStringObjectSafeHandle data);
             if (result == PdfReturnValues.ERROR_OBJECT_MISSING) {
@@ -57,7 +57,7 @@ namespace vanillapdf.net.PdfSemantics
         /// Returns null if absent.
         /// </summary>
         /// <returns>The <see cref="PdfStringObject"/> holding the alternate name, or null.</returns>
-        public PdfStringObject GetAlternateName()
+        public PdfStringObject? GetAlternateName()
         {
             UInt32 result = NativeMethods.Field_GetAlternateName(Handle, out PdfStringObjectSafeHandle data);
             if (result == PdfReturnValues.ERROR_OBJECT_MISSING) {
@@ -184,7 +184,7 @@ namespace vanillapdf.net.PdfSemantics
         /// Get the parent field, as written in the /Parent entry.
         /// </summary>
         /// <returns>The parent <see cref="PdfField"/>, or null for a top-level field.</returns>
-        public PdfField GetParent()
+        public PdfField? GetParent()
         {
             UInt32 result = NativeMethods.Field_GetParent(Handle, out var data);
             if (result == PdfReturnValues.ERROR_OBJECT_MISSING) {
@@ -285,7 +285,7 @@ namespace vanillapdf.net.PdfSemantics
         /// field classes, such as <see cref="PdfTextField.GetValue"/>, expose the same entry with its type.
         /// </remarks>
         /// <returns>The value object, or null if present on neither the field nor any ancestor.</returns>
-        public PdfObject GetRawValue()
+        public PdfObject? GetRawValue()
         {
             UInt32 result = NativeMethods.Field_GetValue(Handle, out var data);
             if (result == PdfReturnValues.ERROR_OBJECT_MISSING) {
@@ -303,7 +303,7 @@ namespace vanillapdf.net.PdfSemantics
         /// Get the default field value (/DV entry) as a raw object, resolved through the /Parent chain.
         /// </summary>
         /// <returns>The default value object, or null if present on neither the field nor any ancestor.</returns>
-        public PdfObject GetRawDefaultValue()
+        public PdfObject? GetRawDefaultValue()
         {
             UInt32 result = NativeMethods.Field_GetDefaultValue(Handle, out var data);
             if (result == PdfReturnValues.ERROR_OBJECT_MISSING) {
@@ -326,7 +326,7 @@ namespace vanillapdf.net.PdfSemantics
         /// performs the full lookup.
         /// </remarks>
         /// <returns>The default appearance string, or null if present on neither the field nor any ancestor.</returns>
-        public PdfStringObject GetDefaultAppearance()
+        public PdfStringObject? GetDefaultAppearance()
         {
             UInt32 result = NativeMethods.Field_GetDefaultAppearance(Handle, out var data);
             if (result == PdfReturnValues.ERROR_OBJECT_MISSING) {

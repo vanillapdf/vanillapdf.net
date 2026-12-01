@@ -19,7 +19,7 @@ namespace vanillapdf.net.PdfContents.Extensions
         /// Returns the operation as the specified type, or null if type doesn't match.
         /// Caller must dispose the returned object.
         /// </summary>
-        public static T As<T>(this PdfContentOperation operation) where T : PdfContentOperation
+        public static T? As<T>(this PdfContentOperation operation) where T : PdfContentOperation
         {
             var upgraded = operation.Upgrade();
             if (upgraded is T result) {

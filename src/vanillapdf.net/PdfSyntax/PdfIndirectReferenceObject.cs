@@ -101,7 +101,7 @@ namespace vanillapdf.net.PdfSyntax
         /// </summary>
         /// <param name="data">Handle to \ref PdfObject to be converted</param>
         /// <returns>A new instance of \ref PdfIndirectReferenceObject if the object is an indirect reference, null otherwise</returns>
-        public static PdfIndirectReferenceObject TryFromObject(PdfObject data)
+        public static PdfIndirectReferenceObject? TryFromObject(PdfObject data)
         {
             if (data.GetObjectType() != PdfObjectType.IndirectReference) {
                 return null;

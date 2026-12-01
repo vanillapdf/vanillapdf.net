@@ -21,7 +21,7 @@ namespace vanillapdf.net.PdfSemantics.Extensions
         /// Returns the destination as the specified type, or null if type doesn't match.
         /// Caller must dispose the returned object.
         /// </summary>
-        public static T As<T>(this PdfDestination destination) where T : PdfDestination
+        public static T? As<T>(this PdfDestination destination) where T : PdfDestination
         {
             var upgraded = destination.Upgrade();
             if (upgraded is T result) {

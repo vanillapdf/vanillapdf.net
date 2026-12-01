@@ -21,7 +21,7 @@ namespace vanillapdf.net.PdfSemantics.Extensions
         /// Returns the outline base as the specified type, or null if type doesn't match.
         /// Caller must dispose the returned object.
         /// </summary>
-        public static T As<T>(this PdfOutlineBase outlineBase) where T : PdfOutlineBase
+        public static T? As<T>(this PdfOutlineBase outlineBase) where T : PdfOutlineBase
         {
             var upgraded = outlineBase.Upgrade();
             if (upgraded is T result) {

@@ -21,7 +21,7 @@ namespace vanillapdf.net.PdfContents.Extensions
         /// Returns the instruction as the specified type, or null if type doesn't match.
         /// Caller must dispose the returned object.
         /// </summary>
-        public static T As<T>(this PdfContentInstruction instruction) where T : PdfContentInstruction
+        public static T? As<T>(this PdfContentInstruction instruction) where T : PdfContentInstruction
         {
             var upgraded = instruction.Upgrade();
             if (upgraded is T result) {

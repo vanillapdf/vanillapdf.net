@@ -35,7 +35,7 @@ namespace vanillapdf.net.PdfSemantics
         /// Returns null if absent.
         /// </summary>
         /// <returns>The <see cref="PdfStringObject"/> holding the value, or null.</returns>
-        public PdfStringObject GetValue()
+        public PdfStringObject? GetValue()
         {
             UInt32 result = NativeMethods.TextField_GetValue(TextFieldHandle, out PdfStringObjectSafeHandle data);
             if (result == PdfReturnValues.ERROR_OBJECT_MISSING) {
@@ -68,7 +68,7 @@ namespace vanillapdf.net.PdfSemantics
         /// Returns null if absent.
         /// </summary>
         /// <returns>The <see cref="PdfStringObject"/> holding the default value, or null.</returns>
-        public PdfStringObject GetDefaultValue()
+        public PdfStringObject? GetDefaultValue()
         {
             UInt32 result = NativeMethods.TextField_GetDefaultValue(TextFieldHandle, out PdfStringObjectSafeHandle data);
             if (result == PdfReturnValues.ERROR_OBJECT_MISSING) {
@@ -87,7 +87,7 @@ namespace vanillapdf.net.PdfSemantics
         /// Returns null if absent.
         /// </summary>
         /// <returns>The <see cref="PdfIntegerObject"/> holding the max length, or null.</returns>
-        public PdfIntegerObject GetMaxLength()
+        public PdfIntegerObject? GetMaxLength()
         {
             UInt32 result = NativeMethods.TextField_GetMaxLength(TextFieldHandle, out PdfIntegerObjectSafeHandle data);
             if (result == PdfReturnValues.ERROR_OBJECT_MISSING) {

@@ -25,7 +25,7 @@ namespace vanillapdf.net.PdfUtils
             PdfBuffer signedData,
             PdfBuffer signatureContents,
             TrustedCertificateStore trustedStore,
-            SignatureVerificationSettings settings = null)
+            SignatureVerificationSettings? settings = null)
         {
             if (signedData == null) throw new ArgumentNullException(nameof(signedData));
             if (signatureContents == null) throw new ArgumentNullException(nameof(signatureContents));

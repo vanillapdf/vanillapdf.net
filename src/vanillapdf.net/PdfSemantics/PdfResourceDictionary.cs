@@ -66,7 +66,7 @@ namespace vanillapdf.net.PdfSemantics
         /// A dictionary that maps resource names to font dictionaries.
         /// </summary>
         /// <returns>Handle to \ref PdfFontMap object on success, throws exception on failure</returns>
-        public PdfFontMap GetFontMap()
+        public PdfFontMap? GetFontMap()
         {
             UInt32 result = NativeMethods.ResourceDictionary_GetFontMap(Handle, out var data);
             if (result == PdfReturnValues.ERROR_OBJECT_MISSING) {
@@ -118,7 +118,7 @@ namespace vanillapdf.net.PdfSemantics
         /// </remarks>
         /// <param name="name">The resource name to look up.</param>
         /// <returns>The <see cref="PdfXObject"/>, or null if there is no such entry.</returns>
-        public PdfXObject FindXObject(PdfNameObject name)
+        public PdfXObject? FindXObject(PdfNameObject name)
         {
             UInt32 result = NativeMethods.ResourceDictionary_FindXObject(Handle, name.Handle, out var data);
             if (result == PdfReturnValues.ERROR_OBJECT_MISSING) {

@@ -88,7 +88,7 @@ namespace vanillapdf.net.PdfSemantics
         /// </remarks>
         /// <param name="qualifiedName">The fully qualified field name.</param>
         /// <returns>The matching <see cref="PdfField"/>, or null if no terminal field has that name.</returns>
-        public PdfField FindField(string qualifiedName)
+        public PdfField? FindField(string qualifiedName)
         {
             byte[] name = Encoding.UTF8.GetBytes(qualifiedName);
 

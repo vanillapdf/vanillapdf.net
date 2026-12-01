@@ -61,7 +61,7 @@ namespace vanillapdf.net.PdfSemantics
         /// </summary>
         /// <returns>The <see cref="PdfFieldCollection"/>, or null if no fields entry exists.</returns>
         [Obsolete("The raw /Fields array models dictionary nodes rather than logical fields. Use GetFieldTree instead.")]
-        public PdfFieldCollection GetFields()
+        public PdfFieldCollection? GetFields()
         {
             UInt32 result = NativeMethods.InteractiveForm_GetFields(Handle, out PdfFieldCollectionSafeHandle data);
             if (result == PdfReturnValues.ERROR_OBJECT_MISSING) {
@@ -83,7 +83,7 @@ namespace vanillapdf.net.PdfSemantics
         /// lifetime of this form, so its cache is shared by everyone holding the form.
         /// </remarks>
         /// <returns>The <see cref="PdfFieldTree"/>, or null if the form has no /Fields entry.</returns>
-        public PdfFieldTree GetFieldTree()
+        public PdfFieldTree? GetFieldTree()
         {
             UInt32 result = NativeMethods.InteractiveForm_GetFieldTree(Handle, out var data);
             if (result == PdfReturnValues.ERROR_OBJECT_MISSING) {
@@ -121,7 +121,7 @@ namespace vanillapdf.net.PdfSemantics
         /// Get the flags specifying document-level characteristics related to signature fields.
         /// </summary>
         /// <returns>The <see cref="PdfSignatureFlags"/>, or null if the form has no /SigFlags entry.</returns>
-        public PdfSignatureFlags GetSignatureFlags()
+        public PdfSignatureFlags? GetSignatureFlags()
         {
             UInt32 result = NativeMethods.InteractiveForm_GetSignatureFlags(Handle, out var data);
             if (result == PdfReturnValues.ERROR_OBJECT_MISSING) {
@@ -155,7 +155,7 @@ namespace vanillapdf.net.PdfSemantics
         /// Get the document-wide default appearance string (/DA entry).
         /// </summary>
         /// <returns>The default appearance string, or null if the entry is not present.</returns>
-        public PdfStringObject GetDefaultAppearance()
+        public PdfStringObject? GetDefaultAppearance()
         {
             UInt32 result = NativeMethods.InteractiveForm_GetDefaultAppearance(Handle, out var data);
             if (result == PdfReturnValues.ERROR_OBJECT_MISSING) {
@@ -191,7 +191,7 @@ namespace vanillapdf.net.PdfSemantics
         /// </summary>
         /// <param name="field">The field to resolve the default appearance for.</param>
         /// <returns>The resolved default appearance string, or null if it is present nowhere.</returns>
-        public PdfStringObject ResolveDefaultAppearance(PdfField field)
+        public PdfStringObject? ResolveDefaultAppearance(PdfField field)
         {
             UInt32 result = NativeMethods.InteractiveForm_ResolveDefaultAppearance(Handle, field.Handle, out var data);
             if (result == PdfReturnValues.ERROR_OBJECT_MISSING) {

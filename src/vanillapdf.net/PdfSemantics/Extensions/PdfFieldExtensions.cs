@@ -21,7 +21,7 @@ namespace vanillapdf.net.PdfSemantics.Extensions
         /// Returns the field as the specified type, or null if type doesn't match.
         /// Caller must dispose the returned object.
         /// </summary>
-        public static T As<T>(this PdfField field) where T : PdfField
+        public static T? As<T>(this PdfField field) where T : PdfField
         {
             var upgraded = field.Upgrade();
             if (upgraded is T result) {

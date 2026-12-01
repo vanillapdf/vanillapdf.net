@@ -31,7 +31,7 @@ namespace vanillapdf.net.PdfSemantics
         /// <summary>
         /// Get the left coordinate of the rectangle.
         /// </summary>
-        public PdfObject Left
+        public PdfObject? Left
         {
             get
             {
@@ -48,7 +48,7 @@ namespace vanillapdf.net.PdfSemantics
         /// <summary>
         /// Get the bottom coordinate of the rectangle.
         /// </summary>
-        public PdfObject Bottom
+        public PdfObject? Bottom
         {
             get
             {
@@ -65,7 +65,7 @@ namespace vanillapdf.net.PdfSemantics
         /// <summary>
         /// Get the right coordinate of the rectangle.
         /// </summary>
-        public PdfObject Right
+        public PdfObject? Right
         {
             get
             {
@@ -82,7 +82,7 @@ namespace vanillapdf.net.PdfSemantics
         /// <summary>
         /// Get the top coordinate of the rectangle.
         /// </summary>
-        public PdfObject Top
+        public PdfObject? Top
         {
             get
             {

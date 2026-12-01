@@ -82,7 +82,7 @@ namespace vanillapdf.net.PdfSyntax
         /// </summary>
         /// <param name="data">Handle to \ref PdfObject to be converted</param>
         /// <returns>A new instance of \ref PdfBooleanObject if the object is a boolean, null otherwise</returns>
-        public static PdfBooleanObject TryFromObject(PdfObject data)
+        public static PdfBooleanObject? TryFromObject(PdfObject data)
         {
             if (data.GetObjectType() != PdfObjectType.Boolean) {
                 return null;

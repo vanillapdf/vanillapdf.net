@@ -1,4 +1,5 @@
 using System;
+using System.Diagnostics.CodeAnalysis;
 using vanillapdf.net.Interop;
 using vanillapdf.net.PdfSyntax;
 using vanillapdf.net.PdfUtils;
@@ -26,7 +27,8 @@ namespace vanillapdf.net.PdfSemantics
         /// The colour of the widget's border (BC entry).
         /// Returns null if the entry is not present.
         /// </summary>
-        public PdfColor BorderColor
+        [DisallowNull]
+        public PdfColor? BorderColor
         {
             get => GetBorderColor();
             set => SetBorderColor(value);
@@ -36,7 +38,8 @@ namespace vanillapdf.net.PdfSemantics
         /// The colour of the widget's background (BG entry).
         /// Returns null if the entry is not present.
         /// </summary>
-        public PdfColor BackgroundColor
+        [DisallowNull]
+        public PdfColor? BackgroundColor
         {
             get => GetBackgroundColor();
             set => SetBackgroundColor(value);
@@ -46,7 +49,8 @@ namespace vanillapdf.net.PdfSemantics
         /// The caption displayed when the widget is not interacting with the user (CA entry).
         /// Returns null if the entry is not present.
         /// </summary>
-        public PdfStringObject NormalCaption
+        [DisallowNull]
+        public PdfStringObject? NormalCaption
         {
             get => GetNormalCaption();
             set => SetNormalCaption(value);
@@ -56,7 +60,8 @@ namespace vanillapdf.net.PdfSemantics
         /// The caption displayed when the cursor enters the widget (RC entry).
         /// Returns null if the entry is not present.
         /// </summary>
-        public PdfStringObject RolloverCaption
+        [DisallowNull]
+        public PdfStringObject? RolloverCaption
         {
             get => GetRolloverCaption();
             set => SetRolloverCaption(value);
@@ -66,7 +71,8 @@ namespace vanillapdf.net.PdfSemantics
         /// The caption displayed when the mouse button is pressed within the widget (AC entry).
         /// Returns null if the entry is not present.
         /// </summary>
-        public PdfStringObject DownCaption
+        [DisallowNull]
+        public PdfStringObject? DownCaption
         {
             get => GetDownCaption();
             set => SetDownCaption(value);
@@ -128,7 +134,7 @@ namespace vanillapdf.net.PdfSemantics
             }
         }
 
-        private PdfColor GetBorderColor()
+        private PdfColor? GetBorderColor()
         {
             UInt32 result = NativeMethods.AppearanceCharacteristics_GetBorderColor(Handle, out var data);
             if (result == PdfReturnValues.ERROR_OBJECT_MISSING) {
@@ -154,7 +160,7 @@ namespace vanillapdf.net.PdfSemantics
             }
         }
 
-        private PdfColor GetBackgroundColor()
+        private PdfColor? GetBackgroundColor()
         {
             UInt32 result = NativeMethods.AppearanceCharacteristics_GetBackgroundColor(Handle, out var data);
             if (result == PdfReturnValues.ERROR_OBJECT_MISSING) {
@@ -180,7 +186,7 @@ namespace vanillapdf.net.PdfSemantics
             }
         }
 
-        private PdfStringObject GetNormalCaption()
+        private PdfStringObject? GetNormalCaption()
         {
             UInt32 result = NativeMethods.AppearanceCharacteristics_GetNormalCaption(Handle, out var data);
             if (result == PdfReturnValues.ERROR_OBJECT_MISSING) {
@@ -206,7 +212,7 @@ namespace vanillapdf.net.PdfSemantics
             }
         }
 
-        private PdfStringObject GetRolloverCaption()
+        private PdfStringObject? GetRolloverCaption()
         {
             UInt32 result = NativeMethods.AppearanceCharacteristics_GetRolloverCaption(Handle, out var data);
             if (result == PdfReturnValues.ERROR_OBJECT_MISSING) {
@@ -232,7 +238,7 @@ namespace vanillapdf.net.PdfSemantics
             }
         }
 
-        private PdfStringObject GetDownCaption()
+        private PdfStringObject? GetDownCaption()
         {
             UInt32 result = NativeMethods.AppearanceCharacteristics_GetDownCaption(Handle, out var data);
             if (result == PdfReturnValues.ERROR_OBJECT_MISSING) {

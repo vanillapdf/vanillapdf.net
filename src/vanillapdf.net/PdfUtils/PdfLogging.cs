@@ -97,7 +97,7 @@ namespace vanillapdf.net.PdfUtils
         {
             try {
                 GCHandle handle = GCHandle.FromIntPtr(userdata);
-                PdfCallbackLoggerContext context = (handle.Target as PdfCallbackLoggerContext);
+                PdfCallbackLoggerContext context = (PdfCallbackLoggerContext)handle.Target!;
 
                 var message = Marshal.PtrToStringAnsi(payload, (int)length);
                 context.SinkLog(severity, message);
@@ -110,7 +110,7 @@ namespace vanillapdf.net.PdfUtils
         {
             try {
                 GCHandle handle = GCHandle.FromIntPtr(userdata);
-                PdfCallbackLoggerContext context = (handle.Target as PdfCallbackLoggerContext);
+                PdfCallbackLoggerContext context = (PdfCallbackLoggerContext)handle.Target!;
 
                 context.SinkFlush();
             }

@@ -1,4 +1,5 @@
 using System;
+using System.Diagnostics.CodeAnalysis;
 using vanillapdf.net.Interop;
 using vanillapdf.net.PdfSyntax;
 using vanillapdf.net.PdfUtils;
@@ -23,7 +24,8 @@ namespace vanillapdf.net.PdfSemantics
         /// <summary>
         /// The media box defining the visible region of the page.
         /// </summary>
-        public PdfRectangle MediaBox
+        [DisallowNull]
+        public PdfRectangle? MediaBox
         {
             get { return GetMediaBox(); }
             set { SetMediaBox(value); }
@@ -33,7 +35,8 @@ namespace vanillapdf.net.PdfSemantics
         /// The crop box defining the visible region of default user space; the page contents are clipped to it.
         /// Only the page's own entry is read, an inherited value is not resolved. Returns null if absent.
         /// </summary>
-        public PdfRectangle CropBox
+        [DisallowNull]
+        public PdfRectangle? CropBox
         {
             get { return GetCropBox(); }
             set { SetCropBox(value); }
@@ -43,7 +46,8 @@ namespace vanillapdf.net.PdfSemantics
         /// The bleed box defining the region to which the page contents are clipped in a production environment.
         /// Returns null if absent, in which case the crop box applies.
         /// </summary>
-        public PdfRectangle BleedBox
+        [DisallowNull]
+        public PdfRectangle? BleedBox
         {
             get { return GetBleedBox(); }
             set { SetBleedBox(value); }
@@ -53,7 +57,8 @@ namespace vanillapdf.net.PdfSemantics
         /// The trim box defining the intended dimensions of the finished page after trimming.
         /// Returns null if absent, in which case the crop box applies.
         /// </summary>
-        public PdfRectangle TrimBox
+        [DisallowNull]
+        public PdfRectangle? TrimBox
         {
             get { return GetTrimBox(); }
             set { SetTrimBox(value); }
@@ -63,7 +68,8 @@ namespace vanillapdf.net.PdfSemantics
         /// The art box defining the extent of the page's meaningful content.
         /// Returns null if absent, in which case the crop box applies.
         /// </summary>
-        public PdfRectangle ArtBox
+        [DisallowNull]
+        public PdfRectangle? ArtBox
         {
             get { return GetArtBox(); }
             set { SetArtBox(value); }
@@ -73,7 +79,8 @@ namespace vanillapdf.net.PdfSemantics
         /// The group attributes dictionary specifying the attributes of the page's page group
         /// for use in the transparent imaging model. Returns null if absent.
         /// </summary>
-        public PdfTransparencyGroup Group
+        [DisallowNull]
+        public PdfTransparencyGroup? Group
         {
             get { return GetGroup(); }
             set { SetGroup(value); }
@@ -92,7 +99,7 @@ namespace vanillapdf.net.PdfSemantics
         /// the contents of this page. If this entry is absent, the page shall be empty.
         /// </summary>
         /// <returns>Handle to \ref PdfPageContents object on success, throws exception on failure</returns>
-        public PdfPageContents GetContents()
+        public PdfPageContents? GetContents()
         {
             UInt32 result = NativeMethods.PageObject_GetContents(Handle, out var data);
             if (result == PdfReturnValues.ERROR_OBJECT_MISSING) {
@@ -112,7 +119,7 @@ namespace vanillapdf.net.PdfSemantics
         /// with the page (see 12.5, "Annotations").
         /// </summary>
         /// <returns>Handle to \ref PdfPageAnnotations object on success, throws exception on failure</returns>
-        public PdfPageAnnotations GetAnnotations()
+        public PdfPageAnnotations? GetAnnotations()
         {
             UInt32 result = NativeMethods.PageObject_GetAnnotations(Handle, out var data);
             if (result == PdfReturnValues.ERROR_OBJECT_MISSING) {
@@ -130,7 +137,7 @@ namespace vanillapdf.net.PdfSemantics
         /// A dictionary containing any resources required by the page(see 7.8.3, "Resource Dictionaries").
         /// </summary>
         /// <returns>Handle to \ref PdfResourceDictionary object on success, throws exception on failure</returns>
-        public PdfResourceDictionary GetResources()
+        public PdfResourceDictionary? GetResources()
         {
             UInt32 result = NativeMethods.PageObject_GetResources(Handle, out var data);
             if (result == PdfReturnValues.ERROR_OBJECT_MISSING) {
@@ -195,7 +202,7 @@ namespace vanillapdf.net.PdfSemantics
             }
         }
 
-        private PdfRectangle GetMediaBox()
+        private PdfRectangle? GetMediaBox()
         {
             UInt32 result = NativeMethods.PageObject_GetMediaBox(Handle, out var data);
             if (result == PdfReturnValues.ERROR_OBJECT_MISSING) {
@@ -217,7 +224,7 @@ namespace vanillapdf.net.PdfSemantics
             }
         }
 
-        private PdfRectangle GetCropBox()
+        private PdfRectangle? GetCropBox()
         {
             UInt32 result = NativeMethods.PageObject_GetCropBox(Handle, out var data);
             if (result == PdfReturnValues.ERROR_OBJECT_MISSING) {
@@ -243,7 +250,7 @@ namespace vanillapdf.net.PdfSemantics
             }
         }
 
-        private PdfRectangle GetBleedBox()
+        private PdfRectangle? GetBleedBox()
         {
             UInt32 result = NativeMethods.PageObject_GetBleedBox(Handle, out var data);
             if (result == PdfReturnValues.ERROR_OBJECT_MISSING) {
@@ -269,7 +276,7 @@ namespace vanillapdf.net.PdfSemantics
             }
         }
 
-        private PdfRectangle GetTrimBox()
+        private PdfRectangle? GetTrimBox()
         {
             UInt32 result = NativeMethods.PageObject_GetTrimBox(Handle, out var data);
             if (result == PdfReturnValues.ERROR_OBJECT_MISSING) {
@@ -295,7 +302,7 @@ namespace vanillapdf.net.PdfSemantics
             }
         }
 
-        private PdfRectangle GetArtBox()
+        private PdfRectangle? GetArtBox()
         {
             UInt32 result = NativeMethods.PageObject_GetArtBox(Handle, out var data);
             if (result == PdfReturnValues.ERROR_OBJECT_MISSING) {
@@ -384,7 +391,7 @@ namespace vanillapdf.net.PdfSemantics
             }
         }
 
-        private PdfTransparencyGroup GetGroup()
+        private PdfTransparencyGroup? GetGroup()
         {
             UInt32 result = NativeMethods.PageObject_GetGroup(Handle, out var data);
             if (result == PdfReturnValues.ERROR_OBJECT_MISSING) {

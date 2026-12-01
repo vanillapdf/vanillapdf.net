@@ -1,4 +1,5 @@
 using System;
+using System.Diagnostics.CodeAnalysis;
 using vanillapdf.net.Interop;
 using vanillapdf.net.PdfSyntax;
 using vanillapdf.net.PdfUtils;
@@ -51,7 +52,8 @@ namespace vanillapdf.net.PdfSemantics
         /// <summary>
         /// Get or set the default appearance string.
         /// </summary>
-        public PdfLiteralStringObject DefaultAppearance
+        [DisallowNull]
+        public PdfLiteralStringObject? DefaultAppearance
         {
             get
             {
@@ -74,7 +76,8 @@ namespace vanillapdf.net.PdfSemantics
         /// <summary>
         /// Get or set the annotation author.
         /// </summary>
-        public PdfStringObject Author
+        [DisallowNull]
+        public PdfStringObject? Author
         {
             get
             {
@@ -97,7 +100,8 @@ namespace vanillapdf.net.PdfSemantics
         /// <summary>
         /// Get or set the annotation modification date.
         /// </summary>
-        public PdfDate ModificationDate
+        [DisallowNull]
+        public PdfDate? ModificationDate
         {
             get
             {
@@ -120,7 +124,8 @@ namespace vanillapdf.net.PdfSemantics
         /// <summary>
         /// Get or set the annotation creation date.
         /// </summary>
-        public PdfDate CreationDate
+        [DisallowNull]
+        public PdfDate? CreationDate
         {
             get
             {

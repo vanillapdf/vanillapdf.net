@@ -21,7 +21,7 @@ namespace vanillapdf.net.PdfSyntax.Extensions
         /// Returns the string as the specified type, or null if type doesn't match.
         /// Caller must dispose the returned object.
         /// </summary>
-        public static T As<T>(this PdfStringObject obj) where T : PdfStringObject
+        public static T? As<T>(this PdfStringObject obj) where T : PdfStringObject
         {
             var upgraded = obj.Upgrade();
             if (upgraded is T result) {
