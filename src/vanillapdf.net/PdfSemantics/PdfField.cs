@@ -72,12 +72,19 @@ namespace vanillapdf.net.PdfSemantics
         }
 
         /// <summary>
-        /// Get the field flags (/Ff entry).
+        /// Get the field flags (/Ff entry), resolved through the /Parent chain.
         /// </summary>
-        /// <returns>The <see cref="PdfFieldFlags"/> for this field.</returns>
+        /// <returns>
+        /// The <see cref="PdfFieldFlags"/> for this field, or <see cref="PdfFieldFlags.None"/>
+        /// (the spec default) when neither the field nor any ancestor has an /Ff entry.
+        /// </returns>
         public PdfFieldFlags GetFieldFlags()
         {
             UInt32 result = NativeMethods.Field_GetFieldFlags(Handle, out Int32 data);
+            if (result == PdfReturnValues.ERROR_OBJECT_MISSING) {
+                return PdfFieldFlags.None;
+            }
+
             if (result != PdfReturnValues.ERROR_SUCCESS) {
                 throw PdfErrors.GetLastErrorException();
             }

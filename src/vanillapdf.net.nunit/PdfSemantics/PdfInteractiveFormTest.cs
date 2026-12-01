@@ -104,6 +104,22 @@ namespace vanillapdf.net.nunit.PdfSemantics
         }
 
         [Test]
+        public void TestFieldFlagsDefaultWhenAbsent()
+        {
+            using var file = PdfFile.Open(SourcePath);
+            file.Initialize();
+            using var document = PdfDocument.OpenFile(file);
+            using var name = PdfLiteralStringObject.CreateFromDecodedString("Signature1");
+            using var field = PdfSignatureField.CreateFromDocument(document, name);
+
+            // A new field has no /Ff entry; the spec default is no flags set.
+            ClassicAssert.AreEqual(PdfFieldFlags.None, field.GetFieldFlags());
+
+            field.SetFieldFlags(PdfFieldFlags.ReadOnly | PdfFieldFlags.Required);
+            ClassicAssert.AreEqual(PdfFieldFlags.ReadOnly | PdfFieldFlags.Required, field.GetFieldFlags());
+        }
+
+        [Test]
         public void TestFieldHierarchyMutation()
         {
             using var file = PdfFile.Open(SourcePath);
