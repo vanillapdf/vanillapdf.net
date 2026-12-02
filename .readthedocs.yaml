@@ -1,0 +1,25 @@
+# Read the Docs configuration for the vanillapdf.net documentation.
+# https://docs.readthedocs.io/en/stable/config-file/v2.html
+#
+# The API reference is generated from the compiled assembly and its XML
+# documentation (see docs/conf.py), so the build installs the .NET SDK first.
+version: 2
+
+build:
+  os: ubuntu-24.04
+  tools:
+    python: "3.14"
+  jobs:
+    post_install:
+      - curl -sSL https://dot.net/v1/dotnet-install.sh -o "$HOME/dotnet-install.sh"
+      - bash "$HOME/dotnet-install.sh" --channel 10.0 --install-dir "$HOME/.dotnet"
+
+sphinx:
+  configuration: docs/conf.py
+  # Treat every Sphinx/MyST warning as an error so no doc defect slips by
+  # silently (broken cross-references, malformed directives, parse failures).
+  fail_on_warning: true
+
+python:
+  install:
+    - requirements: docs/requirements.txt

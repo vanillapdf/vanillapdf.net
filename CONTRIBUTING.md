@@ -47,6 +47,24 @@ dotnet test src/vanillapdf.net.sln --filter "FullyQualifiedName~TestMethodName"
 New behavior should come with NUnit tests in `src/vanillapdf.net.nunit`. Test
 resources live in `src/vanillapdf.net.nunit/Resources/`.
 
+## Documentation
+
+The documentation in `docs/` is built with Sphinx and published on Read the
+Docs. The pages are Markdown. The API reference is generated from the XML
+documentation comments on every build, so document public members in the
+source rather than in `docs/`.
+
+```bash
+pip install -r docs/requirements.txt
+
+# warnings are errors, as on Read the Docs
+sphinx-build -W --keep-going docs docs/_build/html
+```
+
+The build compiles the library and runs
+[DefaultDocumentation](https://github.com/Doraku/DefaultDocumentation)
+(restored as a local .NET tool), so it needs the .NET SDK on `PATH`.
+
 ## Branching
 
 - Name work branches `fix/...` or `feature/...` (for example, `fix/version-prefix`
