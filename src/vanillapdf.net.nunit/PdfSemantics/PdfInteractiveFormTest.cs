@@ -103,6 +103,31 @@ namespace vanillapdf.net.nunit.PdfSemantics
             ClassicAssert.AreEqual(PdfQuaddingType.Centered, reopenedForm.ResolveQuadding(reopenedField));
         }
 
+        [TestCase(true)]
+        [TestCase(false)]
+        public void TestNeedAppearances(bool value)
+        {
+            using var file = PdfFile.Open(SourcePath);
+            file.Initialize();
+            using var document = PdfDocument.OpenFile(file);
+            using var catalog = document.GetCatalog();
+            using var form = PdfAcroForm.CreateFromDocument(document);
+            catalog.SetAcroForm(form);
+
+            // An absent entry reads as the spec default
+            ClassicAssert.IsFalse(form.NeedAppearances);
+
+            form.NeedAppearances = value;
+            ClassicAssert.AreEqual(value, form.NeedAppearances);
+
+            using var reopenedStream = document.SaveToMemory();
+            using var reopenedFile = reopenedStream.OpenInitialized();
+            using var reopened = PdfDocument.OpenFile(reopenedFile);
+            using var reopenedCatalog = reopened.GetCatalog();
+            using var reopenedForm = reopenedCatalog.GetAcroForm();
+            ClassicAssert.AreEqual(value, reopenedForm.NeedAppearances);
+        }
+
         [Test]
         public void TestFieldHierarchyMutation()
         {

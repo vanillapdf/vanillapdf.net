@@ -37,6 +37,12 @@ namespace vanillapdf.net.Interop
         [LibraryImport(LibraryName)]
         public static partial UInt32 Document_SaveFile(PdfDocumentSafeHandle handle, PdfFileSafeHandle file);
 
+        [LibraryImport(LibraryName, StringMarshalling = StringMarshalling.Utf8)]
+        public static partial UInt32 Document_SaveIncremental(PdfDocumentSafeHandle handle, string filename);
+
+        [LibraryImport(LibraryName)]
+        public static partial UInt32 Document_SaveIncrementalFile(PdfDocumentSafeHandle handle, PdfFileSafeHandle file);
+
         [LibraryImport(LibraryName)]
         public static partial UInt32 Document_Sign(PdfDocumentSafeHandle handle, PdfFileSafeHandle destination, PdfDocumentSignatureSettingsSafeHandle settings);
 
@@ -261,6 +267,12 @@ namespace vanillapdf.net.Interop
 
         [LibraryImport(LibraryName)]
         public static partial UInt32 InteractiveForm_SetSignatureFlags(PdfInteractiveFormSafeHandle handle, PdfSignatureFlagsSafeHandle value);
+
+        [LibraryImport(LibraryName)]
+        public static partial UInt32 InteractiveForm_GetNeedAppearances(PdfInteractiveFormSafeHandle handle, [MarshalAs(UnmanagedType.I1)] out bool data);
+
+        [LibraryImport(LibraryName)]
+        public static partial UInt32 InteractiveForm_SetNeedAppearances(PdfInteractiveFormSafeHandle handle, [MarshalAs(UnmanagedType.I1)] bool value);
 
         [LibraryImport(LibraryName)]
         public static partial UInt32 InteractiveForm_GetDefaultAppearance(PdfInteractiveFormSafeHandle handle, out PdfStringObjectSafeHandle data);
@@ -1377,7 +1389,7 @@ namespace vanillapdf.net.Interop
         public static partial UInt32 OutlineItem_GetTitle(PdfOutlineItemSafeHandle handle, out PdfStringObjectSafeHandle data);
 
         [LibraryImport(LibraryName)]
-        public static partial UInt32 OutlineItem_GetParent(PdfOutlineItemSafeHandle handle, out PdfIntegerObjectSafeHandle data);
+        public static partial UInt32 OutlineItem_GetParent(PdfOutlineItemSafeHandle handle, out PdfOutlineBaseSafeHandle data);
 
         [LibraryImport(LibraryName)]
         public static partial UInt32 OutlineItem_GetPrev(PdfOutlineItemSafeHandle handle, out PdfOutlineItemSafeHandle data);
@@ -1396,6 +1408,25 @@ namespace vanillapdf.net.Interop
 
         [LibraryImport(LibraryName)]
         public static partial UInt32 OutlineItem_GetDestination(PdfOutlineItemSafeHandle handle, out PdfDestinationSafeHandle data);
+
+        [LibraryImport(LibraryName)]
+        public static partial UInt32 OutlineItem_GetAction(PdfOutlineItemSafeHandle handle, out PdfActionSafeHandle data);
+
+        [LibraryImport(LibraryName)]
+        public static partial UInt32 OutlineItem_GetFlags(PdfOutlineItemSafeHandle handle, out PdfOutlineItemFlagsSafeHandle data);
+
+        #endregion
+
+        #region OutlineItemFlags
+
+        [LibraryImport(LibraryName)]
+        public static partial UInt32 OutlineItemFlags_Release(IntPtr handle);
+
+        [LibraryImport(LibraryName)]
+        public static partial UInt32 OutlineItemFlags_IsItalic(PdfOutlineItemFlagsSafeHandle handle, [MarshalAs(UnmanagedType.I1)] out bool data);
+
+        [LibraryImport(LibraryName)]
+        public static partial UInt32 OutlineItemFlags_IsBold(PdfOutlineItemFlagsSafeHandle handle, [MarshalAs(UnmanagedType.I1)] out bool data);
 
         #endregion
 

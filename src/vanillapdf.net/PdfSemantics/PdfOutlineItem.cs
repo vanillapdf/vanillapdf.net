@@ -85,6 +85,53 @@ namespace vanillapdf.net.PdfSemantics
             get { return GetDestination(); }
         }
 
+        /// <summary>
+        /// An action to be performed when this outline item is activated (/A entry).
+        /// An item has either a <see cref="Destination"/> or an action, not both.
+        /// Returns null if no action is specified.
+        /// </summary>
+        public PdfAction Action
+        {
+            get { return GetAction(); }
+        }
+
+        /// <summary>
+        /// Style characteristics for displaying the item's text, such as bold or italic (/F entry).
+        /// Returns null if no flags are specified, in which case the text is displayed in plain style.
+        /// </summary>
+        public PdfOutlineItemFlags Flags
+        {
+            get { return GetFlags(); }
+        }
+
+        private PdfAction GetAction()
+        {
+            UInt32 result = NativeMethods.OutlineItem_GetAction(Handle, out var data);
+            if (result == PdfReturnValues.ERROR_OBJECT_MISSING) {
+                return null;
+            }
+
+            if (result != PdfReturnValues.ERROR_SUCCESS) {
+                throw PdfErrors.GetLastErrorException();
+            }
+
+            return new PdfAction(data);
+        }
+
+        private PdfOutlineItemFlags GetFlags()
+        {
+            UInt32 result = NativeMethods.OutlineItem_GetFlags(Handle, out var data);
+            if (result == PdfReturnValues.ERROR_OBJECT_MISSING) {
+                return null;
+            }
+
+            if (result != PdfReturnValues.ERROR_SUCCESS) {
+                throw PdfErrors.GetLastErrorException();
+            }
+
+            return new PdfOutlineItemFlags(data);
+        }
+
         private PdfDestination GetDestination()
         {
             UInt32 result = NativeMethods.OutlineItem_GetDestination(Handle, out var data);

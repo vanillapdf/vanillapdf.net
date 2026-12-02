@@ -1,6 +1,8 @@
 using NUnit.Framework;
 using NUnit.Framework.Legacy;
+using System;
 using System.IO;
+using System.Linq;
 using vanillapdf.net.PdfSemantics;
 using vanillapdf.net.PdfSyntax;
 using vanillapdf.net.PdfUtils;
@@ -135,6 +137,39 @@ namespace vanillapdf.net.nunit.PdfSemantics
             ClassicAssert.AreEqual(17, reopenedCreationDate.Day);
 
             ClassicAssert.AreEqual(PdfDocumentTrappedType.False, reopenedInfo.GetTrapped());
+        }
+
+        [Test]
+        public void TestSaveIncrementalPreservesOriginalBytes()
+        {
+            using var file = PdfFile.Open(SourcePath);
+            file.Initialize();
+            using var document = PdfDocument.OpenFile(file);
+
+            using var info = PdfDocumentInfo.CreateFromDocument(document);
+            using var title = PdfLiteralStringObject.CreateFromDecodedString("Incremental title");
+            info.Title = title;
+            document.SetDocumentInfo(info);
+
+            using var stream = PdfInputOutputStream.CreateFromMemory();
+            using (var destination = PdfFile.CreateStream(stream, "incremental")) {
+                document.SaveIncrementalFile(destination);
+            }
+
+            Int64 length = stream.OutputPosition;
+            stream.InputPosition = 0;
+            byte[] saved = stream.Read(length);
+            byte[] original = File.ReadAllBytes(SourcePath);
+
+            // The update is appended after the untouched original content
+            Assert.That(saved.Length, Is.GreaterThan(original.Length));
+            CollectionAssert.AreEqual(original, saved.Take(original.Length).ToArray());
+
+            using var reopenedFile = stream.OpenInitialized();
+            using var reopened = PdfDocument.OpenFile(reopenedFile);
+            using var reopenedInfo = reopened.GetDocumentInfo();
+            using var reopenedTitle = reopenedInfo.Title;
+            ClassicAssert.AreEqual("Incremental title", reopenedTitle.Value.StringData);
         }
     }
 }

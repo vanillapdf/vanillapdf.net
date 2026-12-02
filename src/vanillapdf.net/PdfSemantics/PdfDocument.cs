@@ -162,6 +162,34 @@ namespace vanillapdf.net.PdfSemantics
         }
 
         /// <summary>
+        /// Saves current document as an incremental update at the specified location.
+        /// The original file content is preserved byte for byte, and only the modified objects
+        /// are appended in a new section, so existing signatures stay intact.
+        /// </summary>
+        /// <param name="filename">Path to the destination file</param>
+        public void SaveIncremental(string filename)
+        {
+            UInt32 result = NativeMethods.Document_SaveIncremental(Handle, filename);
+            if (result != PdfReturnValues.ERROR_SUCCESS) {
+                throw PdfErrors.GetLastErrorException();
+            }
+        }
+
+        /// <summary>
+        /// Saves current document as an incremental update to the specified file.
+        /// The original file content is preserved byte for byte, and only the modified objects
+        /// are appended in a new section, so existing signatures stay intact.
+        /// </summary>
+        /// <param name="destination">File handle to the destination path</param>
+        public void SaveIncrementalFile(PdfFile destination)
+        {
+            UInt32 result = NativeMethods.Document_SaveIncrementalFile(Handle, destination.Handle);
+            if (result != PdfReturnValues.ERROR_SUCCESS) {
+                throw PdfErrors.GetLastErrorException();
+            }
+        }
+
+        /// <summary>
         /// Sign current document using specified settings
         /// </summary>
         /// <param name="destination">Destination of the signed file</param>

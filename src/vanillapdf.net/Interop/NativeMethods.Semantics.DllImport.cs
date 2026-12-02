@@ -43,6 +43,13 @@ namespace vanillapdf.net.Interop
         public static extern UInt32 Document_SaveFile(PdfDocumentSafeHandle handle, PdfFileSafeHandle file);
 
         [DllImport(LibraryName, CallingConvention = LibraryCallingConvention)]
+        public static extern UInt32 Document_SaveIncremental(PdfDocumentSafeHandle handle,
+            [MarshalAs(UnmanagedType.CustomMarshaler, MarshalTypeRef = typeof(Utf8StringMarshaler))] string filename);
+
+        [DllImport(LibraryName, CallingConvention = LibraryCallingConvention)]
+        public static extern UInt32 Document_SaveIncrementalFile(PdfDocumentSafeHandle handle, PdfFileSafeHandle file);
+
+        [DllImport(LibraryName, CallingConvention = LibraryCallingConvention)]
         public static extern UInt32 Document_Sign(PdfDocumentSafeHandle handle, PdfFileSafeHandle destination, PdfDocumentSignatureSettingsSafeHandle settings);
 
         [DllImport(LibraryName, CallingConvention = LibraryCallingConvention)]
@@ -274,6 +281,12 @@ namespace vanillapdf.net.Interop
 
         [DllImport(LibraryName, CallingConvention = LibraryCallingConvention)]
         public static extern UInt32 InteractiveForm_SetSignatureFlags(PdfInteractiveFormSafeHandle handle, PdfSignatureFlagsSafeHandle value);
+
+        [DllImport(LibraryName, CallingConvention = LibraryCallingConvention)]
+        public static extern UInt32 InteractiveForm_GetNeedAppearances(PdfInteractiveFormSafeHandle handle, [MarshalAs(UnmanagedType.I1)] out bool data);
+
+        [DllImport(LibraryName, CallingConvention = LibraryCallingConvention)]
+        public static extern UInt32 InteractiveForm_SetNeedAppearances(PdfInteractiveFormSafeHandle handle, [MarshalAs(UnmanagedType.I1)] bool value);
 
         [DllImport(LibraryName, CallingConvention = LibraryCallingConvention)]
         public static extern UInt32 InteractiveForm_GetDefaultAppearance(PdfInteractiveFormSafeHandle handle, out PdfStringObjectSafeHandle data);
@@ -1348,7 +1361,7 @@ namespace vanillapdf.net.Interop
         public static extern UInt32 OutlineItem_GetTitle(PdfOutlineItemSafeHandle handle, out PdfStringObjectSafeHandle data);
 
         [DllImport(LibraryName, CallingConvention = LibraryCallingConvention)]
-        public static extern UInt32 OutlineItem_GetParent(PdfOutlineItemSafeHandle handle, out PdfIntegerObjectSafeHandle data);
+        public static extern UInt32 OutlineItem_GetParent(PdfOutlineItemSafeHandle handle, out PdfOutlineBaseSafeHandle data);
 
         [DllImport(LibraryName, CallingConvention = LibraryCallingConvention)]
         public static extern UInt32 OutlineItem_GetPrev(PdfOutlineItemSafeHandle handle, out PdfOutlineItemSafeHandle data);
@@ -1367,6 +1380,25 @@ namespace vanillapdf.net.Interop
 
         [DllImport(LibraryName, CallingConvention = LibraryCallingConvention)]
         public static extern UInt32 OutlineItem_GetDestination(PdfOutlineItemSafeHandle handle, out PdfDestinationSafeHandle data);
+
+        [DllImport(LibraryName, CallingConvention = LibraryCallingConvention)]
+        public static extern UInt32 OutlineItem_GetAction(PdfOutlineItemSafeHandle handle, out PdfActionSafeHandle data);
+
+        [DllImport(LibraryName, CallingConvention = LibraryCallingConvention)]
+        public static extern UInt32 OutlineItem_GetFlags(PdfOutlineItemSafeHandle handle, out PdfOutlineItemFlagsSafeHandle data);
+
+        #endregion
+
+        #region OutlineItemFlags
+
+        [DllImport(LibraryName, CallingConvention = LibraryCallingConvention)]
+        public static extern UInt32 OutlineItemFlags_Release(IntPtr handle);
+
+        [DllImport(LibraryName, CallingConvention = LibraryCallingConvention)]
+        public static extern UInt32 OutlineItemFlags_IsItalic(PdfOutlineItemFlagsSafeHandle handle, [MarshalAs(UnmanagedType.I1)] out bool data);
+
+        [DllImport(LibraryName, CallingConvention = LibraryCallingConvention)]
+        public static extern UInt32 OutlineItemFlags_IsBold(PdfOutlineItemFlagsSafeHandle handle, [MarshalAs(UnmanagedType.I1)] out bool data);
 
         #endregion
 
