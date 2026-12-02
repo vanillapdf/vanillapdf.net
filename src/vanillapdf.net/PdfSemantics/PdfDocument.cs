@@ -20,7 +20,7 @@ namespace vanillapdf.net.PdfSemantics
         }
 
         /// <summary>
-        /// Open and existing document for reading and manupulation
+        /// Open an existing document for reading and manipulation
         /// </summary>
         /// <param name="filename">path to existing document</param>
         /// <returns>A new \ref PdfDocument instance on success, throws exception on failure</returns>
@@ -51,7 +51,7 @@ namespace vanillapdf.net.PdfSemantics
         }
 
         /// <summary>
-        /// Open and existing document for reading and manupulation
+        /// Open an existing document for reading and manipulation
         /// </summary>
         /// <param name="file">Handle to \ref PdfFile instance</param>
         /// <returns>A new \ref PdfDocument instance on success, throws exception on failure</returns>

@@ -68,7 +68,7 @@ namespace vanillapdf.net.PdfSyntax
             Handle?.Dispose();
         }
 
-        #region IEnumerable<PdfXref>
+        #region IEnumerable<PdfXrefEntry>
 
         /// <inheritdoc cref="IEnumerable.GetEnumerator" />
         public IEnumerator<PdfXrefEntry> GetEnumerator()
