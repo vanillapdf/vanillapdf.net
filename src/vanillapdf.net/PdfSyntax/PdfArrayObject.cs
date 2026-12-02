@@ -278,7 +278,9 @@ namespace vanillapdf.net.PdfSyntax
         public void RemoveAt(int index)
         {
             UInt64 indexConverted = MiscUtils.PlatformIntegerConversion(index);
-            Remove(indexConverted);
+            if (!Remove(indexConverted)) {
+                throw new ArgumentOutOfRangeException(nameof(index));
+            }
         }
 
         /// <inheritdoc/>
