@@ -29,17 +29,37 @@ namespace vanillapdf.net.benchmark
         private PdfDocument _document;
         private readonly List<PdfArrayObject> _arrays = new List<PdfArrayObject>();
         private readonly List<PdfContentObjectText> _textObjects = new List<PdfContentObjectText>();
+        private UpgradePolicy _originalPolicy;
 
-        [GlobalSetup]
-        public void Setup()
+        // The upgrade policy is global, so each benchmark sets it once in its own setup
+        // instead of inside the measured method.
+
+        [GlobalSetup(Target = nameof(PublicApi_Single))]
+        public void SetupSingle() => Setup(UpgradePolicy.Single);
+
+        [GlobalSetup(Target = nameof(PublicApi_Full))]
+        public void SetupFull() => Setup(UpgradePolicy.Full);
+
+        [GlobalSetup(Targets = new[] { nameof(PublicApi_Manual), nameof(Raw) })]
+        public void SetupNone() => Setup(UpgradePolicy.None);
+
+        private void Setup(UpgradePolicy policy)
         {
+            _originalPolicy = LibraryInstance.UpgradePolicy;
+
             var pdfPath = Path.Combine(AppContext.BaseDirectory, PdfFileName);
             _file = PdfFile.Open(pdfPath);
             _file.Initialize();
             _document = PdfDocument.OpenFile(_file);
 
+            // Finding the TJ operations relies on typed instructions and operations
             LibraryInstance.UpgradePolicy = UpgradePolicy.Full;
+            CollectArrays();
+            LibraryInstance.UpgradePolicy = policy;
+        }
 
+        private void CollectArrays()
+        {
             using var catalog = _document.GetCatalog();
             using var tree = catalog.GetPages();
             var pageCount = tree.GetPageCount();
@@ -92,16 +112,26 @@ namespace vanillapdf.net.benchmark
 
             _document?.Dispose();
             _file?.Dispose();
+
+            LibraryInstance.UpgradePolicy = _originalPolicy;
         }
 
         /// <summary>
-        /// Typed elements through the default upgrade policy, string bytes copied to byte[].
+        /// Typed elements through the default upgrade policy (strings stay <see cref="PdfStringObject"/>),
+        /// string bytes copied to byte[].
         /// </summary>
         [Benchmark(Baseline = true)]
-        public double PublicApi_Upgraded()
-        {
-            LibraryInstance.UpgradePolicy = UpgradePolicy.Full;
+        public double PublicApi_Single() => ReadUpgradedArrays();
 
+        /// <summary>
+        /// Typed elements through the full upgrade policy (strings become literal or hexadecimal
+        /// string objects), string bytes copied to byte[].
+        /// </summary>
+        [Benchmark]
+        public double PublicApi_Full() => ReadUpgradedArrays();
+
+        private double ReadUpgradedArrays()
+        {
             double sum = 0;
             foreach (var array in _arrays) {
                 var size = array.GetSize();
@@ -128,8 +158,6 @@ namespace vanillapdf.net.benchmark
         [Benchmark]
         public double PublicApi_Manual()
         {
-            LibraryInstance.UpgradePolicy = UpgradePolicy.None;
-
             double sum = 0;
             foreach (var array in _arrays) {
                 var size = array.GetSize();
@@ -139,7 +167,6 @@ namespace vanillapdf.net.benchmark
                 }
             }
 
-            LibraryInstance.UpgradePolicy = UpgradePolicy.Full;
             return sum;
         }
 
