@@ -12,10 +12,12 @@ namespace vanillapdf.net.PdfSyntax
     {
         internal PdfNullObjectSafeHandle Handle { get; }
 
-        internal PdfNullObject(PdfNullObjectSafeHandle handle) : base(handle)
+        internal PdfNullObject(PdfNullObjectSafeHandle handle)
         {
             Handle = handle;
         }
+
+        private protected override PdfObjectSafeHandle CreateObjectHandle() => Handle;
 
         /// <summary>
         /// Create a new instance of \ref PdfNullObject with default value

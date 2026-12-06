@@ -12,10 +12,12 @@ namespace vanillapdf.net.PdfSyntax
     {
         internal PdfNameObjectSafeHandle Handle { get; }
 
-        internal PdfNameObject(PdfNameObjectSafeHandle handle) : base(handle)
+        internal PdfNameObject(PdfNameObjectSafeHandle handle)
         {
             Handle = handle;
         }
+
+        private protected override PdfObjectSafeHandle CreateObjectHandle() => Handle;
 
         /// <summary>
         /// Raw encoded value of the name.

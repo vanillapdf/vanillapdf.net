@@ -12,10 +12,12 @@ namespace vanillapdf.net.PdfSyntax
     {
         internal PdfLiteralStringObjectSafeHandle Handle { get; }
 
-        internal PdfLiteralStringObject(PdfLiteralStringObjectSafeHandle handle) : base(handle)
+        internal PdfLiteralStringObject(PdfLiteralStringObjectSafeHandle handle)
         {
             Handle = handle;
         }
+
+        private protected override PdfStringObjectSafeHandle CreateStringHandle() => Handle;
 
         /// <summary>
         /// Create a new instance of \ref PdfLiteralStringObject with default value

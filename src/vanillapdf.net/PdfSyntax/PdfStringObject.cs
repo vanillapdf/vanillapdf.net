@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Threading;
 using vanillapdf.net.Interop;
 using vanillapdf.net.PdfUtils;
 using vanillapdf.net.Utils;
@@ -10,11 +11,49 @@ namespace vanillapdf.net.PdfSyntax
     /// </summary>
     public class PdfStringObject : PdfObject
     {
-        internal PdfStringObjectSafeHandle StringHandle { get; }
+        private PdfStringObjectSafeHandle _stringHandle;
 
-        internal PdfStringObject(PdfStringObjectSafeHandle handle) : base(handle)
+        /// <summary>
+        /// Handle to the object as a string object. A literal or hexadecimal string creates it
+        /// from its own handle on first use, see <see cref="PdfObject.ObjectHandle"/>.
+        /// </summary>
+        internal PdfStringObjectSafeHandle StringHandle => Volatile.Read(ref _stringHandle) ?? InitializeStringHandle();
+
+        internal PdfStringObject(PdfStringObjectSafeHandle handle)
         {
-            StringHandle = handle;
+            _stringHandle = handle;
+        }
+
+        /// <summary>
+        /// Constructor for derived types, which create the string handle on first use
+        /// through <see cref="CreateStringHandle"/>.
+        /// </summary>
+        private protected PdfStringObject()
+        {
+        }
+
+        /// <summary>
+        /// Create the string handle from the typed handle of a derived type.
+        /// </summary>
+        private protected virtual PdfStringObjectSafeHandle CreateStringHandle()
+        {
+            throw new InvalidOperationException("The string object was created without a handle");
+        }
+
+        private protected override PdfObjectSafeHandle CreateObjectHandle() => StringHandle;
+
+        private PdfStringObjectSafeHandle InitializeStringHandle()
+        {
+            var created = CreateStringHandle();
+
+            // Another thread may have created it first; keep that one and release ours.
+            var existing = Interlocked.CompareExchange(ref _stringHandle, created, null);
+            if (existing != null) {
+                created.Dispose();
+                return existing;
+            }
+
+            return created;
         }
 
         /// <summary>
@@ -86,7 +125,9 @@ namespace vanillapdf.net.PdfSyntax
         public override void Dispose()
         {
             base.Dispose();
-            StringHandle?.Dispose();
+
+            // Only the handle that was created, if any
+            Volatile.Read(ref _stringHandle)?.Dispose();
         }
     }
 }

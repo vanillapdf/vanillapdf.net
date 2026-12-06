@@ -15,10 +15,12 @@ namespace vanillapdf.net.PdfSyntax
     {
         internal PdfArrayObjectSafeHandle Handle { get; }
 
-        internal PdfArrayObject(PdfArrayObjectSafeHandle handle) : base(handle)
+        internal PdfArrayObject(PdfArrayObjectSafeHandle handle)
         {
             Handle = handle;
         }
+
+        private protected override PdfObjectSafeHandle CreateObjectHandle() => Handle;
 
         /// <summary>
         /// Create a new instance of \ref PdfArrayObject with default value

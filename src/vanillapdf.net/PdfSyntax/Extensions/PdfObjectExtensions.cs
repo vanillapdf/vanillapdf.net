@@ -55,7 +55,8 @@ namespace vanillapdf.net.PdfSyntax.Extensions
             // Resolve indirect references. The resolved object is owned here, not by the caller,
             // so release it once the typed wrapper holds its own handle. Recursion follows chains,
             // and the cap bounds its depth, so a reference cycle cannot overflow the stack.
-            if (obj.GetObjectType() == PdfObjectType.IndirectReference) {
+            var objectType = obj.GetObjectType();
+            if (objectType == PdfObjectType.IndirectReference) {
                 if (remainingReferences == 0) {
                     throw new PdfManagedException($"Indirect reference chain exceeds {MaxReferenceChainLength} references, possibly a cycle.");
                 }
@@ -67,7 +68,6 @@ namespace vanillapdf.net.PdfSyntax.Extensions
             }
 
             // Create typed wrapper based on object type
-            var objectType = obj.GetObjectType();
             switch (objectType) {
                 case PdfObjectType.Array:
                     return PdfArrayObject.FromObject(obj);
