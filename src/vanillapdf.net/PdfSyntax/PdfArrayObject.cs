@@ -11,6 +11,15 @@ namespace vanillapdf.net.PdfSyntax
     /// <summary>
     /// An array object is a one-dimensional collection of objects arranged sequentially
     /// </summary>
+    /// <remarks>
+    /// An invalid index is reported differently by the two kinds of members:
+    /// <list type="bullet">
+    /// <item><description>The <see cref="IList{T}"/> members (<c>this[int]</c>, <see cref="Insert(int, PdfObject)"/>, <see cref="RemoveAt(int)"/>)
+    /// check the index themselves and throw <see cref="ArgumentOutOfRangeException"/>, as the interface requires.</description></item>
+    /// <item><description>The members that take a <see cref="UInt64"/> index mirror the native API. The native library checks the index
+    /// and the error surfaces as <see cref="PdfOutOfRangeException"/>, like any other native error.</description></item>
+    /// </list>
+    /// </remarks>
     public class PdfArrayObject : PdfObject, IList<PdfObject>
     {
         internal PdfArrayObjectSafeHandle Handle { get; }
@@ -54,6 +63,7 @@ namespace vanillapdf.net.PdfSyntax
         /// </summary>
         /// <param name="index">Zero based position of the element.</param>
         /// <returns>The element at the provided index.</returns>
+        /// <exception cref="PdfOutOfRangeException">The index is not less than <see cref="GetSize"/>. Native checks the index; see the remarks on <see cref="PdfArrayObject"/>.</exception>
         public PdfObject GetValue(UInt64 index)
         {
             UInt32 result = NativeMethods.ArrayObject_GetValue(Handle, new UIntPtr(index), out var data);
@@ -81,6 +91,7 @@ namespace vanillapdf.net.PdfSyntax
         /// <param name="index">Zero based position of the element.</param>
         /// <returns>The element converted to <typeparamref name="T"/>.</returns>
         /// <exception cref="PdfObjectTypeException">Thrown if the element is not of the expected type.</exception>
+        /// <exception cref="PdfOutOfRangeException">The index is not less than <see cref="GetSize"/>. Native checks the index; see the remarks on <see cref="PdfArrayObject"/>.</exception>
         public T GetValueAs<T>(UInt64 index) where T : PdfObject
         {
             var pdfObject = GetValue(index);
@@ -109,6 +120,7 @@ namespace vanillapdf.net.PdfSyntax
         /// <param name="index">Zero based position of the element.</param>
         /// <param name="value">The element converted to <typeparamref name="T"/> if type matches.</param>
         /// <returns><c>true</c> if the element is of the expected type.</returns>
+        /// <exception cref="PdfOutOfRangeException">The index is not less than <see cref="GetSize"/>. Only the type check returns <c>false</c>; an invalid index still throws.</exception>
         public bool TryGetValueAs<T>(UInt64 index, out T value) where T : PdfObject
         {
             var pdfObject = GetValue(index);
@@ -131,6 +143,7 @@ namespace vanillapdf.net.PdfSyntax
         /// </summary>
         /// <param name="index">Zero based index to replace.</param>
         /// <param name="item">Object to store.</param>
+        /// <exception cref="PdfOutOfRangeException">The index is not less than <see cref="GetSize"/>. Native checks the index; see the remarks on <see cref="PdfArrayObject"/>.</exception>
         public void SetValue(UInt64 index, PdfObject item)
         {
             UInt32 result = NativeMethods.ArrayObject_SetValue(Handle, new UIntPtr(index), item.ObjectHandle);
@@ -156,6 +169,7 @@ namespace vanillapdf.net.PdfSyntax
         /// </summary>
         /// <param name="index">Zero based index where the item is inserted.</param>
         /// <param name="item">Object to insert.</param>
+        /// <exception cref="PdfOutOfRangeException">The index is greater than <see cref="GetSize"/>; inserting at the size appends. Native checks the index; see the remarks on <see cref="PdfArrayObject"/>.</exception>
         public void Insert(UInt64 index, PdfObject item)
         {
             UInt32 result = NativeMethods.ArrayObject_Insert(Handle, new UIntPtr(index), item.ObjectHandle);
@@ -168,7 +182,7 @@ namespace vanillapdf.net.PdfSyntax
         /// Remove the element at the given index.
         /// </summary>
         /// <param name="index">Zero based index of the element to remove.</param>
-        /// <returns><c>true</c> if the element existed and was removed.</returns>
+        /// <returns><c>true</c> if the element existed and was removed; <c>false</c> if the index is not less than <see cref="GetSize"/>.</returns>
         public bool Remove(UInt64 index)
         {
             UInt32 result = NativeMethods.ArrayObject_Remove(Handle, new UIntPtr(index));
@@ -240,6 +254,26 @@ namespace vanillapdf.net.PdfSyntax
             SetValue(indexConverted, item);
         }
 
+        // The IList indexer checks the contract here instead of relying on the native error code for an invalid index.
+        // Internal loops call GetValue(int) directly with indices that are already within range.
+        private PdfObject GetItem(int index)
+        {
+            if (index < 0 || index >= Count) {
+                throw new ArgumentOutOfRangeException(nameof(index));
+            }
+
+            return GetValue(index);
+        }
+
+        private void SetItem(int index, PdfObject item)
+        {
+            if (index < 0 || index >= Count) {
+                throw new ArgumentOutOfRangeException(nameof(index));
+            }
+
+            SetValue(index, item);
+        }
+
         #endregion
 
         #region IList<PdfObject>
@@ -251,7 +285,7 @@ namespace vanillapdf.net.PdfSyntax
         public bool IsReadOnly => false;
 
         /// <inheritdoc/>
-        public PdfObject this[int index] { get => GetValue(index); set => SetValue(index, value); }
+        public PdfObject this[int index] { get => GetItem(index); set => SetItem(index, value); }
 
         /// <inheritdoc/>
         public int IndexOf(PdfObject item)
@@ -270,6 +304,12 @@ namespace vanillapdf.net.PdfSyntax
         /// <inheritdoc/>
         public void Insert(int index, PdfObject item)
         {
+            // Check the IList contract here instead of relying on the native error code for an invalid index.
+            // Inserting at Count appends the item.
+            if (index < 0 || index > Count) {
+                throw new ArgumentOutOfRangeException(nameof(index));
+            }
+
             UInt64 indexConverted = MiscUtils.PlatformIntegerConversion(index);
             Insert(indexConverted, item);
         }

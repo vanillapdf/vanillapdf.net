@@ -32,6 +32,27 @@ obsolete overload without any warning.
   notes. Example: `PdfIntegerObject.IntegerValue` throws `PdfConversionException` for a
   fractional real.
 
+## Invalid indices: two layers
+
+Collection classes have two kinds of index-based members, and each follows its own
+contract:
+
+- **.NET interface members** (`int` index: `this[int]`, `Insert(int, …)`, `RemoveAt`,
+  the `IReadOnlyList<T>` indexer) check the index in managed code (`0 <= index < Count`,
+  `<= Count` for `Insert`) before calling native, and throw
+  `ArgumentOutOfRangeException`. Code that only sees `IList<T>` or `IReadOnlyList<T>`
+  relies on that. Don't translate a native error into it instead.
+- **Members that mirror the C API** (`UInt64` index: `At`, `GetValue`, `SetValue`,
+  `Insert(UInt64, …)`, `Remove(UInt64)`) pass the index to native unchecked. The error
+  surfaces as `PdfOutOfRangeException`, like any other native error. Don't add a managed
+  size check there: it costs an extra native call on hot paths and can't replace
+  native's own check.
+
+Document the exception on both sides: `<exception cref="ArgumentOutOfRangeException">`
+on the interface members, and `<exception cref="PdfOutOfRangeException">` on the
+C API members (or say when a member returns `false` instead, like
+`PdfArrayObject.Remove(UInt64)`).
+
 ## Parameters
 
 - No default parameter values (`= null` or anything else). Every parameter is required.

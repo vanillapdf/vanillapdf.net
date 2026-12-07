@@ -60,29 +60,33 @@ namespace vanillapdf.net.nunit.PdfSyntax
         [Test]
         public void TestInsertBoundaries()
         {
-            using var ArrayObject = PdfArrayObject.Create();
-            using var NameObject = PdfNameObject.Create();
+            using var array = PdfArrayObject.Create();
+            using var nameObject = PdfNameObject.Create();
 
-            try {
-                ArrayObject.Insert(0, NameObject);
-            }
-            catch (Exception ex) {
-                ClassicAssert.IsTrue(ex is PdfUnmanagedException);
-            }
+            Assert.Throws<ArgumentOutOfRangeException>(() => array.Insert(-1, nameObject));
+            Assert.Throws<ArgumentOutOfRangeException>(() => array.Insert(1, nameObject));
+            ClassicAssert.AreEqual(0, array.Count);
 
-            try {
-                ArrayObject.Insert(-1, NameObject);
-            }
-            catch (Exception ex) {
-                ClassicAssert.IsTrue(ex is PdfUnmanagedException);
-            }
+            // Inserting at Count appends the item
+            array.Insert(0, nameObject);
+            array.Insert(1, nameObject);
+            ClassicAssert.AreEqual(2, array.Count);
+        }
 
-            try {
-                ArrayObject.Insert(1000, NameObject);
-            }
-            catch (Exception ex) {
-                ClassicAssert.IsTrue(ex is PdfUnmanagedException);
-            }
+        [Test]
+        public void Indexer_OutOfRange_Throws()
+        {
+            using var array = PdfArrayObject.Create();
+            using var nameObject = PdfNameObject.Create();
+            array.Append(nameObject);
+
+            Assert.Throws<ArgumentOutOfRangeException>(() => _ = array[1]);
+            Assert.Throws<ArgumentOutOfRangeException>(() => _ = array[-1]);
+            Assert.Throws<ArgumentOutOfRangeException>(() => array[1] = nameObject);
+            Assert.Throws<ArgumentOutOfRangeException>(() => array[-1] = nameObject);
+
+            using var first = array[0];
+            ClassicAssert.AreEqual(PdfObjectType.Name, first.GetObjectType());
         }
 
         [Test]
