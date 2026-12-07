@@ -1,6 +1,7 @@
 using NUnit.Framework;
 using NUnit.Framework.Legacy;
 using System;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
@@ -109,6 +110,171 @@ namespace vanillapdf.net.nunit.PdfUtils
         }
 
         [Test]
+        public void TestLength()
+        {
+            using var buffer = PdfBuffer.CreateFromData(new byte[] { 0x01, 0x02, 0x03 });
+            ClassicAssert.AreEqual(3, buffer.Length);
+
+            buffer.Data = new byte[1024];
+            ClassicAssert.AreEqual(1024, buffer.Length);
+
+            buffer.Data = new byte[0];
+            ClassicAssert.AreEqual(0, buffer.Length);
+        }
+
+        [Test]
+        public void TestLengthAfterDispose()
+        {
+            var buffer = PdfBuffer.CreateFromData(new byte[] { 0x01 });
+            buffer.Dispose();
+
+            Assert.Throws<ObjectDisposedException>(() => _ = buffer.Length);
+        }
+
+        [Test]
+        public void TestCopyTo()
+        {
+            var expected = new byte[] { 0x01, 0x02, 0x03 };
+            using var buffer = PdfBuffer.CreateFromData(expected);
+
+            Span<byte> destination = stackalloc byte[3];
+            int copied = buffer.CopyTo(destination);
+
+            ClassicAssert.AreEqual(3, copied);
+            ClassicAssert.IsTrue(destination.SequenceEqual(expected));
+        }
+
+        [Test]
+        public void TestCopyToLargerDestination()
+        {
+            using var buffer = PdfBuffer.CreateFromData(new byte[] { 0x01, 0x02 });
+
+            var destination = new byte[] { 0xFF, 0xFF, 0xFF, 0xFF };
+            int copied = buffer.CopyTo(destination);
+
+            ClassicAssert.AreEqual(2, copied);
+            ClassicAssert.IsTrue(new byte[] { 0x01, 0x02, 0xFF, 0xFF }.SequenceEqual(destination));
+        }
+
+        [Test]
+        public void TestCopyToEmpty()
+        {
+            using var buffer = PdfBuffer.Create();
+
+            ClassicAssert.AreEqual(0, buffer.CopyTo(Span<byte>.Empty));
+        }
+
+        [Test]
+        public void TestCopyToDestinationTooShort()
+        {
+            using var buffer = PdfBuffer.CreateFromData(new byte[] { 0x01, 0x02, 0x03 });
+
+            var destination = new byte[2];
+            Assert.Throws<ArgumentException>(() => buffer.CopyTo(destination));
+            ClassicAssert.IsTrue(new byte[2].SequenceEqual(destination));
+        }
+
+        [Test]
+        public void TestCopyToAfterDispose()
+        {
+            var buffer = PdfBuffer.CreateFromData(new byte[] { 0x01 });
+            buffer.Dispose();
+
+            var destination = new byte[1];
+            Assert.Throws<ObjectDisposedException>(() => buffer.CopyTo(destination));
+        }
+
+        [Test]
+        public void TestToArray()
+        {
+            var expected = new byte[] { 0x01, 0x02, 0x03 };
+            using var buffer = PdfBuffer.CreateFromData(expected);
+
+            byte[] copy = buffer.ToArray();
+            ClassicAssert.IsTrue(expected.SequenceEqual(copy));
+
+            // The array is a copy, so changing it does not change the buffer
+            copy[0] = 0xFF;
+            ClassicAssert.AreEqual(0x01, buffer[0]);
+        }
+
+        [Test]
+        public void TestToArrayEmpty()
+        {
+            using var buffer = PdfBuffer.Create();
+
+            ClassicAssert.AreEqual(0, buffer.ToArray().Length);
+        }
+
+        [Test]
+        public void TestIsEmpty()
+        {
+            using var buffer = PdfBuffer.Create();
+            ClassicAssert.IsTrue(buffer.IsEmpty);
+
+            buffer.Data = new byte[] { 0x01 };
+            ClassicAssert.IsFalse(buffer.IsEmpty);
+        }
+
+        [Test]
+        public void TestTryCopyTo()
+        {
+            using var buffer = PdfBuffer.CreateFromData(new byte[] { 0x01, 0x02 });
+
+            var destination = new byte[] { 0xFF, 0xFF, 0xFF };
+            bool copied = buffer.TryCopyTo(destination, out int bytesWritten);
+
+            ClassicAssert.IsTrue(copied);
+            ClassicAssert.AreEqual(2, bytesWritten);
+            ClassicAssert.IsTrue(new byte[] { 0x01, 0x02, 0xFF }.SequenceEqual(destination));
+        }
+
+        [Test]
+        public void TestTryCopyToDestinationTooShort()
+        {
+            using var buffer = PdfBuffer.CreateFromData(new byte[] { 0x01, 0x02, 0x03 });
+
+            var destination = new byte[2];
+            bool copied = buffer.TryCopyTo(destination, out int bytesWritten);
+
+            ClassicAssert.IsFalse(copied);
+            ClassicAssert.AreEqual(0, bytesWritten);
+            ClassicAssert.IsTrue(new byte[2].SequenceEqual(destination));
+        }
+
+        [Test]
+        public void TestTryCopyToAfterDispose()
+        {
+            var buffer = PdfBuffer.CreateFromData(new byte[] { 0x01 });
+            buffer.Dispose();
+
+            var destination = new byte[1];
+            Assert.Throws<ObjectDisposedException>(() => buffer.TryCopyTo(destination, out _));
+        }
+
+        [Test]
+        public void TestOffsetAccessOutOfRange()
+        {
+            using var buffer = PdfBuffer.CreateFromData(new byte[] { 0x01, 0x02 });
+
+            Assert.Throws<ArgumentOutOfRangeException>(() => _ = buffer[2]);
+            Assert.Throws<ArgumentOutOfRangeException>(() => _ = buffer[-1]);
+            Assert.Throws<ArgumentOutOfRangeException>(() => buffer[2] = 0x03);
+            Assert.Throws<ArgumentOutOfRangeException>(() => buffer[-1] = 0x03);
+
+            ClassicAssert.IsTrue(new byte[] { 0x01, 0x02 }.SequenceEqual(buffer.Data));
+        }
+
+        [Test]
+        public void TestOffsetAccessEmpty()
+        {
+            using var buffer = PdfBuffer.Create();
+
+            Assert.Throws<ArgumentOutOfRangeException>(() => _ = buffer[0]);
+            Assert.Throws<ArgumentOutOfRangeException>(() => buffer[0] = 0x01);
+        }
+
+        [Test]
         public void TestStability()
         {
             for (int i = 0; i < OneTimeSetup.STABILITY_REPEAT_COUNT; ++i) {
@@ -169,6 +335,106 @@ namespace vanillapdf.net.nunit.PdfUtils
 
             Assert.Throws<ObjectDisposedException>(() => { var _ = buffer.Data; });
             Assert.Throws<ObjectDisposedException>(() => { var _ = buffer.StringData; });
+        }
+
+        // Each payload has all bytes equal to its value, and a length derived from the value,
+        // so every write changes the size and the native buffer reallocates.
+        private const int PayloadLengthFactor = 37;
+        private const int PayloadMaxValue = 200;
+        private const int ConcurrentIterations = 2000;
+
+        /// <summary>
+        /// Verify that reads running concurrently with writes on the same buffer always see one
+        /// complete payload. The buffer reads native memory after the native call has returned,
+        /// so without the lock a read could copy memory that a concurrent write just reallocated.
+        /// </summary>
+        [Test]
+        public void TestThreadSafetyOnConcurrentReadsAndWrites()
+        {
+            const int writerCount = 2;
+            const int readerCount = 4;
+
+            using var buffer = PdfBuffer.CreateFromData(CreatePayload(1));
+            using var barrier = new Barrier(writerCount + readerCount);
+            var failures = new ConcurrentQueue<string>();
+
+            var threads = new List<Thread>();
+            for (int i = 0; i < writerCount; ++i) {
+                threads.Add(new Thread(() => RunPayloadWriter(buffer, barrier, failures)));
+            }
+
+            for (int i = 0; i < readerCount; ++i) {
+                threads.Add(new Thread(() => RunPayloadReader(buffer, barrier, failures)));
+            }
+
+            threads.ForEach(thread => thread.Start());
+            threads.ForEach(thread => thread.Join());
+
+            CollectionAssert.IsEmpty(failures);
+        }
+
+        private static byte[] CreatePayload(int value)
+        {
+            var payload = new byte[value * PayloadLengthFactor];
+            payload.AsSpan().Fill((byte)value);
+            return payload;
+        }
+
+        private static string CheckPayload(ReadOnlySpan<byte> data, string source)
+        {
+            if (data.Length == 0 || data.Length != data[0] * PayloadLengthFactor) {
+                return $"{source}: length {data.Length} does not match the payload value";
+            }
+
+            foreach (byte value in data) {
+                if (value != data[0]) {
+                    return $"{source}: mixed payload values {data[0]} and {value}";
+                }
+            }
+
+            return null;
+        }
+
+        private static void RunPayloadWriter(PdfBuffer buffer, Barrier barrier, ConcurrentQueue<string> failures)
+        {
+            try {
+                barrier.SignalAndWait();
+                for (int i = 0; i < ConcurrentIterations; ++i) {
+                    buffer.Data = CreatePayload(1 + (i % PayloadMaxValue));
+                }
+            }
+            catch (Exception ex) {
+                failures.Enqueue($"writer: {ex}");
+            }
+        }
+
+        private static void RunPayloadReader(PdfBuffer buffer, Barrier barrier, ConcurrentQueue<string> failures)
+        {
+            try {
+                Span<byte> destination = new byte[PayloadMaxValue * PayloadLengthFactor];
+
+                barrier.SignalAndWait();
+                for (int i = 0; i < ConcurrentIterations; ++i) {
+                    string failure = CheckPayload(buffer.ToArray(), "ToArray")
+                        ?? CheckPayload(destination.Slice(0, buffer.CopyTo(destination)), "CopyTo");
+
+                    if (failure == null && buffer.Length % PayloadLengthFactor != 0) {
+                        failure = $"Length: {buffer.Length} is not a payload length";
+                    }
+
+                    if (failure == null && buffer[0] == 0) {
+                        failure = "indexer: read a zero byte";
+                    }
+
+                    if (failure != null) {
+                        failures.Enqueue(failure);
+                        return;
+                    }
+                }
+            }
+            catch (Exception ex) {
+                failures.Enqueue($"reader: {ex}");
+            }
         }
     }
 }

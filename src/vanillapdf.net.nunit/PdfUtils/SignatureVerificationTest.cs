@@ -165,7 +165,7 @@ namespace vanillapdf.net.nunit.PdfUtils
                 // Signer certificate should be available
                 using var signerCert = result.GetSignerCertificate();
                 ClassicAssert.IsNotNull(signerCert);
-                ClassicAssert.Greater(signerCert.Data.Length, 0);
+                ClassicAssert.Greater(signerCert.Length, 0);
 
                 // Certificate chain should have at least one entry
                 int chainCount = result.CertificateChainCount;
@@ -173,7 +173,7 @@ namespace vanillapdf.net.nunit.PdfUtils
 
                 using var chainCert = result.GetCertificateChainAt(0);
                 ClassicAssert.IsNotNull(chainCert);
-                ClassicAssert.Greater(chainCert.Data.Length, 0);
+                ClassicAssert.Greater(chainCert.Length, 0);
             } finally {
                 if (File.Exists(signedFile)) {
                     File.Delete(signedFile);
@@ -329,7 +329,7 @@ namespace vanillapdf.net.nunit.PdfUtils
 
             using var contents = sig.Contents;
             ClassicAssert.IsNotNull(contents);
-            ClassicAssert.Greater(contents.Value.Data.Length, 0);
+            ClassicAssert.Greater(contents.Value.Length, 0);
         }
 
         [Test]

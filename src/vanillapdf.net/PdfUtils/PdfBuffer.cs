@@ -25,6 +25,16 @@ namespace vanillapdf.net.PdfUtils
     /// | GetData_Large        |      1 MB |        ~85-93 us  |       ~103 us |     similar |
     /// </code>
     /// <para>
+    /// GetData copy (fixed + Buffer.MemoryCopy vs ReadOnlySpan&lt;byte&gt;.ToArray), net10.0, same allocations:
+    /// </para>
+    /// <code>
+    /// | Method          | Data Size | MemoryCopy | ToArray  | Improvement |
+    /// |-----------------|-----------|------------|----------|-------------|
+    /// | GetData_Small   |     100 B |     ~47 ns |   ~40 ns |     similar |
+    /// | GetData_Medium  |     10 KB |    ~787 ns |  ~636 ns |     similar |
+    /// | GetData_Large   |      1 MB |   ~99.6 us | ~98.1 us |     similar |
+    /// </code>
+    /// <para>
     /// GetDataString optimization (direct native memory read vs byte[] allocation):
     /// </para>
     /// <code>
@@ -36,16 +46,18 @@ namespace vanillapdf.net.PdfUtils
     /// <para>
     /// Key optimizations:
     /// - Replaced GCHandle.Alloc with fixed statement for pinning
-    /// - Replaced native Buffer_CopyTo with Buffer.MemoryCopy (eliminates P/Invoke overhead)
-    /// - Added Span&lt;T&gt; and ReadOnlySpan&lt;byte&gt; overloads for zero-copy scenarios
+    /// - Replaced native Buffer_CopyTo with a managed copy from the native pointer (eliminates P/Invoke overhead)
+    /// - CreateFromData(ReadOnlySpan&lt;byte&gt;), CopyTo(Span&lt;byte&gt;) and TryCopyTo transfer data without an intermediate byte[]
     /// - GetDataString reads directly from native memory, avoiding intermediate byte[] allocation
     /// </para>
     /// </remarks>
     public class PdfBuffer : IDisposable, IEquatable<PdfBuffer>
     {
-        private readonly object _syncLock = new object();
         private bool _disposed;
 
+        // Also the lock object of this buffer. Native memory returned by Buffer_GetData is read
+        // after the native call has returned, so every access locks on the Handle to keep Dispose
+        // or SetData from freeing that memory meanwhile. Being internal, nothing else locks on it.
         internal PdfBufferSafeHandle Handle { get; }
 
         internal PdfBuffer(PdfBufferSafeHandle handle)
@@ -66,6 +78,17 @@ namespace vanillapdf.net.PdfUtils
             get { return GetData(); }
             set { SetData(value); }
         }
+
+        /// <summary>
+        /// Number of bytes in the buffer.
+        /// Reading it does not copy the data, unlike <c>Data.Length</c>.
+        /// </summary>
+        public int Length => GetLength();
+
+        /// <summary>
+        /// True if the buffer contains no data.
+        /// </summary>
+        public bool IsEmpty => GetLength() == 0;
 
         /// <summary>
         /// Read and modify the values at the specific offset within the buffer
@@ -129,7 +152,7 @@ namespace vanillapdf.net.PdfUtils
 
         private unsafe byte[] GetData()
         {
-            lock (_syncLock) {
+            lock (Handle) {
                 if (_disposed) throw new ObjectDisposedException(nameof(PdfBuffer));
 
                 UInt32 result = NativeMethods.Buffer_GetData(Handle, out IntPtr data, out UIntPtr size);
@@ -137,22 +160,80 @@ namespace vanillapdf.net.PdfUtils
                     throw PdfErrors.GetLastErrorException();
                 }
 
-                int sizeConverted = (int)size.ToUInt64();
-                byte[] allocatedBuffer = new byte[sizeConverted];
+                int sizeConverted = Convert.ToInt32(size.ToUInt64());
+                return new ReadOnlySpan<byte>((void*)data, sizeConverted).ToArray();
+            }
+        }
 
-                if (sizeConverted > 0) {
-                    fixed (byte* dest = allocatedBuffer) {
-                        Buffer.MemoryCopy((void*)data, dest, sizeConverted, sizeConverted);
-                    }
+        /// <summary>
+        /// Copy the data into a new array.
+        /// </summary>
+        /// <returns>A new array with a copy of the data; changing it does not change the buffer.</returns>
+        public byte[] ToArray()
+        {
+            return GetData();
+        }
+
+        /// <summary>
+        /// Copy the data into memory provided by the caller, without allocating.
+        /// </summary>
+        /// <param name="destination">Destination for the data. It must be at least <see cref="Length"/> bytes long.</param>
+        /// <returns>Number of bytes copied, which is the <see cref="Length"/> of the buffer.</returns>
+        /// <exception cref="ArgumentException">The destination is shorter than the data.</exception>
+        public int CopyTo(Span<byte> destination)
+        {
+            if (!TryCopyTo(destination, out int bytesWritten)) {
+                throw new ArgumentException("Destination is shorter than the data", nameof(destination));
+            }
+
+            return bytesWritten;
+        }
+
+        /// <summary>
+        /// Copy the data into memory provided by the caller, without allocating.
+        /// </summary>
+        /// <param name="destination">Destination for the data.</param>
+        /// <param name="bytesWritten">Number of bytes copied, which is the <see cref="Length"/> of the buffer; zero when the destination is too short.</param>
+        /// <returns>True if the data was copied; false if the destination is shorter than the data, in which case nothing is copied.</returns>
+        public unsafe bool TryCopyTo(Span<byte> destination, out int bytesWritten)
+        {
+            lock (Handle) {
+                if (_disposed) throw new ObjectDisposedException(nameof(PdfBuffer));
+
+                UInt32 result = NativeMethods.Buffer_GetData(Handle, out IntPtr data, out UIntPtr size);
+                if (result != PdfReturnValues.ERROR_SUCCESS) {
+                    throw PdfErrors.GetLastErrorException();
                 }
 
-                return allocatedBuffer;
+                int sizeConverted = Convert.ToInt32(size.ToUInt64());
+                if (destination.Length < sizeConverted) {
+                    bytesWritten = 0;
+                    return false;
+                }
+
+                new ReadOnlySpan<byte>((void*)data, sizeConverted).CopyTo(destination);
+                bytesWritten = sizeConverted;
+                return true;
+            }
+        }
+
+        private int GetLength()
+        {
+            lock (Handle) {
+                if (_disposed) throw new ObjectDisposedException(nameof(PdfBuffer));
+
+                UInt32 result = NativeMethods.Buffer_GetData(Handle, out IntPtr _, out UIntPtr size);
+                if (result != PdfReturnValues.ERROR_SUCCESS) {
+                    throw PdfErrors.GetLastErrorException();
+                }
+
+                return Convert.ToInt32(size.ToUInt64());
             }
         }
 
         private byte GetData(int offset)
         {
-            lock (_syncLock) {
+            lock (Handle) {
                 if (_disposed) throw new ObjectDisposedException(nameof(PdfBuffer));
 
                 UInt32 result = NativeMethods.Buffer_GetData(Handle, out IntPtr data, out UIntPtr size);
@@ -164,8 +245,9 @@ namespace vanillapdf.net.PdfUtils
                 var rawSize = size.ToUInt64();
                 var sizeConverted = Convert.ToInt32(rawSize);
 
-                if (offset > sizeConverted) {
-                    throw new PdfManagedException($"Index {offset} is out of bounds, data length {sizeConverted}");
+                // Reading outside of the native buffer would read arbitrary memory
+                if (offset < 0 || offset >= sizeConverted) {
+                    throw new ArgumentOutOfRangeException(nameof(offset), offset, $"Data length is {sizeConverted}");
                 }
 
                 return Marshal.ReadByte(data, offset);
@@ -176,7 +258,7 @@ namespace vanillapdf.net.PdfUtils
 
         private unsafe void SetData(ReadOnlySpan<byte> data)
         {
-            lock (_syncLock) {
+            lock (Handle) {
                 if (_disposed) throw new ObjectDisposedException(nameof(PdfBuffer));
 
                 // An empty span yields a null pointer from fixed; native accepts a
@@ -195,19 +277,27 @@ namespace vanillapdf.net.PdfUtils
             // Currently there is no native API for such functionality
             // It's not really that big of a overhead, so let's use existing functions
 
-            // Read the existing data into buffer
-            var currentData = GetData();
+            // The lock is reentrant, so holding it across the read and the write
+            // keeps another thread from changing the data in between
+            lock (Handle) {
+                // Read the existing data into buffer
+                var currentData = GetData();
 
-            // Adjust the value at the offset
-            currentData[offset] = value;
+                if (offset < 0 || offset >= currentData.Length) {
+                    throw new ArgumentOutOfRangeException(nameof(offset), offset, $"Data length is {currentData.Length}");
+                }
 
-            // Set the new data
-            SetData(currentData);
+                // Adjust the value at the offset
+                currentData[offset] = value;
+
+                // Set the new data
+                SetData(currentData);
+            }
         }
 
         private unsafe string GetDataString()
         {
-            lock (_syncLock) {
+            lock (Handle) {
                 if (_disposed) throw new ObjectDisposedException(nameof(PdfBuffer));
 
                 UInt32 result = NativeMethods.Buffer_GetData(Handle, out IntPtr data, out UIntPtr size);
@@ -215,7 +305,7 @@ namespace vanillapdf.net.PdfUtils
                     throw PdfErrors.GetLastErrorException();
                 }
 
-                int sizeConverted = (int)size.ToUInt64();
+                int sizeConverted = Convert.ToInt32(size.ToUInt64());
                 if (sizeConverted == 0) {
                     return string.Empty;
                 }
@@ -304,7 +394,7 @@ namespace vanillapdf.net.PdfUtils
 
         public void Dispose()
         {
-            lock (_syncLock) {
+            lock (Handle) {
                 if (_disposed) return;
                 _disposed = true;
                 Handle?.Dispose();
