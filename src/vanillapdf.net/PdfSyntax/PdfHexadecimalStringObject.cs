@@ -12,10 +12,12 @@ namespace vanillapdf.net.PdfSyntax
     {
         internal PdfHexadecimalStringObjectSafeHandle Handle { get; }
 
-        internal PdfHexadecimalStringObject(PdfHexadecimalStringObjectSafeHandle handle) : base(handle)
+        internal PdfHexadecimalStringObject(PdfHexadecimalStringObjectSafeHandle handle)
         {
             Handle = handle;
         }
+
+        private protected override PdfStringObjectSafeHandle CreateStringHandle() => Handle;
 
         /// <summary>
         /// Create a new instance of \ref PdfHexadecimalStringObject with default value

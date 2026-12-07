@@ -12,10 +12,12 @@ namespace vanillapdf.net.PdfSyntax
     {
         internal PdfIndirectReferenceObjectSafeHandle Handle { get; }
 
-        internal PdfIndirectReferenceObject(PdfIndirectReferenceObjectSafeHandle handle) : base(handle)
+        internal PdfIndirectReferenceObject(PdfIndirectReferenceObjectSafeHandle handle)
         {
             Handle = handle;
         }
+
+        private protected override PdfObjectSafeHandle CreateObjectHandle() => Handle;
 
         /// <summary>
         /// Object referenced by this indirect reference.

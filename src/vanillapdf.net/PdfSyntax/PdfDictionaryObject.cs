@@ -15,10 +15,12 @@ namespace vanillapdf.net.PdfSyntax
     {
         internal PdfDictionaryObjectSafeHandle Handle { get; }
 
-        internal PdfDictionaryObject(PdfDictionaryObjectSafeHandle handle) : base(handle)
+        internal PdfDictionaryObject(PdfDictionaryObjectSafeHandle handle)
         {
             Handle = handle;
         }
+
+        private protected override PdfObjectSafeHandle CreateObjectHandle() => Handle;
 
         /// <summary>
         /// Create a new instance of \ref PdfDictionaryObject with default value

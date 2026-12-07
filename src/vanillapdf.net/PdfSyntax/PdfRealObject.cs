@@ -12,10 +12,12 @@ namespace vanillapdf.net.PdfSyntax
     {
         internal PdfRealObjectSafeHandle Handle { get; }
 
-        internal PdfRealObject(PdfRealObjectSafeHandle handle) : base(handle)
+        internal PdfRealObject(PdfRealObjectSafeHandle handle)
         {
             Handle = handle;
         }
+
+        private protected override PdfObjectSafeHandle CreateObjectHandle() => Handle;
 
         /// <summary>
         /// Currently stored floating point number

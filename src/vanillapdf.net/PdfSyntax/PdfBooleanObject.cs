@@ -12,10 +12,12 @@ namespace vanillapdf.net.PdfSyntax
     {
         internal PdfBooleanObjectSafeHandle Handle { get; }
 
-        internal PdfBooleanObject(PdfBooleanObjectSafeHandle handle) : base(handle)
+        internal PdfBooleanObject(PdfBooleanObjectSafeHandle handle)
         {
             Handle = handle;
         }
+
+        private protected override PdfObjectSafeHandle CreateObjectHandle() => Handle;
 
         /// <summary>
         /// Currently stored boolean value

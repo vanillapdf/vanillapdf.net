@@ -12,10 +12,12 @@ namespace vanillapdf.net.PdfSyntax
     {
         internal PdfStreamObjectSafeHandle Handle { get; }
 
-        internal PdfStreamObject(PdfStreamObjectSafeHandle handle) : base(handle)
+        internal PdfStreamObject(PdfStreamObjectSafeHandle handle)
         {
             Handle = handle;
         }
+
+        private protected override PdfObjectSafeHandle CreateObjectHandle() => Handle;
 
         /// <summary>
         /// Stream object's header dictionary

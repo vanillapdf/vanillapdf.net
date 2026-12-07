@@ -12,10 +12,12 @@ namespace vanillapdf.net.PdfSyntax
     {
         internal PdfIntegerObjectSafeHandle Handle { get; }
 
-        internal PdfIntegerObject(PdfIntegerObjectSafeHandle handle) : base(handle)
+        internal PdfIntegerObject(PdfIntegerObjectSafeHandle handle)
         {
             Handle = handle;
         }
+
+        private protected override PdfObjectSafeHandle CreateObjectHandle() => Handle;
 
         /// <summary>
         /// Signed numeric value

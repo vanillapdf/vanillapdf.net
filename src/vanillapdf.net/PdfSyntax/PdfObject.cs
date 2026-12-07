@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Threading;
 using vanillapdf.net.Interop;
 using vanillapdf.net.PdfUtils;
 using vanillapdf.net.Utils;
@@ -10,11 +11,58 @@ namespace vanillapdf.net.PdfSyntax
     /// </summary>
     public class PdfObject : IDisposable
     {
-        internal PdfObjectSafeHandle ObjectHandle { get; }
+        private PdfObjectSafeHandle _objectHandle;
+
+        /// <summary>
+        /// Handle to the object as a generic PDF object.
+        ///
+        /// A derived type holds its own typed handle, and most of its calls only need that one.
+        /// The generic handle costs one more native call and one more SafeHandle, so a derived
+        /// type creates it from the typed handle on first use instead of in the constructor.
+        /// </summary>
+        internal PdfObjectSafeHandle ObjectHandle => Volatile.Read(ref _objectHandle) ?? InitializeObjectHandle();
 
         internal PdfObject(PdfObjectSafeHandle handle)
         {
-            ObjectHandle = handle;
+            _objectHandle = handle;
+        }
+
+        /// <summary>
+        /// Constructor for derived types, which create the generic handle on first use
+        /// through <see cref="CreateObjectHandle"/>.
+        /// </summary>
+        private protected PdfObject()
+        {
+        }
+
+        /// <summary>
+        /// Create the generic handle from the typed handle of a derived type.
+        /// </summary>
+        private protected virtual PdfObjectSafeHandle CreateObjectHandle()
+        {
+            throw new InvalidOperationException("The object was created without a handle");
+        }
+
+        // Thread-safe lazy creation without a lock:
+        // - Readers use Volatile.Read, so a thread that sees the handle also sees its fields.
+        //   A plain read may be reordered on ARM64, which could expose a half-initialized handle.
+        // - CompareExchange publishes the handle with a full memory barrier, and only if the
+        //   field is still null, so exactly one handle wins when threads race on first use.
+        // - The losing thread releases its own handle. LazyInitializer.EnsureInitialized would
+        //   drop it unreleased, leaving the native object to the finalizer.
+        // PdfStringObject.StringHandle uses the same pattern.
+        private PdfObjectSafeHandle InitializeObjectHandle()
+        {
+            var created = CreateObjectHandle();
+
+            // Another thread may have created it first; keep that one and release ours.
+            var existing = Interlocked.CompareExchange(ref _objectHandle, created, null);
+            if (existing != null) {
+                created.Dispose();
+                return existing;
+            }
+
+            return created;
         }
 
         /// <summary>
@@ -204,7 +252,8 @@ namespace vanillapdf.net.PdfSyntax
 
         public virtual void Dispose()
         {
-            ObjectHandle?.Dispose();
+            // Only the handle that was created, if any
+            Volatile.Read(ref _objectHandle)?.Dispose();
         }
     }
 }
