@@ -135,5 +135,32 @@ namespace vanillapdf.net.nunit.PdfContents
                 ClassicAssert.AreEqual(normalizedExpected, normalizedActual);
             }
         }
+
+        [Test]
+        public void TestInstructionCollectionReadOnlyList()
+        {
+            using var file = PdfFile.Open(Path.Combine("Resources", "19005-1_FAQ.PDF"));
+            file.Initialize();
+            using var document = PdfDocument.OpenFile(file);
+            using var catalog = document.GetCatalog();
+            using var tree = catalog.GetPages();
+            using var page = tree.GetPage(1);
+            using var contents = page.GetContents();
+            using var instructions = contents.GetInstructionCollection();
+
+            int count = instructions.Count;
+            ClassicAssert.AreEqual(instructions.GetInstructionsSize(), (ulong)count);
+            ClassicAssert.Greater(count, 0);
+
+            using var first = instructions[0];
+            using var firstAt = instructions.At(0);
+            ClassicAssert.AreEqual(firstAt.GetInstructionType(), first.GetInstructionType());
+
+            using var last = instructions[count - 1];
+            ClassicAssert.IsNotNull(last);
+
+            Assert.Throws<ArgumentOutOfRangeException>(() => _ = instructions[count]);
+            Assert.Throws<ArgumentOutOfRangeException>(() => _ = instructions[-1]);
+        }
     }
 }
