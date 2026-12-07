@@ -240,6 +240,26 @@ namespace vanillapdf.net.PdfSyntax
             SetValue(indexConverted, item);
         }
 
+        // The IList indexer checks the contract here instead of relying on the native error code for an invalid index.
+        // Internal loops call GetValue(int) directly with indices that are already within range.
+        private PdfObject GetItem(int index)
+        {
+            if (index < 0 || index >= Count) {
+                throw new ArgumentOutOfRangeException(nameof(index));
+            }
+
+            return GetValue(index);
+        }
+
+        private void SetItem(int index, PdfObject item)
+        {
+            if (index < 0 || index >= Count) {
+                throw new ArgumentOutOfRangeException(nameof(index));
+            }
+
+            SetValue(index, item);
+        }
+
         #endregion
 
         #region IList<PdfObject>
@@ -251,7 +271,7 @@ namespace vanillapdf.net.PdfSyntax
         public bool IsReadOnly => false;
 
         /// <inheritdoc/>
-        public PdfObject this[int index] { get => GetValue(index); set => SetValue(index, value); }
+        public PdfObject this[int index] { get => GetItem(index); set => SetItem(index, value); }
 
         /// <inheritdoc/>
         public int IndexOf(PdfObject item)
@@ -270,6 +290,12 @@ namespace vanillapdf.net.PdfSyntax
         /// <inheritdoc/>
         public void Insert(int index, PdfObject item)
         {
+            // Check the IList contract here instead of relying on the native error code for an invalid index.
+            // Inserting at Count appends the item.
+            if (index < 0 || index > Count) {
+                throw new ArgumentOutOfRangeException(nameof(index));
+            }
+
             UInt64 indexConverted = MiscUtils.PlatformIntegerConversion(index);
             Insert(indexConverted, item);
         }
