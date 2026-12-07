@@ -37,64 +37,41 @@ namespace vanillapdf.net.nunit.PdfSyntax
             }
         }
 
-        [Test]
-        public void TestObjectHandleNotCreatedBeforeDispose()
+        [TestCase(false, TestName = "TestDispose_ObjectHandleNotCreated")]
+        [TestCase(true, TestName = "TestDispose_ObjectHandleCreated")]
+        public void TestUseAfterDispose(bool createObjectHandleFirst)
         {
             var real = PdfRealObject.Create();
+            if (createObjectHandleFirst) {
+                ClassicAssert.AreEqual(PdfObjectType.Real, real.GetObjectType());
+            }
+
             real.Dispose();
 
-            // The object handle would be created from the released real handle.
+            // Without an object handle, it would be created from the released real handle.
             Assert.Throws<ObjectDisposedException>(() => real.GetObjectType());
         }
 
-        [Test]
-        public void TestObjectHandleCreatedBeforeDispose()
+        [TestCase(PdfStringType.Literal, true)]
+        [TestCase(PdfStringType.Literal, false)]
+        [TestCase(PdfStringType.Hexadecimal, true)]
+        [TestCase(PdfStringType.Hexadecimal, false)]
+        public void TestStringChain(PdfStringType stringType, bool objectHandleFirst)
         {
-            var real = PdfRealObject.Create();
-            ClassicAssert.AreEqual(PdfObjectType.Real, real.GetObjectType());
-            real.Dispose();
+            using var str = CreateString(stringType, StringValue);
 
-            Assert.Throws<ObjectDisposedException>(() => real.GetObjectType());
-        }
+            // The object handle is created from the string handle, which a literal or
+            // hexadecimal string creates from its own typed handle; both orders must work.
+            if (objectHandleFirst) {
+                ClassicAssert.AreEqual(PdfObjectType.String, str.GetObjectType());
+            }
 
-        [Test]
-        public void TestLiteralStringObjectHandleFirst()
-        {
-            using var literal = PdfLiteralStringObject.CreateFromDecodedString(StringValue);
+            ClassicAssert.AreEqual(stringType, str.GetStringType());
+            AssertStringValue(str);
 
-            ClassicAssert.AreEqual(PdfObjectType.String, literal.GetObjectType());
-            ClassicAssert.AreEqual(PdfStringType.Literal, literal.GetStringType());
-            AssertStringValue(literal);
-        }
-
-        [Test]
-        public void TestLiteralStringStringHandleFirst()
-        {
-            using var literal = PdfLiteralStringObject.CreateFromDecodedString(StringValue);
-
-            AssertStringValue(literal);
-            ClassicAssert.AreEqual(PdfStringType.Literal, literal.GetStringType());
-            ClassicAssert.AreEqual(PdfObjectType.String, literal.GetObjectType());
-        }
-
-        [Test]
-        public void TestHexadecimalStringObjectHandleFirst()
-        {
-            using var hexadecimal = PdfHexadecimalStringObject.CreateFromDecodedString(StringValue);
-
-            ClassicAssert.AreEqual(PdfObjectType.String, hexadecimal.GetObjectType());
-            ClassicAssert.AreEqual(PdfStringType.Hexadecimal, hexadecimal.GetStringType());
-            AssertStringValue(hexadecimal);
-        }
-
-        [Test]
-        public void TestHexadecimalStringStringHandleFirst()
-        {
-            using var hexadecimal = PdfHexadecimalStringObject.CreateFromDecodedString(StringValue);
-
-            AssertStringValue(hexadecimal);
-            ClassicAssert.AreEqual(PdfStringType.Hexadecimal, hexadecimal.GetStringType());
-            ClassicAssert.AreEqual(PdfObjectType.String, hexadecimal.GetObjectType());
+            if (!objectHandleFirst) {
+                ClassicAssert.AreEqual(PdfObjectType.String, str.GetObjectType());
+            }
         }
 
         [Test]
@@ -183,11 +160,17 @@ namespace vanillapdf.net.nunit.PdfSyntax
 
         private static PdfStringObject CreateString(int index)
         {
-            if (index % 2 == 0) {
-                return PdfLiteralStringObject.CreateFromDecodedString(StringValue + index);
+            var stringType = index % 2 == 0 ? PdfStringType.Literal : PdfStringType.Hexadecimal;
+            return CreateString(stringType, StringValue + index);
+        }
+
+        private static PdfStringObject CreateString(PdfStringType stringType, string value)
+        {
+            if (stringType == PdfStringType.Literal) {
+                return PdfLiteralStringObject.CreateFromDecodedString(value);
             }
 
-            return PdfHexadecimalStringObject.CreateFromDecodedString(StringValue + index);
+            return PdfHexadecimalStringObject.CreateFromDecodedString(value);
         }
 
         private static void AssertArrayStrings(PdfArrayObject array)

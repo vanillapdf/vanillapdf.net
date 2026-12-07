@@ -42,6 +42,7 @@ namespace vanillapdf.net.PdfSyntax
 
         private protected override PdfObjectSafeHandle CreateObjectHandle() => StringHandle;
 
+        // Same thread-safe lazy creation as PdfObject.ObjectHandle; see the comment there.
         private PdfStringObjectSafeHandle InitializeStringHandle()
         {
             var created = CreateStringHandle();

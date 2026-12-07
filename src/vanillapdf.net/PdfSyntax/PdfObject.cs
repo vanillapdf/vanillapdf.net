@@ -43,6 +43,14 @@ namespace vanillapdf.net.PdfSyntax
             throw new InvalidOperationException("The object was created without a handle");
         }
 
+        // Thread-safe lazy creation without a lock:
+        // - Readers use Volatile.Read, so a thread that sees the handle also sees its fields.
+        //   A plain read may be reordered on ARM64, which could expose a half-initialized handle.
+        // - CompareExchange publishes the handle with a full memory barrier, and only if the
+        //   field is still null, so exactly one handle wins when threads race on first use.
+        // - The losing thread releases its own handle. LazyInitializer.EnsureInitialized would
+        //   drop it unreleased, leaving the native object to the finalizer.
+        // PdfStringObject.StringHandle uses the same pattern.
         private PdfObjectSafeHandle InitializeObjectHandle()
         {
             var created = CreateObjectHandle();
