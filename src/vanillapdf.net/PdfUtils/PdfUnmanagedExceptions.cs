@@ -66,6 +66,14 @@ namespace vanillapdf.net.PdfUtils
                 return PdfImageCodecErrorException.Create(errorMessage);
             }
 
+            if (value == PdfReturnValues.ERROR_INVALID_OPERATION) {
+                return PdfInvalidOperationException.Create(errorMessage);
+            }
+
+            if (value == PdfReturnValues.ERROR_OUT_OF_RANGE) {
+                return PdfOutOfRangeException.Create(errorMessage);
+            }
+
             if (value == PdfReturnValues.ERROR_GENERAL) {
                 return PdfGeneralException.Create(errorMessage);
             }
@@ -210,6 +218,40 @@ namespace vanillapdf.net.PdfUtils
         }
 
         private PdfLicenseRequiredException(string message, UInt32 errorCode)
+            : base(message, errorCode)
+        {
+        }
+    }
+
+    /// <summary>
+    /// The operation is not valid in the current state of the object
+    /// </summary>
+    public class PdfInvalidOperationException : PdfUnmanagedException
+    {
+        internal static PdfInvalidOperationException Create(string message)
+        {
+            UInt32 code = PdfReturnValues.ERROR_INVALID_OPERATION;
+            return new PdfInvalidOperationException(message, code);
+        }
+
+        private PdfInvalidOperationException(string message, UInt32 errorCode)
+            : base(message, errorCode)
+        {
+        }
+    }
+
+    /// <summary>
+    /// A value, such as an index or a page number, is outside of its allowed range
+    /// </summary>
+    public class PdfOutOfRangeException : PdfUnmanagedException
+    {
+        internal static PdfOutOfRangeException Create(string message)
+        {
+            UInt32 code = PdfReturnValues.ERROR_OUT_OF_RANGE;
+            return new PdfOutOfRangeException(message, code);
+        }
+
+        private PdfOutOfRangeException(string message, UInt32 errorCode)
             : base(message, errorCode)
         {
         }

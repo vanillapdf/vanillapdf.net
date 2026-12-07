@@ -823,6 +823,11 @@ namespace vanillapdf.net.Utils
         protected override bool ReleaseHandle() => NativeMethods.SignatureFlags_Release(handle) == PdfReturnValues.ERROR_SUCCESS;
     }
 
+    internal sealed class PdfOutlineItemColorSafeHandle : PdfSafeHandle
+    {
+        protected override bool ReleaseHandle() => NativeMethods.OutlineItemColor_Release(handle) == PdfReturnValues.ERROR_SUCCESS;
+    }
+
     internal sealed class PdfOutlineItemFlagsSafeHandle : PdfSafeHandle
     {
         protected override bool ReleaseHandle() => NativeMethods.OutlineItemFlags_Release(handle) == PdfReturnValues.ERROR_SUCCESS;

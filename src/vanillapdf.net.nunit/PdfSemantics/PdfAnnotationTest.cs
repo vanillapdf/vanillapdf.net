@@ -40,9 +40,12 @@ namespace vanillapdf.net.nunit.PdfSemantics
             rect.UpperRightYReal = 100;
 
             using var contents = PdfLiteralStringObject.CreateFromDecodedString("Test note");
-            using var annotation = PdfTextAnnotation.CreateWithContents(rect, contents);
+            using var annotation = PdfTextAnnotation.CreateWithContentsString(rect, contents);
             ClassicAssert.IsNotNull(annotation);
             ClassicAssert.AreEqual(PdfAnnotationType.Text, annotation.GetAnnotationType());
+
+            using var retrievedContents = annotation.ContentsString;
+            ClassicAssert.AreEqual("Test note", retrievedContents.Value.StringData);
         }
 
         [Test]
@@ -130,7 +133,7 @@ namespace vanillapdf.net.nunit.PdfSemantics
             using var contents = PdfLiteralStringObject.CreateFromDecodedString("Free text content");
             using var defaultAppearance = PdfLiteralStringObject.CreateFromDecodedString("/Helv 12 Tf 0 0 0 rg");
 
-            using var annotation = PdfFreeTextAnnotation.Create(rect, contents, defaultAppearance);
+            using var annotation = PdfFreeTextAnnotation.CreateString(rect, contents, defaultAppearance);
             ClassicAssert.IsNotNull(annotation);
             ClassicAssert.AreEqual(PdfAnnotationType.FreeText, annotation.GetAnnotationType());
         }
@@ -142,10 +145,32 @@ namespace vanillapdf.net.nunit.PdfSemantics
             using var contents = PdfLiteralStringObject.CreateFromDecodedString("Text");
             using var defaultAppearance = PdfLiteralStringObject.CreateFromDecodedString("/Helv 12 Tf");
 
-            using var annotation = PdfFreeTextAnnotation.Create(rect, contents, defaultAppearance);
+            using var annotation = PdfFreeTextAnnotation.CreateString(rect, contents, defaultAppearance);
 
-            using var da = annotation.DefaultAppearance;
+            using var da = annotation.DefaultAppearanceString;
             ClassicAssert.IsNotNull(da);
+            ClassicAssert.AreEqual("/Helv 12 Tf", da.Value.StringData);
+        }
+
+        [Test]
+        public void TestFreeTextAnnotationHexadecimalDefaultAppearance()
+        {
+            using var rect = PdfRectangle.Create();
+            using var contents = PdfHexadecimalStringObject.CreateFromDecodedString("Text");
+            using var defaultAppearance = PdfHexadecimalStringObject.CreateFromDecodedString("/Helv 12 Tf");
+
+            using var annotation = PdfFreeTextAnnotation.CreateString(rect, contents, defaultAppearance);
+
+            using var da = annotation.DefaultAppearanceString;
+            ClassicAssert.AreEqual(PdfStringType.Hexadecimal, da.GetStringType());
+            ClassicAssert.AreEqual("/Helv 12 Tf", da.Value.StringData);
+
+            using var replacement = PdfLiteralStringObject.CreateFromDecodedString("/Cour 10 Tf");
+            annotation.DefaultAppearanceString = replacement;
+
+            using var updated = annotation.DefaultAppearanceString;
+            ClassicAssert.AreEqual(PdfStringType.Literal, updated.GetStringType());
+            ClassicAssert.AreEqual("/Cour 10 Tf", updated.Value.StringData);
         }
 
         #endregion
@@ -293,10 +318,32 @@ namespace vanillapdf.net.nunit.PdfSemantics
         {
             using var rect = PdfRectangle.Create();
             using var contents = PdfLiteralStringObject.CreateFromDecodedString("Hello World");
-            using var annotation = PdfTextAnnotation.CreateWithContents(rect, contents);
+            using var annotation = PdfTextAnnotation.CreateWithContentsString(rect, contents);
 
-            using var retrievedContents = annotation.Contents;
+            using var retrievedContents = annotation.ContentsString;
             ClassicAssert.IsNotNull(retrievedContents);
+            ClassicAssert.AreEqual("Hello World", retrievedContents.Value.StringData);
+        }
+
+        [Test]
+        public void TestAnnotationContentsMissing()
+        {
+            using var rect = PdfRectangle.Create();
+            using var annotation = PdfTextAnnotation.Create(rect);
+
+            ClassicAssert.IsNull(annotation.ContentsString);
+        }
+
+        [Test]
+        public void TestAnnotationHexadecimalContents()
+        {
+            using var rect = PdfRectangle.Create();
+            using var contents = PdfHexadecimalStringObject.CreateFromDecodedString("Hex note");
+            using var annotation = PdfTextAnnotation.CreateWithContentsString(rect, contents);
+
+            using var retrievedContents = annotation.ContentsString;
+            ClassicAssert.AreEqual(PdfStringType.Hexadecimal, retrievedContents.GetStringType());
+            ClassicAssert.AreEqual("Hex note", retrievedContents.Value.StringData);
         }
 
         [Test]
@@ -306,10 +353,38 @@ namespace vanillapdf.net.nunit.PdfSemantics
             using var annotation = PdfTextAnnotation.Create(rect);
 
             using var contents = PdfLiteralStringObject.CreateFromDecodedString("New contents");
-            annotation.Contents = contents;
+            annotation.ContentsString = contents;
 
-            using var retrievedContents = annotation.Contents;
+            using var retrievedContents = annotation.ContentsString;
             ClassicAssert.IsNotNull(retrievedContents);
+            ClassicAssert.AreEqual("New contents", retrievedContents.Value.StringData);
+        }
+
+        [Test]
+        [Obsolete("Covers the deprecated literal string accessors until they are removed.")]
+        public void TestDeprecatedLiteralStringAccessors()
+        {
+            using var rect = PdfRectangle.Create();
+            using var contents = PdfLiteralStringObject.CreateFromDecodedString("Literal note");
+            using var defaultAppearance = PdfLiteralStringObject.CreateFromDecodedString("/Helv 12 Tf");
+
+            using var textAnnotation = PdfTextAnnotation.CreateWithContents(rect, contents);
+            using var textContents = textAnnotation.Contents;
+            ClassicAssert.AreEqual("Literal note", textContents.Value.StringData);
+
+            using var replacement = PdfLiteralStringObject.CreateFromDecodedString("Replaced");
+            textAnnotation.Contents = replacement;
+            using var replacedContents = textAnnotation.Contents;
+            ClassicAssert.AreEqual("Replaced", replacedContents.Value.StringData);
+
+            using var freeText = PdfFreeTextAnnotation.Create(rect, contents, defaultAppearance);
+            using var da = freeText.DefaultAppearance;
+            ClassicAssert.AreEqual("/Helv 12 Tf", da.Value.StringData);
+
+            // The deprecated accessors keep failing on a hexadecimal string
+            using var hexContents = PdfHexadecimalStringObject.CreateFromDecodedString("Hex note");
+            textAnnotation.ContentsString = hexContents;
+            Assert.Throws<PdfConversionException>(() => _ = textAnnotation.Contents);
         }
 
         [Test]
@@ -496,7 +571,7 @@ namespace vanillapdf.net.nunit.PdfSemantics
 
             using var contents = PdfLiteralStringObject.CreateFromDecodedString("Text");
             using var da = PdfLiteralStringObject.CreateFromDecodedString("/Helv 12 Tf");
-            using var freeText = PdfFreeTextAnnotation.Create(rect, contents, da);
+            using var freeText = PdfFreeTextAnnotation.CreateString(rect, contents, da);
             annotations.Append(freeText);
 
             using var underline = PdfUnderlineAnnotation.Create();

@@ -28,7 +28,9 @@ namespace vanillapdf.net.PdfSemantics
 
         /// <summary>
         /// The uniform resource identifier to resolve.
+        /// Fails with <see cref="PdfConversionException"/> when the entry is stored as a hexadecimal string.
         /// </summary>
+        [Obsolete("Fails on a URI stored as a hexadecimal string. Use URIString instead.")]
         public PdfLiteralStringObject URI
         {
             get
@@ -40,6 +42,25 @@ namespace vanillapdf.net.PdfSemantics
 
                 return new PdfLiteralStringObject(data);
             }
+        }
+
+        /// <summary>
+        /// The uniform resource identifier to resolve.
+        /// The entry may be stored as a literal or a hexadecimal string.
+        /// </summary>
+        public PdfStringObject URIString
+        {
+            get { return GetURIString(); }
+        }
+
+        private PdfStringObject GetURIString()
+        {
+            UInt32 result = NativeMethods.URIAction_GetURIString(Handle, out var data);
+            if (result != PdfReturnValues.ERROR_SUCCESS) {
+                throw PdfErrors.GetLastErrorException();
+            }
+
+            return new PdfStringObject(data);
         }
 
         /// <inheritdoc/>

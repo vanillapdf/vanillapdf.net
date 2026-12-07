@@ -104,6 +104,54 @@ namespace vanillapdf.net.PdfSemantics
             get { return GetFlags(); }
         }
 
+        /// <summary>
+        /// The color used for the item's text (/C entry).
+        /// Returns null if no color is specified, in which case the text is displayed in black.
+        /// </summary>
+        public PdfOutlineItemColor Color
+        {
+            get { return GetColor(); }
+        }
+
+        /// <summary>
+        /// The parent of this item in the outline hierarchy (/Parent entry).
+        /// It is the outline root (<see cref="PdfOutlineType.Outline"/>) for a top-level item,
+        /// and another <see cref="PdfOutlineItem"/> for a nested item.
+        /// Returns null if no parent is specified.
+        /// </summary>
+        public PdfOutlineBase Parent
+        {
+            get { return GetParent(); }
+        }
+
+        private PdfOutlineItemColor GetColor()
+        {
+            UInt32 result = NativeMethods.OutlineItem_GetColor(Handle, out var data);
+            if (result == PdfReturnValues.ERROR_OBJECT_MISSING) {
+                return null;
+            }
+
+            if (result != PdfReturnValues.ERROR_SUCCESS) {
+                throw PdfErrors.GetLastErrorException();
+            }
+
+            return new PdfOutlineItemColor(data);
+        }
+
+        private PdfOutlineBase GetParent()
+        {
+            UInt32 result = NativeMethods.OutlineItem_GetParent(Handle, out var data);
+            if (result == PdfReturnValues.ERROR_OBJECT_MISSING) {
+                return null;
+            }
+
+            if (result != PdfReturnValues.ERROR_SUCCESS) {
+                throw PdfErrors.GetLastErrorException();
+            }
+
+            return new PdfOutlineBase(data);
+        }
+
         private PdfAction GetAction()
         {
             UInt32 result = NativeMethods.OutlineItem_GetAction(Handle, out var data);

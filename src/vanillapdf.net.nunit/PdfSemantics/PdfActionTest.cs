@@ -396,5 +396,56 @@ namespace vanillapdf.net.nunit.PdfSemantics
         }
 
         #endregion
+
+        #region URI Action
+
+        private static PdfURIAction CreateURIAction(PdfStringObject uri)
+        {
+            using var dictionary = PdfDictionaryObject.Create();
+            using var type = PdfNameObject.CreateFromDecodedString("URI");
+            dictionary.Insert("S", type);
+            dictionary.Insert("URI", uri);
+
+            using var action = PdfAction.CreateFromDictionary(dictionary);
+            return PdfURIAction.FromAction(action);
+        }
+
+        [Test]
+        public void TestURIActionLiteralString()
+        {
+            using var uri = PdfLiteralStringObject.CreateFromDecodedString("https://example.com/literal");
+            using var action = CreateURIAction(uri);
+
+            using var retrieved = action.URIString;
+            ClassicAssert.AreEqual(PdfStringType.Literal, retrieved.GetStringType());
+            ClassicAssert.AreEqual("https://example.com/literal", retrieved.Value.StringData);
+        }
+
+        [Test]
+        public void TestURIActionHexadecimalString()
+        {
+            using var uri = PdfHexadecimalStringObject.CreateFromDecodedString("https://example.com/hex");
+            using var action = CreateURIAction(uri);
+
+            using var retrieved = action.URIString;
+            ClassicAssert.AreEqual(PdfStringType.Hexadecimal, retrieved.GetStringType());
+            ClassicAssert.AreEqual("https://example.com/hex", retrieved.Value.StringData);
+        }
+
+        [Test]
+        [Obsolete("Covers the deprecated literal string accessor until it is removed.")]
+        public void TestURIActionDeprecatedAccessor()
+        {
+            using var literal = PdfLiteralStringObject.CreateFromDecodedString("https://example.com/literal");
+            using var literalAction = CreateURIAction(literal);
+            using var retrieved = literalAction.URI;
+            ClassicAssert.AreEqual("https://example.com/literal", retrieved.Value.StringData);
+
+            using var hex = PdfHexadecimalStringObject.CreateFromDecodedString("https://example.com/hex");
+            using var hexAction = CreateURIAction(hex);
+            Assert.Throws<PdfConversionException>(() => _ = hexAction.URI);
+        }
+
+        #endregion
     }
 }

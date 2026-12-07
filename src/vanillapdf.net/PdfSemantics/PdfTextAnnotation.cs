@@ -38,9 +38,24 @@ namespace vanillapdf.net.PdfSemantics
         /// </summary>
         /// <param name="rect">The bounding rectangle for the annotation.</param>
         /// <param name="contents">The text contents of the annotation.</param>
+        [Obsolete("Accepts only a literal string. Use CreateWithContentsString instead.")]
         public static PdfTextAnnotation CreateWithContents(PdfRectangle rect, PdfLiteralStringObject contents)
         {
             UInt32 result = NativeMethods.TextAnnotation_CreateWithContents(rect.Handle, contents.Handle, out var data);
+            if (result != PdfReturnValues.ERROR_SUCCESS) {
+                throw PdfErrors.GetLastErrorException();
+            }
+            return new PdfTextAnnotation(data);
+        }
+
+        /// <summary>
+        /// Create a new text annotation with the specified rectangle and contents.
+        /// </summary>
+        /// <param name="rect">The bounding rectangle for the annotation.</param>
+        /// <param name="contents">The text contents of the annotation, either a literal or a hexadecimal string.</param>
+        public static PdfTextAnnotation CreateWithContentsString(PdfRectangle rect, PdfStringObject contents)
+        {
+            UInt32 result = NativeMethods.TextAnnotation_CreateWithContentsString(rect.Handle, contents.StringHandle, out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
                 throw PdfErrors.GetLastErrorException();
             }

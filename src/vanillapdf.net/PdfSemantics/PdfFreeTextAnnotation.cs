@@ -26,9 +26,25 @@ namespace vanillapdf.net.PdfSemantics
         /// <param name="rect">The bounding rectangle for the annotation.</param>
         /// <param name="contents">The text contents of the annotation.</param>
         /// <param name="defaultAppearance">The default appearance string (font and size).</param>
+        [Obsolete("Accepts only literal strings. Use CreateString instead.")]
         public static PdfFreeTextAnnotation Create(PdfRectangle rect, PdfLiteralStringObject contents, PdfLiteralStringObject defaultAppearance)
         {
             UInt32 result = NativeMethods.FreeTextAnnotation_Create(rect.Handle, contents.Handle, defaultAppearance.Handle, out var data);
+            if (result != PdfReturnValues.ERROR_SUCCESS) {
+                throw PdfErrors.GetLastErrorException();
+            }
+            return new PdfFreeTextAnnotation(data);
+        }
+
+        /// <summary>
+        /// Create a new free text annotation.
+        /// </summary>
+        /// <param name="rect">The bounding rectangle for the annotation.</param>
+        /// <param name="contents">The text contents of the annotation, either a literal or a hexadecimal string.</param>
+        /// <param name="defaultAppearance">The default appearance string (font and size), either a literal or a hexadecimal string.</param>
+        public static PdfFreeTextAnnotation CreateString(PdfRectangle rect, PdfStringObject contents, PdfStringObject defaultAppearance)
+        {
+            UInt32 result = NativeMethods.FreeTextAnnotation_CreateString(rect.Handle, contents.StringHandle, defaultAppearance.StringHandle, out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
                 throw PdfErrors.GetLastErrorException();
             }
@@ -50,7 +66,9 @@ namespace vanillapdf.net.PdfSemantics
 
         /// <summary>
         /// Get or set the default appearance string.
+        /// Fails with <see cref="PdfConversionException"/> when the entry is stored as a hexadecimal string.
         /// </summary>
+        [Obsolete("Fails on a default appearance stored as a hexadecimal string. Use DefaultAppearanceString instead.")]
         public PdfLiteralStringObject DefaultAppearance
         {
             get
@@ -68,6 +86,39 @@ namespace vanillapdf.net.PdfSemantics
                 if (result != PdfReturnValues.ERROR_SUCCESS) {
                     throw PdfErrors.GetLastErrorException();
                 }
+            }
+        }
+
+        /// <summary>
+        /// Get or set the default appearance string.
+        /// The entry may be stored as a literal or a hexadecimal string.
+        /// Returns null if the annotation has no default appearance.
+        /// </summary>
+        public PdfStringObject DefaultAppearanceString
+        {
+            get { return GetDefaultAppearanceString(); }
+            set { SetDefaultAppearanceString(value); }
+        }
+
+        private PdfStringObject GetDefaultAppearanceString()
+        {
+            UInt32 result = NativeMethods.FreeTextAnnotation_GetDefaultAppearanceString(Handle, out var data);
+            if (result == PdfReturnValues.ERROR_OBJECT_MISSING) {
+                return null;
+            }
+
+            if (result != PdfReturnValues.ERROR_SUCCESS) {
+                throw PdfErrors.GetLastErrorException();
+            }
+
+            return new PdfStringObject(data);
+        }
+
+        private void SetDefaultAppearanceString(PdfStringObject value)
+        {
+            UInt32 result = NativeMethods.FreeTextAnnotation_SetDefaultAppearanceString(Handle, value.StringHandle);
+            if (result != PdfReturnValues.ERROR_SUCCESS) {
+                throw PdfErrors.GetLastErrorException();
             }
         }
 
