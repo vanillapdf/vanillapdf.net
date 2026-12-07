@@ -60,7 +60,20 @@ Check each of these:
 - **Behaviour changes.** A changed behaviour that a deprecated .NET member documents
   is kept in managed code. Other changes follow native and go into the release notes.
 - **`\trivial` tags.** Compare them with `[SuppressGCTransition]` in the LibraryImport
-  files. Reconciling them is usually a separate PR. Report the difference.
+  files using the script in this skill:
+
+  ```bash
+  python .claude/skills/native-bump/compare_trivial.py ../vanillapdf/include src/vanillapdf.net/Interop
+  ```
+
+  Don't grep for `\trivial` and take the next declaration. That attributes tags to the
+  wrong functions. A tag counts only in the declaration's own doc comment. Functions
+  documented with `\copydoc` (every `*_Release`, copied from `IUnknown_Release`) are
+  not trivial.
+
+  A function that is marked but not trivial must lose its mark: suppressing the GC
+  transition for a call that can block or call back is unsafe. Trivial functions that
+  aren't marked can be marked in a separate PR. Report both lists.
 - **Gated work.** List open branches and PRs waiting for a native fix this release
   ships (`gh pr list`, and `git branch -r` for unpublished branches). They are
   follow-ups, not part of the bump.
