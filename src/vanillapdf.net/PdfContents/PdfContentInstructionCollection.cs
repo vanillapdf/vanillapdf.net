@@ -11,6 +11,15 @@ namespace vanillapdf.net.PdfContents
     /// <summary>
     /// A sequence of content instructions to be rendered on a page
     /// </summary>
+    /// <remarks>
+    /// An invalid index is reported differently by the two kinds of members:
+    /// <list type="bullet">
+    /// <item><description>The <see cref="IReadOnlyList{T}"/> indexer checks the index itself and throws
+    /// <see cref="ArgumentOutOfRangeException"/>, as the interface requires.</description></item>
+    /// <item><description>The members that take a <see cref="UInt64"/> index mirror the native API. The native library checks the index
+    /// and the error surfaces as <see cref="PdfOutOfRangeException"/>, like any other native error.</description></item>
+    /// </list>
+    /// </remarks>
     public class PdfContentInstructionCollection : IDisposable, IReadOnlyList<PdfContentInstruction>
     {
         internal PdfContentInstructionCollectionSafeHandle Handle { get; }
@@ -39,6 +48,7 @@ namespace vanillapdf.net.PdfContents
         /// </summary>
         /// <param name="index">Index of \ref PdfContents.PdfContentInstruction to be returned</param>
         /// <returns>Handle to \ref PdfContents.PdfContentInstruction object at <p>index</p> on success, throws exception on failure</returns>
+        /// <exception cref="PdfOutOfRangeException">The index is not less than the size. Native checks the index; see the remarks on <see cref="PdfContentInstructionCollection"/>.</exception>
         public PdfContentInstruction At(UInt64 index)
         {
             UInt32 result = NativeMethods.ContentInstructionCollection_At(Handle, new UIntPtr(index), out var data);
@@ -72,6 +82,7 @@ namespace vanillapdf.net.PdfContents
         /// </summary>
         /// <param name="index">Position where the instruction is inserted.</param>
         /// <param name="instruction">Instruction to insert.</param>
+        /// <exception cref="PdfOutOfRangeException">The index is greater than the size; inserting at the size appends. Native checks the index; see the remarks on <see cref="PdfContentInstructionCollection"/>.</exception>
         public void Insert(UInt64 index, PdfContentInstruction instruction)
         {
             UInt32 result = NativeMethods.ContentInstructionCollection_Insert(Handle, new UIntPtr(index), instruction.InstructionHandle);
@@ -84,6 +95,7 @@ namespace vanillapdf.net.PdfContents
         /// Remove the instruction at the specified index.
         /// </summary>
         /// <param name="index">Index of the instruction to remove.</param>
+        /// <exception cref="PdfOutOfRangeException">The index is not less than the size. Native checks the index; see the remarks on <see cref="PdfContentInstructionCollection"/>.</exception>
         public void Remove(UInt64 index)
         {
             UInt32 result = NativeMethods.ContentInstructionCollection_Remove(Handle, new UIntPtr(index));
