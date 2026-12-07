@@ -70,35 +70,17 @@ Tests use NUnit (`vanillapdf.net.nunit` project). Test resources are in `src/van
 - Main library: .NET Standard 2.0 and .NET 10.0 (multi-targeting)
 - Test project: .NET 10.0 and .NET 11.0
 
-## Branching
+## Rules and skills
 
-- Name work branches `fix/...` or `feature/...` (e.g. `fix/version-prefix`, `feature/inline-image-data`), including release-prep chores like version bumps.
-- The `release/*` prefix is **reserved for long-lived release branches** that receive backports (e.g. `release/2.2`). Do not name ordinary work branches `release/...`: that prefix is matched by branch protection rulesets and by the `push` triggers in the CI workflows, so such a branch is wrongly subjected to release-branch protections and runs its checks twice (once for `push`, once for `pull_request`).
+Detailed rules live in `.claude/rules/`. Files with `paths:` frontmatter load only when
+working on matching files.
 
-## Coding Style
+- [`public-api.md`](.claude/rules/public-api.md): compatibility, deprecating with `[Obsolete]` instead of changing signatures, parameters
+- [`native-interop.md`](.claude/rules/native-interop.md): P/Invoke declarations, wrapping native calls, error codes, optional getters
+- [`csharp-style.md`](.claude/rules/csharp-style.md): braces, `using` declarations, lambdas
+- [`testing.md`](.claude/rules/testing.md): what to assert, test inputs, helpers, deprecated members
+- [`workflow.md`](.claude/rules/workflow.md): branch naming, review flow, public text, release notes
 
-- Opening braces `{` go on the same line for `for`, `foreach`, `if`/`else`, and `using` statements
-- Prefer `using` declarations (without braces) when possible to simplify control flow:
-  ```csharp
-  // Preferred
-  using var file = PdfFile.Open("input.pdf");
-  using var document = PdfDocument.OpenFile(file);
+Skills in `.claude/skills/`:
 
-  // Avoid when using declaration works
-  using (var file = PdfFile.Open("input.pdf")) {
-      // ...
-  }
-  ```
-- **Lambda functions**: Keep lambdas to 3 lines or fewer. Never use inline lambdas with multiple parameters - extract to a named method instead.
-- **Braces for control statements**: Always use braces for multi-line blocks. Single-line format (without braces) is only used when there are 3+ sequential conditions where extra lines would reduce readability:
-  ```csharp
-  // Standard - always use braces
-  if (condition) {
-      return null;
-  }
-
-  // Single-line only for 3+ sequential conditions
-  if (conditionA) return null;
-  if (conditionB) return null;
-  if (conditionC) return null;
-  ```
+- [`native-bump`](.claude/skills/native-bump/SKILL.md): review a new native vanillapdf release and update the binding
