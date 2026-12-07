@@ -22,7 +22,7 @@ launchSettings.json
 .vscode/
 
 # Claude Code
-.claude/
+.claude/settings.local.json
 
 # Local packages for testing
 local-packages/
