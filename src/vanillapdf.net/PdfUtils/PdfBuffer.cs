@@ -164,8 +164,9 @@ namespace vanillapdf.net.PdfUtils
                 var rawSize = size.ToUInt64();
                 var sizeConverted = Convert.ToInt32(rawSize);
 
-                if (offset > sizeConverted) {
-                    throw new PdfManagedException($"Index {offset} is out of bounds, data length {sizeConverted}");
+                // Reading outside of the native buffer would read arbitrary memory
+                if (offset < 0 || offset >= sizeConverted) {
+                    throw new ArgumentOutOfRangeException(nameof(offset), offset, $"Data length is {sizeConverted}");
                 }
 
                 return Marshal.ReadByte(data, offset);
@@ -195,14 +196,22 @@ namespace vanillapdf.net.PdfUtils
             // Currently there is no native API for such functionality
             // It's not really that big of a overhead, so let's use existing functions
 
-            // Read the existing data into buffer
-            var currentData = GetData();
+            // The lock is reentrant, so holding it across the read and the write
+            // keeps another thread from changing the data in between
+            lock (_syncLock) {
+                // Read the existing data into buffer
+                var currentData = GetData();
 
-            // Adjust the value at the offset
-            currentData[offset] = value;
+                if (offset < 0 || offset >= currentData.Length) {
+                    throw new ArgumentOutOfRangeException(nameof(offset), offset, $"Data length is {currentData.Length}");
+                }
 
-            // Set the new data
-            SetData(currentData);
+                // Adjust the value at the offset
+                currentData[offset] = value;
+
+                // Set the new data
+                SetData(currentData);
+            }
         }
 
         private unsafe string GetDataString()

@@ -109,6 +109,28 @@ namespace vanillapdf.net.nunit.PdfUtils
         }
 
         [Test]
+        public void TestOffsetAccessOutOfRange()
+        {
+            using var buffer = PdfBuffer.CreateFromData(new byte[] { 0x01, 0x02 });
+
+            Assert.Throws<ArgumentOutOfRangeException>(() => _ = buffer[2]);
+            Assert.Throws<ArgumentOutOfRangeException>(() => _ = buffer[-1]);
+            Assert.Throws<ArgumentOutOfRangeException>(() => buffer[2] = 0x03);
+            Assert.Throws<ArgumentOutOfRangeException>(() => buffer[-1] = 0x03);
+
+            ClassicAssert.IsTrue(new byte[] { 0x01, 0x02 }.SequenceEqual(buffer.Data));
+        }
+
+        [Test]
+        public void TestOffsetAccessEmpty()
+        {
+            using var buffer = PdfBuffer.Create();
+
+            Assert.Throws<ArgumentOutOfRangeException>(() => _ = buffer[0]);
+            Assert.Throws<ArgumentOutOfRangeException>(() => buffer[0] = 0x01);
+        }
+
+        [Test]
         public void TestStability()
         {
             for (int i = 0; i < OneTimeSetup.STABILITY_REPEAT_COUNT; ++i) {
