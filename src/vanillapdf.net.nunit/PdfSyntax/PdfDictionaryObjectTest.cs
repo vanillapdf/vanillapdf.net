@@ -131,7 +131,7 @@ namespace vanillapdf.net.nunit.PdfSyntax
             using var key = PdfNameObject.Create();
             key.Value.StringData = "Width";
             using var realObject = PdfRealObject.Create();
-            realObject.Value = 612.5;
+            realObject.Value = 612.0;
             dict.Insert(key, realObject);
 
             bool success = dict.TryFindAs<PdfIntegerObject>(key, out var integerFromReal);

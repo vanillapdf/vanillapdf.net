@@ -24,6 +24,8 @@ namespace vanillapdf.net.PdfUtils
                 case ERROR_IO_ERROR: return nameof(ERROR_IO_ERROR);
                 case ERROR_CRYPTO_ERROR: return nameof(ERROR_CRYPTO_ERROR);
                 case ERROR_IMAGE_CODEC_ERROR: return nameof(ERROR_IMAGE_CODEC_ERROR);
+                case ERROR_INVALID_OPERATION: return nameof(ERROR_INVALID_OPERATION);
+                case ERROR_OUT_OF_RANGE: return nameof(ERROR_OUT_OF_RANGE);
                 case ERROR_GENERAL: return nameof(ERROR_GENERAL);
                 case ERROR_CONVERSION: return nameof(ERROR_CONVERSION);
                 case ERROR_FILE_DISPOSED: return nameof(ERROR_FILE_DISPOSED);
@@ -99,6 +101,19 @@ namespace vanillapdf.net.PdfUtils
         /// An error occurred during image codec operations.
         /// </summary>
         public const UInt32 ERROR_IMAGE_CODEC_ERROR = 11;
+
+        /// <summary>
+        /// The operation is not valid in the current state of the object.
+        ///
+        /// The parameters are well formed, but a precondition does not hold,
+        /// for example reading the object number of an object that is not indirect.
+        /// </summary>
+        public const UInt32 ERROR_INVALID_OPERATION = 12;
+
+        /// <summary>
+        /// A value, such as an index or a page number, is outside of its allowed range.
+        /// </summary>
+        public const UInt32 ERROR_OUT_OF_RANGE = 13;
 
         /// <summary>
         /// An unknown error has occurred.

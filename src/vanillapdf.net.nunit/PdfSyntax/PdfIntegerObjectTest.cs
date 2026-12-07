@@ -2,6 +2,7 @@
 using NUnit.Framework.Legacy;
 using System;
 using vanillapdf.net.PdfSyntax;
+using vanillapdf.net.PdfUtils;
 
 namespace vanillapdf.net.nunit.PdfSyntax
 {
@@ -48,15 +49,16 @@ namespace vanillapdf.net.nunit.PdfSyntax
         }
 
         [Test]
-        public void TryFromObject_WithRealObjectFractional_TruncatesValue()
+        public void TryFromObject_WithRealObjectFractional_ValueThrows()
         {
+            // A real number reads as an integer only when it is a whole number in range
             using var realObject = PdfRealObject.Create();
             realObject.Value = 612.7;
 
             using var integerFromReal = PdfIntegerObject.TryFromObject(realObject);
 
             ClassicAssert.IsNotNull(integerFromReal, "TryFromObject should accept Real objects");
-            ClassicAssert.AreEqual(612, integerFromReal.IntegerValue);
+            Assert.Throws<PdfConversionException>(() => _ = integerFromReal.IntegerValue);
         }
     }
 }

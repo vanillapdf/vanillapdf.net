@@ -159,7 +159,7 @@ namespace vanillapdf.net.nunit.PdfSyntax
         {
             using var array = PdfArrayObject.Create();
             using var realObject = PdfRealObject.Create();
-            realObject.Value = 792.5;
+            realObject.Value = 792.0;
             array.Append(realObject);
 
             bool success = array.TryGetValueAs<PdfIntegerObject>(0, out var integerFromReal);

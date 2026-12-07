@@ -717,7 +717,13 @@ namespace vanillapdf.net.Interop
         public static extern UInt32 Annotation_GetContents(PdfAnnotationSafeHandle handle, out PdfLiteralStringObjectSafeHandle data);
 
         [DllImport(LibraryName, CallingConvention = LibraryCallingConvention)]
+        public static extern UInt32 Annotation_GetContentsString(PdfAnnotationSafeHandle handle, out PdfStringObjectSafeHandle data);
+
+        [DllImport(LibraryName, CallingConvention = LibraryCallingConvention)]
         public static extern UInt32 Annotation_SetContents(PdfAnnotationSafeHandle handle, PdfLiteralStringObjectSafeHandle value);
+
+        [DllImport(LibraryName, CallingConvention = LibraryCallingConvention)]
+        public static extern UInt32 Annotation_SetContentsString(PdfAnnotationSafeHandle handle, PdfStringObjectSafeHandle value);
 
         [DllImport(LibraryName, CallingConvention = LibraryCallingConvention)]
         public static extern UInt32 Annotation_GetColor(PdfAnnotationSafeHandle handle, out PdfColorSafeHandle data);
@@ -806,6 +812,9 @@ namespace vanillapdf.net.Interop
         public static extern UInt32 TextAnnotation_CreateWithContents(PdfRectangleSafeHandle rect, PdfLiteralStringObjectSafeHandle contents, out PdfTextAnnotationSafeHandle data);
 
         [DllImport(LibraryName, CallingConvention = LibraryCallingConvention)]
+        public static extern UInt32 TextAnnotation_CreateWithContentsString(PdfRectangleSafeHandle rect, PdfStringObjectSafeHandle contents, out PdfTextAnnotationSafeHandle data);
+
+        [DllImport(LibraryName, CallingConvention = LibraryCallingConvention)]
         public static extern UInt32 TextAnnotation_GetAuthor(PdfTextAnnotationSafeHandle handle, out PdfStringObjectSafeHandle data);
 
         [DllImport(LibraryName, CallingConvention = LibraryCallingConvention)]
@@ -883,10 +892,19 @@ namespace vanillapdf.net.Interop
         public static extern UInt32 FreeTextAnnotation_Create(PdfRectangleSafeHandle rect, PdfLiteralStringObjectSafeHandle contents, PdfLiteralStringObjectSafeHandle defaultAppearance, out PdfFreeTextAnnotationSafeHandle data);
 
         [DllImport(LibraryName, CallingConvention = LibraryCallingConvention)]
+        public static extern UInt32 FreeTextAnnotation_CreateString(PdfRectangleSafeHandle rect, PdfStringObjectSafeHandle contents, PdfStringObjectSafeHandle defaultAppearance, out PdfFreeTextAnnotationSafeHandle data);
+
+        [DllImport(LibraryName, CallingConvention = LibraryCallingConvention)]
         public static extern UInt32 FreeTextAnnotation_GetDefaultAppearance(PdfFreeTextAnnotationSafeHandle handle, out PdfLiteralStringObjectSafeHandle data);
 
         [DllImport(LibraryName, CallingConvention = LibraryCallingConvention)]
+        public static extern UInt32 FreeTextAnnotation_GetDefaultAppearanceString(PdfFreeTextAnnotationSafeHandle handle, out PdfStringObjectSafeHandle data);
+
+        [DllImport(LibraryName, CallingConvention = LibraryCallingConvention)]
         public static extern UInt32 FreeTextAnnotation_SetDefaultAppearance(PdfFreeTextAnnotationSafeHandle handle, PdfLiteralStringObjectSafeHandle value);
+
+        [DllImport(LibraryName, CallingConvention = LibraryCallingConvention)]
+        public static extern UInt32 FreeTextAnnotation_SetDefaultAppearanceString(PdfFreeTextAnnotationSafeHandle handle, PdfStringObjectSafeHandle value);
 
         [DllImport(LibraryName, CallingConvention = LibraryCallingConvention)]
         public static extern UInt32 FreeTextAnnotation_GetAuthor(PdfFreeTextAnnotationSafeHandle handle, out PdfStringObjectSafeHandle data);
@@ -1095,25 +1113,13 @@ namespace vanillapdf.net.Interop
         public static extern UInt32 Rectangle_Create(out PdfRectangleSafeHandle handle);
 
         [DllImport(LibraryName, CallingConvention = LibraryCallingConvention)]
-        public static extern UInt32 Rectangle_GetLowerLeftX(PdfRectangleSafeHandle handle, out Int64 data);
-
-        [DllImport(LibraryName, CallingConvention = LibraryCallingConvention)]
         public static extern UInt32 Rectangle_SetLowerLeftX(PdfRectangleSafeHandle handle, Int64 data);
-
-        [DllImport(LibraryName, CallingConvention = LibraryCallingConvention)]
-        public static extern UInt32 Rectangle_GetLowerLeftY(PdfRectangleSafeHandle handle, out Int64 data);
 
         [DllImport(LibraryName, CallingConvention = LibraryCallingConvention)]
         public static extern UInt32 Rectangle_SetLowerLeftY(PdfRectangleSafeHandle handle, Int64 data);
 
         [DllImport(LibraryName, CallingConvention = LibraryCallingConvention)]
-        public static extern UInt32 Rectangle_GetUpperRightX(PdfRectangleSafeHandle handle, out Int64 data);
-
-        [DllImport(LibraryName, CallingConvention = LibraryCallingConvention)]
         public static extern UInt32 Rectangle_SetUpperRightX(PdfRectangleSafeHandle handle, Int64 data);
-
-        [DllImport(LibraryName, CallingConvention = LibraryCallingConvention)]
-        public static extern UInt32 Rectangle_GetUpperRightY(PdfRectangleSafeHandle handle, out Int64 data);
 
         [DllImport(LibraryName, CallingConvention = LibraryCallingConvention)]
         public static extern UInt32 Rectangle_SetUpperRightY(PdfRectangleSafeHandle handle, Int64 data);
@@ -1386,6 +1392,34 @@ namespace vanillapdf.net.Interop
 
         [DllImport(LibraryName, CallingConvention = LibraryCallingConvention)]
         public static extern UInt32 OutlineItem_GetFlags(PdfOutlineItemSafeHandle handle, out PdfOutlineItemFlagsSafeHandle data);
+
+        [DllImport(LibraryName, CallingConvention = LibraryCallingConvention)]
+        public static extern UInt32 OutlineItem_GetColor(PdfOutlineItemSafeHandle handle, out PdfOutlineItemColorSafeHandle data);
+
+        #endregion
+
+        #region OutlineItemColor
+
+        [DllImport(LibraryName, CallingConvention = LibraryCallingConvention)]
+        public static extern UInt32 OutlineItemColor_Release(IntPtr handle);
+
+        [DllImport(LibraryName, CallingConvention = LibraryCallingConvention)]
+        public static extern UInt32 OutlineItemColor_GetRedValue(PdfOutlineItemColorSafeHandle handle, out double data);
+
+        [DllImport(LibraryName, CallingConvention = LibraryCallingConvention)]
+        public static extern UInt32 OutlineItemColor_GetGreenValue(PdfOutlineItemColorSafeHandle handle, out double data);
+
+        [DllImport(LibraryName, CallingConvention = LibraryCallingConvention)]
+        public static extern UInt32 OutlineItemColor_GetBlueValue(PdfOutlineItemColorSafeHandle handle, out double data);
+
+        [DllImport(LibraryName, CallingConvention = LibraryCallingConvention)]
+        public static extern UInt32 OutlineItemColor_SetRedValue(PdfOutlineItemColorSafeHandle handle, double data);
+
+        [DllImport(LibraryName, CallingConvention = LibraryCallingConvention)]
+        public static extern UInt32 OutlineItemColor_SetGreenValue(PdfOutlineItemColorSafeHandle handle, double data);
+
+        [DllImport(LibraryName, CallingConvention = LibraryCallingConvention)]
+        public static extern UInt32 OutlineItemColor_SetBlueValue(PdfOutlineItemColorSafeHandle handle, double data);
 
         #endregion
 
@@ -1727,6 +1761,9 @@ namespace vanillapdf.net.Interop
 
         [DllImport(LibraryName, CallingConvention = LibraryCallingConvention)]
         public static extern UInt32 URIAction_GetURI(PdfURIActionSafeHandle handle, out PdfLiteralStringObjectSafeHandle result);
+
+        [DllImport(LibraryName, CallingConvention = LibraryCallingConvention)]
+        public static extern UInt32 URIAction_GetURIString(PdfURIActionSafeHandle handle, out PdfStringObjectSafeHandle result);
 
         [DllImport(LibraryName, CallingConvention = LibraryCallingConvention)]
         public static extern UInt32 URIAction_ToAction(PdfURIActionSafeHandle handle, out PdfActionSafeHandle result);

@@ -58,7 +58,9 @@ namespace vanillapdf.net.PdfSemantics
 
         /// <summary>
         /// Get or set the annotation contents (text).
+        /// Fails with <see cref="PdfConversionException"/> when the entry is stored as a hexadecimal string.
         /// </summary>
+        [Obsolete("Fails on contents stored as a hexadecimal string. Use ContentsString instead.")]
         public PdfLiteralStringObject Contents
         {
             get
@@ -76,6 +78,39 @@ namespace vanillapdf.net.PdfSemantics
                 if (result != PdfReturnValues.ERROR_SUCCESS) {
                     throw PdfErrors.GetLastErrorException();
                 }
+            }
+        }
+
+        /// <summary>
+        /// Get or set the annotation contents (text).
+        /// The entry may be stored as a literal or a hexadecimal string.
+        /// Returns null if the annotation has no contents.
+        /// </summary>
+        public PdfStringObject ContentsString
+        {
+            get { return GetContentsString(); }
+            set { SetContentsString(value); }
+        }
+
+        private PdfStringObject GetContentsString()
+        {
+            UInt32 result = NativeMethods.Annotation_GetContentsString(AnnotationHandle, out var data);
+            if (result == PdfReturnValues.ERROR_OBJECT_MISSING) {
+                return null;
+            }
+
+            if (result != PdfReturnValues.ERROR_SUCCESS) {
+                throw PdfErrors.GetLastErrorException();
+            }
+
+            return new PdfStringObject(data);
+        }
+
+        private void SetContentsString(PdfStringObject value)
+        {
+            UInt32 result = NativeMethods.Annotation_SetContentsString(AnnotationHandle, value.StringHandle);
+            if (result != PdfReturnValues.ERROR_SUCCESS) {
+                throw PdfErrors.GetLastErrorException();
             }
         }
 

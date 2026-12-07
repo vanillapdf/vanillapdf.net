@@ -172,7 +172,7 @@ namespace vanillapdf.net.PdfSyntax
         public bool Remove(UInt64 index)
         {
             UInt32 result = NativeMethods.ArrayObject_Remove(Handle, new UIntPtr(index));
-            if (result == PdfReturnValues.ERROR_OBJECT_MISSING) {
+            if (result == PdfReturnValues.ERROR_OUT_OF_RANGE) {
                 return false;
             }
 

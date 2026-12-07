@@ -87,7 +87,7 @@ namespace vanillapdf.net.nunit.PdfSyntax
 
             using var result = PdfFileStructureValidator.Validate(file);
 
-            Assert.Throws<PdfParameterValueException>(() => result.GetIssue(2));
+            Assert.Throws<PdfOutOfRangeException>(() => result.GetIssue(2));
         }
     }
 }

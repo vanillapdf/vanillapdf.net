@@ -109,12 +109,9 @@ namespace vanillapdf.net.PdfSemantics
 
         private Int64 GetLowerLeftX()
         {
-            UInt32 result = NativeMethods.Rectangle_GetLowerLeftX(Handle, out var data);
-            if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
-            }
-
-            return data;
+            // Native reads a fractional coordinate as an integer only when it is a whole number,
+            // so the deprecated accessor truncates the real value to keep its documented behavior
+            return (Int64)GetLowerLeftXReal();
         }
 
         private void SetLowerLeftX(Int64 data)
@@ -127,12 +124,9 @@ namespace vanillapdf.net.PdfSemantics
 
         private Int64 GetLowerLeftY()
         {
-            UInt32 result = NativeMethods.Rectangle_GetLowerLeftY(Handle, out var data);
-            if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
-            }
-
-            return data;
+            // Native reads a fractional coordinate as an integer only when it is a whole number,
+            // so the deprecated accessor truncates the real value to keep its documented behavior
+            return (Int64)GetLowerLeftYReal();
         }
 
         private void SetLowerLeftY(Int64 data)
@@ -145,12 +139,9 @@ namespace vanillapdf.net.PdfSemantics
 
         private Int64 GetUpperRightX()
         {
-            UInt32 result = NativeMethods.Rectangle_GetUpperRightX(Handle, out var data);
-            if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
-            }
-
-            return data;
+            // Native reads a fractional coordinate as an integer only when it is a whole number,
+            // so the deprecated accessor truncates the real value to keep its documented behavior
+            return (Int64)GetUpperRightXReal();
         }
 
         private void SetUpperRightX(Int64 data)
@@ -163,12 +154,9 @@ namespace vanillapdf.net.PdfSemantics
 
         private Int64 GetUpperRightY()
         {
-            UInt32 result = NativeMethods.Rectangle_GetUpperRightY(Handle, out var data);
-            if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
-            }
-
-            return data;
+            // Native reads a fractional coordinate as an integer only when it is a whole number,
+            // so the deprecated accessor truncates the real value to keep its documented behavior
+            return (Int64)GetUpperRightYReal();
         }
 
         private void SetUpperRightY(Int64 data)

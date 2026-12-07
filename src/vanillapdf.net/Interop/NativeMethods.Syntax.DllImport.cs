@@ -146,6 +146,15 @@ namespace vanillapdf.net.Interop
         [DllImport(LibraryName, CallingConvention = LibraryCallingConvention)]
         public static extern UInt32 Object_Hash(PdfObjectSafeHandle handle, out UIntPtr data);
 
+        [DllImport(LibraryName, CallingConvention = LibraryCallingConvention)]
+        public static extern UInt32 Object_IsIndirect(PdfObjectSafeHandle handle, [MarshalAs(UnmanagedType.I1)] out bool data);
+
+        [DllImport(LibraryName, CallingConvention = LibraryCallingConvention)]
+        public static extern UInt32 Object_GetObjectNumber(PdfObjectSafeHandle handle, out UInt64 data);
+
+        [DllImport(LibraryName, CallingConvention = LibraryCallingConvention)]
+        public static extern UInt32 Object_GetGenerationNumber(PdfObjectSafeHandle handle, out UInt16 data);
+
         #endregion
 
         #region ArrayObject

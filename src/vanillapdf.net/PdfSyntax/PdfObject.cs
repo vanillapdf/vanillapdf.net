@@ -31,6 +31,35 @@ namespace vanillapdf.net.PdfSyntax
         }
 
         /// <summary>
+        /// True if the object is an indirect object, which has an entry in the cross-reference table,
+        /// either directly in the file or inside a compressed object stream.
+        /// A direct object, such as a dictionary written inline as a value of another dictionary,
+        /// or an object that has not been added to a file yet, is not indirect.
+        /// </summary>
+        public bool IsIndirect
+        {
+            get { return GetIsIndirect(); }
+        }
+
+        /// <summary>
+        /// The object number of an indirect object.
+        /// Throws <see cref="PdfInvalidOperationException"/> when the object is not indirect (see <see cref="IsIndirect"/>).
+        /// </summary>
+        public UInt64 ObjectNumber
+        {
+            get { return GetObjectNumber(); }
+        }
+
+        /// <summary>
+        /// The generation number of an indirect object.
+        /// Throws <see cref="PdfInvalidOperationException"/> when the object is not indirect (see <see cref="IsIndirect"/>).
+        /// </summary>
+        public UInt16 GenerationNumber
+        {
+            get { return GetGenerationNumber(); }
+        }
+
+        /// <summary>
         /// Get derived type of current object
         /// </summary>
         /// <returns>Type of derived object on success, throws exception on failure</returns>
@@ -55,6 +84,36 @@ namespace vanillapdf.net.PdfSyntax
         private Int64 GetOffset()
         {
             UInt32 result = NativeMethods.Object_GetOffset(ObjectHandle, out var data);
+            if (result != PdfReturnValues.ERROR_SUCCESS) {
+                throw PdfErrors.GetLastErrorException();
+            }
+
+            return data;
+        }
+
+        private bool GetIsIndirect()
+        {
+            UInt32 result = NativeMethods.Object_IsIndirect(ObjectHandle, out bool data);
+            if (result != PdfReturnValues.ERROR_SUCCESS) {
+                throw PdfErrors.GetLastErrorException();
+            }
+
+            return data;
+        }
+
+        private UInt64 GetObjectNumber()
+        {
+            UInt32 result = NativeMethods.Object_GetObjectNumber(ObjectHandle, out UInt64 data);
+            if (result != PdfReturnValues.ERROR_SUCCESS) {
+                throw PdfErrors.GetLastErrorException();
+            }
+
+            return data;
+        }
+
+        private UInt16 GetGenerationNumber()
+        {
+            UInt32 result = NativeMethods.Object_GetGenerationNumber(ObjectHandle, out UInt16 data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
                 throw PdfErrors.GetLastErrorException();
             }
