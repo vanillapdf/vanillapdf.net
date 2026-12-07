@@ -277,6 +277,11 @@ namespace vanillapdf.net.PdfSyntax
         /// <inheritdoc/>
         public void RemoveAt(int index)
         {
+            // Check the IList contract here instead of relying on the native error code for an invalid index
+            if (index < 0 || index >= Count) {
+                throw new ArgumentOutOfRangeException(nameof(index));
+            }
+
             UInt64 indexConverted = MiscUtils.PlatformIntegerConversion(index);
             Remove(indexConverted);
         }

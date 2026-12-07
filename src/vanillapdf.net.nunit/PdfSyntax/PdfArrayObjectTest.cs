@@ -99,6 +99,21 @@ namespace vanillapdf.net.nunit.PdfSyntax
         }
 
         [Test]
+        public void RemoveAt_OutOfRange_Throws()
+        {
+            using var array = PdfArrayObject.Create();
+            using var nameObject = PdfNameObject.Create();
+            array.Append(nameObject);
+
+            Assert.Throws<ArgumentOutOfRangeException>(() => array.RemoveAt(1));
+            Assert.Throws<ArgumentOutOfRangeException>(() => array.RemoveAt(-1));
+            ClassicAssert.AreEqual(1, array.Count);
+
+            array.RemoveAt(0);
+            ClassicAssert.AreEqual(0, array.Count);
+        }
+
+        [Test]
         public void GetValueAs_WithRealObject_ReturnsInteger()
         {
             // PDF spec allows integers and reals to be used interchangeably
