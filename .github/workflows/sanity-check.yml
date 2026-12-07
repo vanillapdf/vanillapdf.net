@@ -7,15 +7,25 @@ on:
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
 
+  # Changes to documentation, the license or tooling configuration alone skip the check.
+  # If this check ever becomes required, skip the jobs instead, or such PRs wait forever.
   push:
     branches:
       - "main"
       - "release/*"
+    paths-ignore:
+      - "**.md"
+      - ".claude/**"
+      - "LICENSE*"
 
   pull_request:
     branches:
       - "main"
       - "release/*"
+    paths-ignore:
+      - "**.md"
+      - ".claude/**"
+      - "LICENSE*"
 
 # Enable only minimum required permissions
 permissions:
