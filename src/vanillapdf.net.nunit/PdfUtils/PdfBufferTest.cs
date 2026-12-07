@@ -1,6 +1,7 @@
 using NUnit.Framework;
 using NUnit.Framework.Legacy;
 using System;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
@@ -334,6 +335,106 @@ namespace vanillapdf.net.nunit.PdfUtils
 
             Assert.Throws<ObjectDisposedException>(() => { var _ = buffer.Data; });
             Assert.Throws<ObjectDisposedException>(() => { var _ = buffer.StringData; });
+        }
+
+        // Each payload has all bytes equal to its value, and a length derived from the value,
+        // so every write changes the size and the native buffer reallocates.
+        private const int PayloadLengthFactor = 37;
+        private const int PayloadMaxValue = 200;
+        private const int ConcurrentIterations = 2000;
+
+        /// <summary>
+        /// Verify that reads running concurrently with writes on the same buffer always see one
+        /// complete payload. The buffer reads native memory after the native call has returned,
+        /// so without the lock a read could copy memory that a concurrent write just reallocated.
+        /// </summary>
+        [Test]
+        public void TestThreadSafetyOnConcurrentReadsAndWrites()
+        {
+            const int writerCount = 2;
+            const int readerCount = 4;
+
+            using var buffer = PdfBuffer.CreateFromData(CreatePayload(1));
+            using var barrier = new Barrier(writerCount + readerCount);
+            var failures = new ConcurrentQueue<string>();
+
+            var threads = new List<Thread>();
+            for (int i = 0; i < writerCount; ++i) {
+                threads.Add(new Thread(() => RunPayloadWriter(buffer, barrier, failures)));
+            }
+
+            for (int i = 0; i < readerCount; ++i) {
+                threads.Add(new Thread(() => RunPayloadReader(buffer, barrier, failures)));
+            }
+
+            threads.ForEach(thread => thread.Start());
+            threads.ForEach(thread => thread.Join());
+
+            CollectionAssert.IsEmpty(failures);
+        }
+
+        private static byte[] CreatePayload(int value)
+        {
+            var payload = new byte[value * PayloadLengthFactor];
+            payload.AsSpan().Fill((byte)value);
+            return payload;
+        }
+
+        private static string CheckPayload(ReadOnlySpan<byte> data, string source)
+        {
+            if (data.Length == 0 || data.Length != data[0] * PayloadLengthFactor) {
+                return $"{source}: length {data.Length} does not match the payload value";
+            }
+
+            foreach (byte value in data) {
+                if (value != data[0]) {
+                    return $"{source}: mixed payload values {data[0]} and {value}";
+                }
+            }
+
+            return null;
+        }
+
+        private static void RunPayloadWriter(PdfBuffer buffer, Barrier barrier, ConcurrentQueue<string> failures)
+        {
+            try {
+                barrier.SignalAndWait();
+                for (int i = 0; i < ConcurrentIterations; ++i) {
+                    buffer.Data = CreatePayload(1 + (i % PayloadMaxValue));
+                }
+            }
+            catch (Exception ex) {
+                failures.Enqueue($"writer: {ex}");
+            }
+        }
+
+        private static void RunPayloadReader(PdfBuffer buffer, Barrier barrier, ConcurrentQueue<string> failures)
+        {
+            try {
+                Span<byte> destination = new byte[PayloadMaxValue * PayloadLengthFactor];
+
+                barrier.SignalAndWait();
+                for (int i = 0; i < ConcurrentIterations; ++i) {
+                    string failure = CheckPayload(buffer.ToArray(), "ToArray")
+                        ?? CheckPayload(destination.Slice(0, buffer.CopyTo(destination)), "CopyTo");
+
+                    if (failure == null && buffer.Length % PayloadLengthFactor != 0) {
+                        failure = $"Length: {buffer.Length} is not a payload length";
+                    }
+
+                    if (failure == null && buffer[0] == 0) {
+                        failure = "indexer: read a zero byte";
+                    }
+
+                    if (failure != null) {
+                        failures.Enqueue(failure);
+                        return;
+                    }
+                }
+            }
+            catch (Exception ex) {
+                failures.Enqueue($"reader: {ex}");
+            }
         }
     }
 }
