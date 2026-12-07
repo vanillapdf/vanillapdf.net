@@ -11,7 +11,7 @@ namespace vanillapdf.net.PdfContents
     /// <summary>
     /// A sequence of content instructions to be rendered on a page
     /// </summary>
-    public class PdfContentInstructionCollection : IDisposable, IEnumerable<PdfContentInstruction>
+    public class PdfContentInstructionCollection : IDisposable, IReadOnlyList<PdfContentInstruction>
     {
         internal PdfContentInstructionCollectionSafeHandle Handle { get; }
 
@@ -123,6 +123,39 @@ namespace vanillapdf.net.PdfContents
         {
             Handle?.Dispose();
         }
+
+        #region IReadOnlyList<PdfContentInstruction>
+
+        /// <summary>
+        /// Number of instructions in the collection.
+        /// </summary>
+        public int Count => GetCount();
+
+        /// <summary>
+        /// Get the instruction at the given index.
+        /// The returned instruction owns its own handle and must be disposed by the caller.
+        /// </summary>
+        /// <param name="index">Zero-based index of the instruction.</param>
+        /// <exception cref="ArgumentOutOfRangeException">The index is negative, or not less than <see cref="Count"/>.</exception>
+        public PdfContentInstruction this[int index] => GetItem(index);
+
+        private int GetCount()
+        {
+            return (int)GetInstructionsSize();
+        }
+
+        private PdfContentInstruction GetItem(int index)
+        {
+            // Check the IReadOnlyList contract here instead of relying on the native error code for an invalid index
+            if (index < 0 || index >= Count) {
+                throw new ArgumentOutOfRangeException(nameof(index));
+            }
+
+            UInt64 indexConverted = MiscUtils.PlatformIntegerConversion(index);
+            return At(indexConverted);
+        }
+
+        #endregion
 
         #region IEnumerable<PdfContentInstruction>
 

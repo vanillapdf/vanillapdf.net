@@ -679,6 +679,53 @@ namespace vanillapdf.net.nunit.PdfSemantics
 
         #endregion
 
+        #region PageAnnotations
+
+        [Test]
+        public void TestPageAnnotationsReadOnlyList()
+        {
+            using var annotations = PdfPageAnnotations.Create();
+            using var rect = PdfRectangle.Create();
+
+            using var text = PdfTextAnnotation.Create(rect);
+            annotations.Append(text);
+            using var highlight = PdfHighlightAnnotation.Create();
+            annotations.Append(highlight);
+
+            ClassicAssert.AreEqual(2, annotations.Count);
+
+            using var first = annotations[0];
+            ClassicAssert.AreEqual(PdfAnnotationType.Text, first.GetAnnotationType());
+            using var second = annotations[1];
+            ClassicAssert.AreEqual(PdfAnnotationType.Highlight, second.GetAnnotationType());
+
+            Assert.Throws<ArgumentOutOfRangeException>(() => _ = annotations[2]);
+            Assert.Throws<ArgumentOutOfRangeException>(() => _ = annotations[-1]);
+        }
+
+        [Test]
+        public void TestPageAnnotationsEnumeration()
+        {
+            using var annotations = PdfPageAnnotations.Create();
+            using var rect = PdfRectangle.Create();
+
+            using var text = PdfTextAnnotation.Create(rect);
+            annotations.Append(text);
+            using var highlight = PdfHighlightAnnotation.Create();
+            annotations.Append(highlight);
+
+            var types = new System.Collections.Generic.List<PdfAnnotationType>();
+            foreach (var annotation in annotations) {
+                using (annotation) {
+                    types.Add(annotation.GetAnnotationType());
+                }
+            }
+
+            CollectionAssert.AreEqual(new[] { PdfAnnotationType.Text, PdfAnnotationType.Highlight }, types);
+        }
+
+        #endregion
+
         #region Annotation Flags Enum
 
         [Test]

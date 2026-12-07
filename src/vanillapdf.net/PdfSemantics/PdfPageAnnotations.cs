@@ -1,4 +1,6 @@
 using System;
+using System.Collections;
+using System.Collections.Generic;
 using vanillapdf.net.Interop;
 using vanillapdf.net.PdfUtils;
 using vanillapdf.net.Utils;
@@ -9,7 +11,7 @@ namespace vanillapdf.net.PdfSemantics
     /// An array of annotation dictionaries that shall contain indirect
     /// references to all \ref PdfAnnotation associated with the page.
     /// </summary>
-    public class PdfPageAnnotations : IDisposable
+    public class PdfPageAnnotations : IDisposable, IReadOnlyList<PdfAnnotation>
     {
         internal PdfPageAnnotationsSafeHandle Handle { get; }
 
@@ -89,5 +91,59 @@ namespace vanillapdf.net.PdfSemantics
         {
             Handle?.Dispose();
         }
+
+        #region IReadOnlyList<PdfAnnotation>
+
+        /// <summary>
+        /// Number of annotations in the collection.
+        /// </summary>
+        public int Count => GetCount();
+
+        /// <summary>
+        /// Get the annotation at the given index.
+        /// The returned annotation owns its own handle and must be disposed by the caller.
+        /// </summary>
+        /// <param name="index">Zero-based index of the annotation.</param>
+        /// <exception cref="ArgumentOutOfRangeException">The index is negative, or not less than <see cref="Count"/>.</exception>
+        public PdfAnnotation this[int index] => GetItem(index);
+
+        private int GetCount()
+        {
+            return (int)GetSize();
+        }
+
+        private PdfAnnotation GetItem(int index)
+        {
+            // Check the IReadOnlyList contract here instead of relying on the native error code for an invalid index
+            if (index < 0 || index >= Count) {
+                throw new ArgumentOutOfRangeException(nameof(index));
+            }
+
+            UInt64 indexConverted = MiscUtils.PlatformIntegerConversion(index);
+            return At(indexConverted);
+        }
+
+        #endregion
+
+        #region IEnumerable<PdfAnnotation>
+
+        /// <summary>
+        /// Enumerate the annotations in the collection.
+        /// Each returned annotation owns its own handle and must be disposed by the caller.
+        /// </summary>
+        public IEnumerator<PdfAnnotation> GetEnumerator()
+        {
+            UInt64 size = GetSize();
+            for (UInt64 i = 0; i < size; ++i) {
+                yield return At(i);
+            }
+        }
+
+        IEnumerator IEnumerable.GetEnumerator()
+        {
+            return GetEnumerator();
+        }
+
+        #endregion
     }
 }
