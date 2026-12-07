@@ -184,6 +184,74 @@ namespace vanillapdf.net.nunit.PdfUtils
         }
 
         [Test]
+        public void TestToArray()
+        {
+            var expected = new byte[] { 0x01, 0x02, 0x03 };
+            using var buffer = PdfBuffer.CreateFromData(expected);
+
+            byte[] copy = buffer.ToArray();
+            ClassicAssert.IsTrue(expected.SequenceEqual(copy));
+
+            // The array is a copy, so changing it does not change the buffer
+            copy[0] = 0xFF;
+            ClassicAssert.AreEqual(0x01, buffer[0]);
+        }
+
+        [Test]
+        public void TestToArrayEmpty()
+        {
+            using var buffer = PdfBuffer.Create();
+
+            ClassicAssert.AreEqual(0, buffer.ToArray().Length);
+        }
+
+        [Test]
+        public void TestIsEmpty()
+        {
+            using var buffer = PdfBuffer.Create();
+            ClassicAssert.IsTrue(buffer.IsEmpty);
+
+            buffer.Data = new byte[] { 0x01 };
+            ClassicAssert.IsFalse(buffer.IsEmpty);
+        }
+
+        [Test]
+        public void TestTryCopyTo()
+        {
+            using var buffer = PdfBuffer.CreateFromData(new byte[] { 0x01, 0x02 });
+
+            var destination = new byte[] { 0xFF, 0xFF, 0xFF };
+            bool copied = buffer.TryCopyTo(destination, out int bytesWritten);
+
+            ClassicAssert.IsTrue(copied);
+            ClassicAssert.AreEqual(2, bytesWritten);
+            ClassicAssert.IsTrue(new byte[] { 0x01, 0x02, 0xFF }.SequenceEqual(destination));
+        }
+
+        [Test]
+        public void TestTryCopyToDestinationTooShort()
+        {
+            using var buffer = PdfBuffer.CreateFromData(new byte[] { 0x01, 0x02, 0x03 });
+
+            var destination = new byte[2];
+            bool copied = buffer.TryCopyTo(destination, out int bytesWritten);
+
+            ClassicAssert.IsFalse(copied);
+            ClassicAssert.AreEqual(0, bytesWritten);
+            ClassicAssert.IsTrue(new byte[2].SequenceEqual(destination));
+        }
+
+        [Test]
+        public void TestTryCopyToAfterDispose()
+        {
+            var buffer = PdfBuffer.CreateFromData(new byte[] { 0x01 });
+            buffer.Dispose();
+
+            var destination = new byte[1];
+            Assert.Throws<ObjectDisposedException>(() => buffer.TryCopyTo(destination, out _));
+        }
+
+        [Test]
         public void TestOffsetAccessOutOfRange()
         {
             using var buffer = PdfBuffer.CreateFromData(new byte[] { 0x01, 0x02 });
