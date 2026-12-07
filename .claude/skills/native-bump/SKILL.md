@@ -59,21 +59,25 @@ Check each of these:
   Bind fixes for limitations that are tracked in issues or branches.
 - **Behaviour changes.** A changed behaviour that a deprecated .NET member documents
   is kept in managed code. Other changes follow native and go into the release notes.
-- **`\trivial` tags.** Compare them with `[SuppressGCTransition]` in the LibraryImport
-  files using the script in this skill:
+- **`\trivial` tags.** Check that every `[SuppressGCTransition]` import in the
+  LibraryImport files names a function that native tags `\trivial`, using the script in
+  this skill. Extract the headers of the exact release tag, so they match the package:
 
   ```bash
-  python .claude/skills/native-bump/compare_trivial.py ../vanillapdf/include src/vanillapdf.net/Interop
+  mkdir -p <scratch folder>
+  git -C ../vanillapdf archive $NEW include | tar -x -C <scratch folder>
+  python .claude/skills/native-bump/check_trivial_marks.py \
+      --native-include <scratch folder>/include --interop src/vanillapdf.net/Interop
   ```
+
+  Exit code 1 lists the marks to remove: suppressing the GC transition for a call that
+  can block or call back is unsafe. Exit code 2 means a path is wrong.
 
   Don't grep for `\trivial` and take the next declaration. That attributes tags to the
   wrong functions. A tag counts only in the declaration's own doc comment. Functions
   documented with `\copydoc` (every `*_Release`, copied from `IUnknown_Release`) are
   not trivial.
 
-  A function that is marked but not trivial must lose its mark: suppressing the GC
-  transition for a call that can block or call back is unsafe. Trivial functions that
-  aren't marked can be marked in a separate PR. Report both lists.
 - **Gated work.** List open branches and PRs waiting for a native fix this release
   ships (`gh pr list`, and `git branch -r` for unpublished branches). They are
   follow-ups, not part of the bump.
