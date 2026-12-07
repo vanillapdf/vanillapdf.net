@@ -7,15 +7,28 @@ on:
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
 
+  # Changes that cannot affect the build or the package (docs, license, Claude Code
+  # rules and skills) skip the check. A change that also touches any other file
+  # still runs it. This works because no status check is required in the rulesets: if
+  # this check ever becomes required, a skipped workflow would leave pull requests waiting
+  # for it, so skip the jobs with a changed-files condition instead.
   push:
     branches:
       - "main"
       - "release/*"
+    paths-ignore:
+      - "**.md"
+      - ".claude/**"
+      - "LICENSE*"
 
   pull_request:
     branches:
       - "main"
       - "release/*"
+    paths-ignore:
+      - "**.md"
+      - ".claude/**"
+      - "LICENSE*"
 
 # Enable only minimum required permissions
 permissions:
