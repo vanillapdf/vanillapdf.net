@@ -266,6 +266,42 @@ namespace vanillapdf.net.Interop
 
         #endregion
 
+        #region ContentOperationBeginText
+
+        [LibraryImport(LibraryName)]
+        public static partial UInt32 ContentOperationBeginText_Create(out PdfContentOperationBeginTextSafeHandle data);
+
+        [LibraryImport(LibraryName)]
+        public static partial UInt32 ContentOperationBeginText_Release(IntPtr handle);
+
+        [LibraryImport(LibraryName)]
+        [SuppressGCTransition]
+        public static partial UInt32 ContentOperationBeginText_ToContentOperation(PdfContentOperationBeginTextSafeHandle handle, out PdfContentOperationSafeHandle data);
+
+        [LibraryImport(LibraryName)]
+        [SuppressGCTransition]
+        public static partial UInt32 ContentOperationBeginText_FromContentOperation(PdfContentOperationSafeHandle handle, out PdfContentOperationBeginTextSafeHandle data);
+
+        #endregion
+
+        #region ContentOperationEndText
+
+        [LibraryImport(LibraryName)]
+        public static partial UInt32 ContentOperationEndText_Create(out PdfContentOperationEndTextSafeHandle data);
+
+        [LibraryImport(LibraryName)]
+        public static partial UInt32 ContentOperationEndText_Release(IntPtr handle);
+
+        [LibraryImport(LibraryName)]
+        [SuppressGCTransition]
+        public static partial UInt32 ContentOperationEndText_ToContentOperation(PdfContentOperationEndTextSafeHandle handle, out PdfContentOperationSafeHandle data);
+
+        [LibraryImport(LibraryName)]
+        [SuppressGCTransition]
+        public static partial UInt32 ContentOperationEndText_FromContentOperation(PdfContentOperationSafeHandle handle, out PdfContentOperationEndTextSafeHandle data);
+
+        #endregion
+
         #region BaseFontRange
 
         [LibraryImport(LibraryName)]
