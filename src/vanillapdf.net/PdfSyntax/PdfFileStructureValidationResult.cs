@@ -57,7 +57,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             UInt32 result = NativeMethods.FileStructureValidationResult_IsValid(Handle, out bool data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException(result);
+                throw PdfErrors.GetErrorException(result);
             }
 
             return data;
@@ -67,7 +67,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             UInt32 result = NativeMethods.FileStructureValidationResult_GetIssueCount(Handle, out UIntPtr data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException(result);
+                throw PdfErrors.GetErrorException(result);
             }
 
             return data.ToUInt64();
@@ -77,7 +77,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             UInt32 result = NativeMethods.FileStructureValidationResult_GetErrorCount(Handle, out UIntPtr data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException(result);
+                throw PdfErrors.GetErrorException(result);
             }
 
             return data.ToUInt64();
@@ -87,7 +87,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             UInt32 result = NativeMethods.FileStructureValidationResult_GetWarningCount(Handle, out UIntPtr data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException(result);
+                throw PdfErrors.GetErrorException(result);
             }
 
             return data.ToUInt64();

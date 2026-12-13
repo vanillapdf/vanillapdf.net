@@ -100,7 +100,7 @@ namespace vanillapdf.net.PdfSemantics
             }
 
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfStringObject(data);
@@ -110,7 +110,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.Annotation_SetContentsString(AnnotationHandle, value.StringHandle);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
         }
 

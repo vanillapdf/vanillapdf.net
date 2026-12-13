@@ -171,7 +171,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.Document_SaveIncremental(Handle, filename);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
         }
 
@@ -185,7 +185,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.Document_SaveIncrementalFile(Handle, destination.Handle);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
         }
 

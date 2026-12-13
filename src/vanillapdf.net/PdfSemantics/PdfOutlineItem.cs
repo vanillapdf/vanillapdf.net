@@ -132,7 +132,7 @@ namespace vanillapdf.net.PdfSemantics
             }
 
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfOutlineItemColor(data);
@@ -146,7 +146,7 @@ namespace vanillapdf.net.PdfSemantics
             }
 
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfOutlineBase(data);
@@ -160,7 +160,7 @@ namespace vanillapdf.net.PdfSemantics
             }
 
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfAction(data);
@@ -174,7 +174,7 @@ namespace vanillapdf.net.PdfSemantics
             }
 
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfOutlineItemFlags(data);

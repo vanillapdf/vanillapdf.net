@@ -46,7 +46,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.FreeTextAnnotation_CreateString(rect.Handle, contents.StringHandle, defaultAppearance.StringHandle, out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
             return new PdfFreeTextAnnotation(data);
         }
@@ -108,7 +108,7 @@ namespace vanillapdf.net.PdfSemantics
             }
 
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfStringObject(data);
@@ -118,7 +118,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.FreeTextAnnotation_SetDefaultAppearanceString(Handle, value.StringHandle);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
         }
 

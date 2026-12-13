@@ -143,7 +143,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             UInt32 result = NativeMethods.Object_IsIndirect(ObjectHandle, out bool data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return data;
@@ -153,7 +153,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             UInt32 result = NativeMethods.Object_GetObjectNumber(ObjectHandle, out UInt64 data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return data;
@@ -163,7 +163,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             UInt32 result = NativeMethods.Object_GetGenerationNumber(ObjectHandle, out UInt16 data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return data;

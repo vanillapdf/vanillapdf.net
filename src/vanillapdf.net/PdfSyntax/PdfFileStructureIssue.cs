@@ -47,7 +47,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             UInt32 result = NativeMethods.FileStructureIssue_GetSeverity(Handle, out PdfFileStructureIssueSeverityType data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException(result);
+                throw PdfErrors.GetErrorException(result);
             }
 
             return EnumUtil<PdfFileStructureIssueSeverityType>.CheckedCast(data);
@@ -57,7 +57,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             UInt32 result = NativeMethods.FileStructureIssue_GetCode(Handle, out PdfFileStructureIssueCodeType data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException(result);
+                throw PdfErrors.GetErrorException(result);
             }
 
             return EnumUtil<PdfFileStructureIssueCodeType>.CheckedCast(data);
@@ -84,7 +84,7 @@ namespace vanillapdf.net.PdfSyntax
             }
 
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException(result);
+                throw PdfErrors.GetErrorException(result);
             }
 
             return data;
@@ -98,7 +98,7 @@ namespace vanillapdf.net.PdfSyntax
             }
 
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException(result);
+                throw PdfErrors.GetErrorException(result);
             }
 
             return data;

@@ -57,7 +57,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.URIAction_GetURIString(Handle, out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfStringObject(data);

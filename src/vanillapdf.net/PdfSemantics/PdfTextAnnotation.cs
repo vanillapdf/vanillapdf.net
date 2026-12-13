@@ -57,7 +57,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.TextAnnotation_CreateWithContentsString(rect.Handle, contents.StringHandle, out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
             return new PdfTextAnnotation(data);
         }

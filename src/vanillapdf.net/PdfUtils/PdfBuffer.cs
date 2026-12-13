@@ -202,7 +202,7 @@ namespace vanillapdf.net.PdfUtils
 
                 UInt32 result = NativeMethods.Buffer_GetData(Handle, out IntPtr data, out UIntPtr size);
                 if (result != PdfReturnValues.ERROR_SUCCESS) {
-                    throw PdfErrors.GetLastErrorException();
+                    throw PdfErrors.GetErrorException(result);
                 }
 
                 int sizeConverted = Convert.ToInt32(size.ToUInt64());
@@ -224,7 +224,7 @@ namespace vanillapdf.net.PdfUtils
 
                 UInt32 result = NativeMethods.Buffer_GetData(Handle, out IntPtr _, out UIntPtr size);
                 if (result != PdfReturnValues.ERROR_SUCCESS) {
-                    throw PdfErrors.GetLastErrorException();
+                    throw PdfErrors.GetErrorException(result);
                 }
 
                 return Convert.ToInt32(size.ToUInt64());
