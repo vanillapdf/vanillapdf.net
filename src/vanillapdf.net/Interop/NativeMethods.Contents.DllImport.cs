@@ -247,6 +247,38 @@ namespace vanillapdf.net.Interop
 
         #endregion
 
+        #region ContentOperationBeginText
+
+        [DllImport(LibraryName, CallingConvention = LibraryCallingConvention)]
+        public static extern UInt32 ContentOperationBeginText_Create(out PdfContentOperationBeginTextSafeHandle data);
+
+        [DllImport(LibraryName, CallingConvention = LibraryCallingConvention)]
+        public static extern UInt32 ContentOperationBeginText_Release(IntPtr handle);
+
+        [DllImport(LibraryName, CallingConvention = LibraryCallingConvention)]
+        public static extern UInt32 ContentOperationBeginText_ToContentOperation(PdfContentOperationBeginTextSafeHandle handle, out PdfContentOperationSafeHandle data);
+
+        [DllImport(LibraryName, CallingConvention = LibraryCallingConvention)]
+        public static extern UInt32 ContentOperationBeginText_FromContentOperation(PdfContentOperationSafeHandle handle, out PdfContentOperationBeginTextSafeHandle data);
+
+        #endregion
+
+        #region ContentOperationEndText
+
+        [DllImport(LibraryName, CallingConvention = LibraryCallingConvention)]
+        public static extern UInt32 ContentOperationEndText_Create(out PdfContentOperationEndTextSafeHandle data);
+
+        [DllImport(LibraryName, CallingConvention = LibraryCallingConvention)]
+        public static extern UInt32 ContentOperationEndText_Release(IntPtr handle);
+
+        [DllImport(LibraryName, CallingConvention = LibraryCallingConvention)]
+        public static extern UInt32 ContentOperationEndText_ToContentOperation(PdfContentOperationEndTextSafeHandle handle, out PdfContentOperationSafeHandle data);
+
+        [DllImport(LibraryName, CallingConvention = LibraryCallingConvention)]
+        public static extern UInt32 ContentOperationEndText_FromContentOperation(PdfContentOperationSafeHandle handle, out PdfContentOperationEndTextSafeHandle data);
+
+        #endregion
+
         #region BaseFontRange
 
         [DllImport(LibraryName, CallingConvention = LibraryCallingConvention)]
