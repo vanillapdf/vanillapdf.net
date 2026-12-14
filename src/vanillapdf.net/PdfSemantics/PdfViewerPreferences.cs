@@ -124,7 +124,7 @@ namespace vanillapdf.net.PdfSemantics
                 return null;
             }
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
             return new PdfBooleanObject(data);
         }
@@ -136,7 +136,7 @@ namespace vanillapdf.net.PdfSemantics
                 return null;
             }
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
             return new PdfBooleanObject(data);
         }
@@ -148,7 +148,7 @@ namespace vanillapdf.net.PdfSemantics
                 return null;
             }
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
             return new PdfBooleanObject(data);
         }
@@ -160,7 +160,7 @@ namespace vanillapdf.net.PdfSemantics
                 return null;
             }
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
             return new PdfBooleanObject(data);
         }
@@ -172,7 +172,7 @@ namespace vanillapdf.net.PdfSemantics
                 return null;
             }
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
             return new PdfBooleanObject(data);
         }
@@ -184,7 +184,7 @@ namespace vanillapdf.net.PdfSemantics
                 return null;
             }
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
             return new PdfBooleanObject(data);
         }
@@ -196,7 +196,7 @@ namespace vanillapdf.net.PdfSemantics
                 return null;
             }
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
             return EnumUtil<PdfNonFullScreenPageMode>.CheckedCast(data);
         }
@@ -208,7 +208,7 @@ namespace vanillapdf.net.PdfSemantics
                 return null;
             }
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
             return EnumUtil<PdfReadingOrder>.CheckedCast(data);
         }
@@ -220,7 +220,7 @@ namespace vanillapdf.net.PdfSemantics
                 return null;
             }
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
             return new PdfNameObject(data);
         }
@@ -232,7 +232,7 @@ namespace vanillapdf.net.PdfSemantics
                 return null;
             }
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
             return new PdfNameObject(data);
         }
@@ -244,7 +244,7 @@ namespace vanillapdf.net.PdfSemantics
                 return null;
             }
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
             return new PdfNameObject(data);
         }
@@ -256,7 +256,7 @@ namespace vanillapdf.net.PdfSemantics
                 return null;
             }
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
             return new PdfNameObject(data);
         }
@@ -268,7 +268,7 @@ namespace vanillapdf.net.PdfSemantics
                 return null;
             }
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
             return EnumUtil<PdfPrintScaling>.CheckedCast(data);
         }
@@ -280,7 +280,7 @@ namespace vanillapdf.net.PdfSemantics
                 return null;
             }
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
             return EnumUtil<PdfDuplex>.CheckedCast(data);
         }
@@ -292,7 +292,7 @@ namespace vanillapdf.net.PdfSemantics
                 return null;
             }
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
             return new PdfBooleanObject(data);
         }
@@ -304,7 +304,7 @@ namespace vanillapdf.net.PdfSemantics
                 return null;
             }
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
             return new PdfIntegerObject(data);
         }

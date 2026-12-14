@@ -35,7 +35,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.XObject_GetXObjectType(XObjectHandle, out PdfXObjectType data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetErrorException(result);
             }
 
             return EnumUtil<PdfXObjectType>.CheckedCast(data);
@@ -45,7 +45,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.XObject_GetBaseObject(XObjectHandle, out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             // Native declares a plain object, but every XObject is backed by a stream

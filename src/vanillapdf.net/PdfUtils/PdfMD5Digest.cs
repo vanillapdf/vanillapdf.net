@@ -29,7 +29,7 @@ namespace vanillapdf.net.PdfUtils
         {
             UInt32 result = NativeMethods.MD5Digest_Create(out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfMD5Digest(data);
@@ -43,7 +43,7 @@ namespace vanillapdf.net.PdfUtils
         {
             UInt32 result = NativeMethods.MD5Digest_Update(Handle, data.Handle);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
         }
 
@@ -55,7 +55,7 @@ namespace vanillapdf.net.PdfUtils
         {
             UInt32 result = NativeMethods.MD5Digest_Final(Handle, out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfBuffer(data);

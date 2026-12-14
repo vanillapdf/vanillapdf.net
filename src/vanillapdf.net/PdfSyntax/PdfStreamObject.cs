@@ -53,7 +53,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             UInt32 result = NativeMethods.StreamObject_Create(out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfStreamObject(data);
@@ -63,7 +63,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             UInt32 result = NativeMethods.StreamObject_GetHeader(Handle, out var value);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfDictionaryObject(value);
@@ -73,7 +73,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             UInt32 result = NativeMethods.StreamObject_SetHeader(Handle, data.Handle);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
         }
 
@@ -81,7 +81,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             UInt32 result = NativeMethods.StreamObject_GetBodyRaw(Handle, out var value);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfBuffer(value);
@@ -91,7 +91,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             UInt32 result = NativeMethods.StreamObject_GetBody(Handle, out var value);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfBuffer(value);
@@ -101,7 +101,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             UInt32 result = NativeMethods.StreamObject_SetBody(Handle, data.Handle);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
         }
 

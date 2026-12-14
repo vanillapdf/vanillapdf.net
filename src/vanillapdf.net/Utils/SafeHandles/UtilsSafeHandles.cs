@@ -27,7 +27,7 @@ namespace vanillapdf.net.Utils
         {
             UInt32 result = NativeMethods.InputOutputStream_ToInputStream(handle, out PdfInputStreamSafeHandle data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetErrorException(result);
             }
             return data;
         }
@@ -36,7 +36,7 @@ namespace vanillapdf.net.Utils
         {
             UInt32 result = NativeMethods.InputOutputStream_FromInputStream(handle, out PdfInputOutputStreamSafeHandle data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetErrorException(result);
             }
             return data;
         }
@@ -45,7 +45,7 @@ namespace vanillapdf.net.Utils
         {
             UInt32 result = NativeMethods.InputOutputStream_ToOutputStream(handle, out PdfOutputStreamSafeHandle data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetErrorException(result);
             }
             return data;
         }
@@ -54,7 +54,7 @@ namespace vanillapdf.net.Utils
         {
             UInt32 result = NativeMethods.InputOutputStream_FromOutputStream(handle, out PdfInputOutputStreamSafeHandle data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetErrorException(result);
             }
             return data;
         }
@@ -73,7 +73,7 @@ namespace vanillapdf.net.Utils
         {
             UInt32 result = NativeMethods.PKCS12Key_ToSigningKey(handle, out PdfSigningKeySafeHandle data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetErrorException(result);
             }
             return data;
         }
@@ -82,7 +82,7 @@ namespace vanillapdf.net.Utils
         {
             UInt32 result = NativeMethods.PKCS12Key_FromSigningKey(handle, out PdfPKCS12KeySafeHandle data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetErrorException(result);
             }
             return data;
         }

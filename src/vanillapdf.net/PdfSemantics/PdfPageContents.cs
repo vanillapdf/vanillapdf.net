@@ -33,7 +33,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.PageContents_CreateFromDocument(document.Handle, out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfPageContents(data);
@@ -49,7 +49,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.PageContents_CreateFromStream(stream.Handle, out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfPageContents(data);
@@ -63,7 +63,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.PageContents_GetInstructionCollection(Handle, out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfContentInstructionCollection(data);
@@ -79,7 +79,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.PageContents_RecalculateStreamData(Handle, out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return data;

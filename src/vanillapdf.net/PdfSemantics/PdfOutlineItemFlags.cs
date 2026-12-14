@@ -37,7 +37,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.OutlineItemFlags_IsItalic(Handle, out bool data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return data;
@@ -47,7 +47,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.OutlineItemFlags_IsBold(Handle, out bool data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return data;

@@ -74,7 +74,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             UInt32 result = NativeMethods.StringObject_GetStringType(StringHandle, out PdfStringType data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetErrorException(result);
             }
 
             return EnumUtil<PdfStringType>.CheckedCast(data);
@@ -84,7 +84,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             UInt32 result = NativeMethods.StringObject_GetValue(StringHandle, out var value);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfBuffer(value);
@@ -94,7 +94,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             UInt32 result = NativeMethods.StringObject_SetValue(StringHandle, value.Handle);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
         }
 

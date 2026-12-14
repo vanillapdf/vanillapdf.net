@@ -55,7 +55,7 @@ namespace vanillapdf.net.PdfUtils
             {
                 UInt32 result = NativeMethods.SignatureVerificationResult_GetStatus(Handle, out SignatureVerificationStatus status);
                 if (result != PdfReturnValues.ERROR_SUCCESS) {
-                    throw PdfErrors.GetLastErrorException();
+                    throw PdfErrors.GetLastErrorException(result);
                 }
                 return status;
             }
@@ -70,7 +70,7 @@ namespace vanillapdf.net.PdfUtils
             {
                 UInt32 result = NativeMethods.SignatureVerificationResult_GetMessage(Handle, out var bufferHandle);
                 if (result != PdfReturnValues.ERROR_SUCCESS) {
-                    throw PdfErrors.GetLastErrorException();
+                    throw PdfErrors.GetLastErrorException(result);
                 }
 
                 // Native versions up to 2.4.0-alpha.1 include the null terminator in the buffer
@@ -89,7 +89,7 @@ namespace vanillapdf.net.PdfUtils
             {
                 UInt32 result = NativeMethods.SignatureVerificationResult_IsSignatureValid(Handle, out var value);
                 if (result != PdfReturnValues.ERROR_SUCCESS) {
-                    throw PdfErrors.GetLastErrorException();
+                    throw PdfErrors.GetLastErrorException(result);
                 }
                 return value;
             }
@@ -104,7 +104,7 @@ namespace vanillapdf.net.PdfUtils
             {
                 UInt32 result = NativeMethods.SignatureVerificationResult_IsDocumentIntact(Handle, out var value);
                 if (result != PdfReturnValues.ERROR_SUCCESS) {
-                    throw PdfErrors.GetLastErrorException();
+                    throw PdfErrors.GetLastErrorException(result);
                 }
                 return value;
             }
@@ -119,7 +119,7 @@ namespace vanillapdf.net.PdfUtils
             {
                 UInt32 result = NativeMethods.SignatureVerificationResult_IsCertificateTrusted(Handle, out var value);
                 if (result != PdfReturnValues.ERROR_SUCCESS) {
-                    throw PdfErrors.GetLastErrorException();
+                    throw PdfErrors.GetLastErrorException(result);
                 }
                 return value;
             }
@@ -132,7 +132,7 @@ namespace vanillapdf.net.PdfUtils
         {
             UInt32 result = NativeMethods.SignatureVerificationResult_GetSignerCertificate(Handle, out var bufferHandle);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfBuffer(bufferHandle);
@@ -147,7 +147,7 @@ namespace vanillapdf.net.PdfUtils
             {
                 UInt32 result = NativeMethods.SignatureVerificationResult_GetCertificateChainCount(Handle, out var count);
                 if (result != PdfReturnValues.ERROR_SUCCESS) {
-                    throw PdfErrors.GetLastErrorException();
+                    throw PdfErrors.GetLastErrorException(result);
                 }
                 return (int)count;
             }
@@ -162,7 +162,7 @@ namespace vanillapdf.net.PdfUtils
         {
             UInt32 result = NativeMethods.SignatureVerificationResult_GetCertificateChainAt(Handle, (UIntPtr)index, out var bufferHandle);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfBuffer(bufferHandle);
@@ -177,7 +177,7 @@ namespace vanillapdf.net.PdfUtils
             {
                 UInt32 result = NativeMethods.SignatureVerificationResult_GetSignerCommonName(Handle, out var bufferHandle);
                 if (result != PdfReturnValues.ERROR_SUCCESS) {
-                    throw PdfErrors.GetLastErrorException();
+                    throw PdfErrors.GetLastErrorException(result);
                 }
 
                 // Native versions up to 2.4.0-alpha.1 include the null terminator in the buffer

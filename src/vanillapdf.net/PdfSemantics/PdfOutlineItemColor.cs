@@ -49,7 +49,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.OutlineItemColor_GetRedValue(Handle, out double data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return data;
@@ -59,7 +59,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.OutlineItemColor_SetRedValue(Handle, value);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
         }
 
@@ -67,7 +67,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.OutlineItemColor_GetGreenValue(Handle, out double data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return data;
@@ -77,7 +77,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.OutlineItemColor_SetGreenValue(Handle, value);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
         }
 
@@ -85,7 +85,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.OutlineItemColor_GetBlueValue(Handle, out double data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return data;
@@ -95,7 +95,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.OutlineItemColor_SetBlueValue(Handle, value);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
         }
 

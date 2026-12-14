@@ -44,7 +44,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.SignatureFlags_Create(out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfSignatureFlags(data);
@@ -54,7 +54,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.SignatureFlags_GetSignaturesExist(Handle, out bool data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return data;
@@ -64,7 +64,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.SignatureFlags_SetSignaturesExist(Handle, value);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
         }
 
@@ -72,7 +72,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.SignatureFlags_GetAppendOnly(Handle, out bool data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return data;
@@ -82,7 +82,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.SignatureFlags_SetAppendOnly(Handle, value);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
         }
 

@@ -17,7 +17,7 @@ namespace vanillapdf.net.PdfUtils
         {
             UInt32 result = NativeMethods.LicenseInfo_SetLicenseFile(filename);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
         }
 
@@ -29,7 +29,7 @@ namespace vanillapdf.net.PdfUtils
         {
             UInt32 result = NativeMethods.LicenseInfo_SetLicenseBuffer(data.Handle);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
         }
 
@@ -41,7 +41,7 @@ namespace vanillapdf.net.PdfUtils
         {
             UInt32 result = NativeMethods.LicenseInfo_IsValid(out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return data;
@@ -56,7 +56,7 @@ namespace vanillapdf.net.PdfUtils
         {
             UInt32 result = NativeMethods.LicenseInfo_IsTemporary(out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return data;

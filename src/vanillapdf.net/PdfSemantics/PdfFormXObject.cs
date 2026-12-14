@@ -69,7 +69,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.FormXObject_CreateFromDocument(document.Handle, out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfFormXObject(data);
@@ -84,7 +84,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.FormXObject_FromBaseXObject(xobject.XObjectHandle, out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetErrorException(result);
             }
 
             return new PdfFormXObject(data);
@@ -98,7 +98,7 @@ namespace vanillapdf.net.PdfSemantics
             }
 
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfRectangle(data);
@@ -112,7 +112,7 @@ namespace vanillapdf.net.PdfSemantics
 
             UInt32 result = NativeMethods.FormXObject_SetBoundingBox(Handle, value.Handle);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
         }
 
@@ -124,7 +124,7 @@ namespace vanillapdf.net.PdfSemantics
             }
 
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfMatrix(data);
@@ -138,7 +138,7 @@ namespace vanillapdf.net.PdfSemantics
 
             UInt32 result = NativeMethods.FormXObject_SetMatrix(Handle, value.Handle);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
         }
 
@@ -150,7 +150,7 @@ namespace vanillapdf.net.PdfSemantics
             }
 
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfResourceDictionary(data);
@@ -164,7 +164,7 @@ namespace vanillapdf.net.PdfSemantics
 
             UInt32 result = NativeMethods.FormXObject_SetResources(Handle, value.Handle);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
         }
 
@@ -176,7 +176,7 @@ namespace vanillapdf.net.PdfSemantics
             }
 
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfTransparencyGroup(data);
@@ -190,7 +190,7 @@ namespace vanillapdf.net.PdfSemantics
 
             UInt32 result = NativeMethods.FormXObject_SetGroup(Handle, value.Handle);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
         }
 
