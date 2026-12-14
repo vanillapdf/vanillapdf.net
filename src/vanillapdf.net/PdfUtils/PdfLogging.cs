@@ -38,7 +38,7 @@ namespace vanillapdf.net.PdfUtils
                 Marshal.GetFunctionPointerForDelegate(onSinkFlushDelegate),
                 GCHandle.ToIntPtr(context.Handle));
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
         }
 
@@ -52,7 +52,7 @@ namespace vanillapdf.net.PdfUtils
         {
             UInt32 result = NativeMethods.Logging_SetRotatingFileLogger(filename, max_file_size, max_files);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
         }
 
@@ -63,7 +63,7 @@ namespace vanillapdf.net.PdfUtils
         {
             UInt32 result = NativeMethods.Logging_Shutdown();
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
         }
 
@@ -71,7 +71,7 @@ namespace vanillapdf.net.PdfUtils
         {
             UInt32 result = NativeMethods.Logging_SetPattern(pattern);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
         }
 
@@ -79,7 +79,7 @@ namespace vanillapdf.net.PdfUtils
         {
             UInt32 result = NativeMethods.Logging_GetSeverity(out var severity);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return EnumUtil<PdfLoggingSeverity>.CheckedCast(severity);
@@ -89,7 +89,7 @@ namespace vanillapdf.net.PdfUtils
         {
             UInt32 result = NativeMethods.Logging_SetSeverity(severity);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
         }
 

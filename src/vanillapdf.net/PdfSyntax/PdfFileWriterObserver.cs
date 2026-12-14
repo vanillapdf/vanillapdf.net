@@ -39,7 +39,7 @@ namespace vanillapdf.net.PdfSyntax
                 GCHandle.ToIntPtr(context.Handle), out var data);
 
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfFileWriterObserver(data);

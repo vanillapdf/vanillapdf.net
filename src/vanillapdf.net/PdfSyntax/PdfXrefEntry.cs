@@ -25,7 +25,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             UInt32 result = NativeMethods.XrefEntry_GetType(BaseEntryHandle, out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return EnumUtil<PdfXrefEntryType>.CheckedCast(data);
@@ -39,7 +39,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             UInt32 result = NativeMethods.XrefEntry_GetObjectNumber(BaseEntryHandle, out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return data;
@@ -53,7 +53,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             UInt32 result = NativeMethods.XrefEntry_GetGenerationNumber(BaseEntryHandle, out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return data;
@@ -67,7 +67,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             UInt32 result = NativeMethods.XrefEntry_InUse(BaseEntryHandle, out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return data;

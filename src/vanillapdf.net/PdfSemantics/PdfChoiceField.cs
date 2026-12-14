@@ -43,7 +43,7 @@ namespace vanillapdf.net.PdfSemantics
             }
 
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfStringObject(data);
@@ -59,7 +59,7 @@ namespace vanillapdf.net.PdfSemantics
 
             UInt32 result = NativeMethods.ChoiceField_SetValue(ChoiceFieldHandle, value.StringHandle);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
         }
 
@@ -71,7 +71,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.ChoiceField_GetOptionCount(ChoiceFieldHandle, out UIntPtr data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return data.ToUInt64();
@@ -86,7 +86,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.ChoiceField_GetOptionAt(ChoiceFieldHandle, new UIntPtr(index), out PdfObjectSafeHandle data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfObject(data);

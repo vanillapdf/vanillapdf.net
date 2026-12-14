@@ -34,7 +34,7 @@ namespace vanillapdf.net.PdfUtils
         {
             UInt32 result = NativeMethods.InputStream_CreateFromFile(filename, out PdfInputStreamSafeHandle data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfInputStream(data);
@@ -49,7 +49,7 @@ namespace vanillapdf.net.PdfUtils
         {
             UInt32 result = NativeMethods.InputStream_CreateFromBuffer(buffer.Handle, out PdfInputStreamSafeHandle data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfInputStream(data);
@@ -64,7 +64,7 @@ namespace vanillapdf.net.PdfUtils
         {
             UInt32 result = NativeMethods.InputStream_ToBuffer(Handle, out PdfBufferSafeHandle data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfBuffer(data);
@@ -74,7 +74,7 @@ namespace vanillapdf.net.PdfUtils
         {
             UInt32 result = NativeMethods.InputStream_GetInputPosition(Handle, out Int64 data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return data;
@@ -84,7 +84,7 @@ namespace vanillapdf.net.PdfUtils
         {
             UInt32 result = NativeMethods.InputStream_SetInputPosition(Handle, data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
         }
 

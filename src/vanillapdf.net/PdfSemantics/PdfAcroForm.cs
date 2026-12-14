@@ -34,7 +34,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.InteractiveForm_CreateFromDocument(document.Handle, out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfAcroForm(data);
@@ -50,7 +50,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.InteractiveForm_CreateFromDictionary(dictionary.Handle, out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfAcroForm(data);
@@ -80,7 +80,7 @@ namespace vanillapdf.net.PdfSemantics
             }
 
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfFieldCollection(data);
@@ -102,7 +102,7 @@ namespace vanillapdf.net.PdfSemantics
             }
 
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfFieldTree(data);
@@ -124,7 +124,7 @@ namespace vanillapdf.net.PdfSemantics
 
             UInt32 result = NativeMethods.InteractiveForm_SetFieldTree(Handle, fieldTree.Handle);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
         }
 
@@ -140,7 +140,7 @@ namespace vanillapdf.net.PdfSemantics
             }
 
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfSignatureFlags(data);
@@ -158,7 +158,7 @@ namespace vanillapdf.net.PdfSemantics
 
             UInt32 result = NativeMethods.InteractiveForm_SetSignatureFlags(Handle, flags.Handle);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
         }
 
@@ -174,7 +174,7 @@ namespace vanillapdf.net.PdfSemantics
             }
 
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfStringObject(data);
@@ -192,7 +192,7 @@ namespace vanillapdf.net.PdfSemantics
 
             UInt32 result = NativeMethods.InteractiveForm_SetDefaultAppearance(Handle, value.StringHandle);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
         }
 
@@ -210,7 +210,7 @@ namespace vanillapdf.net.PdfSemantics
             }
 
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfStringObject(data);
@@ -224,7 +224,7 @@ namespace vanillapdf.net.PdfSemantics
             }
 
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return data;
@@ -234,7 +234,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.InteractiveForm_SetNeedAppearances(Handle, value);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
         }
 
@@ -250,7 +250,7 @@ namespace vanillapdf.net.PdfSemantics
             }
 
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return EnumUtil<PdfQuaddingType>.CheckedCast(data);
@@ -264,7 +264,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.InteractiveForm_SetQuadding(Handle, (Int32)value);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
         }
 
@@ -279,7 +279,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.InteractiveForm_ResolveQuadding(Handle, field.Handle, out PdfQuaddingType data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return EnumUtil<PdfQuaddingType>.CheckedCast(data);

@@ -37,7 +37,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.PageAnnotations_GetSize(Handle, out UIntPtr data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return data.ToUInt64();
@@ -50,7 +50,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.PageAnnotations_Create(out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
             return new PdfPageAnnotations(data);
         }
@@ -65,7 +65,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.PageAnnotations_At(Handle, new UIntPtr(index), out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfAnnotation(data);
@@ -79,7 +79,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.PageAnnotations_Append(Handle, annotation.AnnotationHandle);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
         }
 
@@ -92,7 +92,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.PageAnnotations_Remove(Handle, new UIntPtr(index));
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
         }
 

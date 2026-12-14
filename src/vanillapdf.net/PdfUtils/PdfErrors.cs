@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Diagnostics;
 using System.Text;
 using vanillapdf.net.Interop;
 using vanillapdf.net.Utils;
@@ -75,14 +76,27 @@ namespace vanillapdf.net.PdfUtils
             return Encoding.ASCII.GetString(buffer, 0, actualLength);
         }
 
-        internal static PdfUnmanagedException GetLastErrorException()
+        /// <summary>
+        /// Create an exception for a failed non-trivial native call.
+        /// The exception type always follows the return code; the last error
+        /// of the thread only provides the detailed message.
+        /// </summary>
+        /// <param name="result">Return code of the failed native call</param>
+        internal static PdfUnmanagedException GetLastErrorException(uint result)
         {
-            uint value = GetLastError();
-            string message = GetLastErrorMessage();
+            // Every failing non-trivial native call stores its own code as the last error
+            Debug.Assert(GetLastError() == result, "Native call failed without storing its return code as the last error");
 
-            return PdfUnmanagedException.GetException(value, message);
+            string message = GetLastErrorMessage();
+            return PdfUnmanagedException.GetException(result, message);
         }
 
+        /// <summary>
+        /// Create an exception from the return code alone.
+        /// Use for trivial native calls (marked with SuppressGCTransition),
+        /// which never set the last error of the thread.
+        /// </summary>
+        /// <param name="value">Return code of the failed native call</param>
         internal static PdfUnmanagedException GetErrorException(uint value)
         {
             string message = GetPrintableErrorText(value);

@@ -28,7 +28,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.DestinationNameTree_Create(out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfDestinationNameTree(data);
@@ -43,7 +43,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.DestinationNameTree_Contains(Handle, name.StringHandle, out bool contains);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return contains;
@@ -59,7 +59,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.DestinationNameTree_Find(Handle, name.StringHandle, out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfDestination(data);
@@ -75,7 +75,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.DestinationNameTree_TryFind(Handle, name.StringHandle, out var data, out bool found);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             if (!found) {
@@ -96,7 +96,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.DestinationNameTree_Insert(Handle, name.StringHandle, destination.DestinationHandle);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
         }
 
@@ -109,7 +109,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.DestinationNameTree_Remove(Handle, name.StringHandle, out bool removed);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return removed;
@@ -124,7 +124,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.DestinationNameTree_GetIterator(Handle, out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfDestinationNameTreeIterator(data);

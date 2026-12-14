@@ -32,8 +32,10 @@ paths:
   }
   ```
 
-- On failure, throw `PdfErrors.GetLastErrorException()`. Trivial functions never set
-  the last error, so build their exception from the return code instead.
+- On failure, throw `PdfErrors.GetLastErrorException(result)`. The exception type comes
+  from the return code; the last error only supplies the message. Trivial functions
+  (`[SuppressGCTransition]`) never set the last error, so throw
+  `PdfErrors.GetErrorException(result)` for them.
 - Optional entries: a getter returning an object maps `ERROR_OBJECT_MISSING` to `null`.
   Native scalar getters return `ERROR_OBJECT_MISSING` when the entry is absent, even
   where the header describes a spec default. Bind them as `T? GetX()` + `SetX(T)`

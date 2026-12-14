@@ -25,7 +25,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             UInt32 result = NativeMethods.ObjectAttributeList_Create(out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfObjectAttributeList(data);
@@ -39,7 +39,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             UInt32 result = NativeMethods.ObjectAttributeList_Add(Handle, value.BaseAttributeHandle);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
         }
 
@@ -52,7 +52,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             UInt32 result = NativeMethods.ObjectAttributeList_Contains(Handle, key, out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return data;
@@ -66,7 +66,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             UInt32 result = NativeMethods.ObjectAttributeList_Remove(Handle, key);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
         }
 
@@ -79,7 +79,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             UInt32 result = NativeMethods.ObjectAttributeList_Get(Handle, key, out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfBaseObjectAttribute(data);
@@ -92,7 +92,7 @@ namespace vanillapdf.net.PdfSyntax
         {
             UInt32 result = NativeMethods.ObjectAttributeList_Clear(Handle);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
         }
 

@@ -27,7 +27,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.PageTree_GetPageCount(Handle, out UIntPtr count);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return count.ToUInt64();
@@ -42,7 +42,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.PageTree_GetPage(Handle, new UIntPtr(index), out PdfPageObjectSafeHandle data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfPageObject(data);
@@ -57,7 +57,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.PageTree_InsertPage(Handle, new UIntPtr(index), data.Handle);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
         }
 
@@ -69,7 +69,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.PageTree_AppendPage(Handle, data.Handle);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
         }
 
@@ -81,7 +81,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.PageTree_RemovePage(Handle, new UIntPtr(index));
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
         }
 
@@ -94,7 +94,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.PageTree_FindPageIndex(Handle, pageRef.ObjectHandle, out UIntPtr data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return data.ToUInt64();

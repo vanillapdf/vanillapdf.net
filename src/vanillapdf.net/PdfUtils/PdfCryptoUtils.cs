@@ -27,7 +27,7 @@ namespace vanillapdf.net.PdfUtils
         {
             UInt32 result = NativeMethods.CryptoUtils_Initialize(settings.Handle);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
         }
 
@@ -42,7 +42,7 @@ namespace vanillapdf.net.PdfUtils
         {
             UInt32 result = NativeMethods.CryptoUtils_GetLegacyAlgorithmsAvailable(out bool data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return data;
@@ -60,7 +60,7 @@ namespace vanillapdf.net.PdfUtils
         {
             UInt32 result = NativeMethods.CryptoUtils_Cleanup();
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
         }
     }

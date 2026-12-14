@@ -70,7 +70,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.DocumentEncryptionSettings_Create(out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfDocumentEncryptionSettings(data);
@@ -82,7 +82,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.DocumentEncryptionSettings_GetAlgorithm(Handle, out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetErrorException(result);
             }
 
             return EnumUtil<PdfEncryptionAlgorithmType>.CheckedCast(data);
@@ -92,7 +92,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.DocumentEncryptionSettings_SetAlgorithm(Handle, (Int32)data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetErrorException(result);
             }
         }
 
@@ -100,7 +100,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.DocumentEncryptionSettings_GetKeyLength(Handle, out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetErrorException(result);
             }
 
             return data;
@@ -110,7 +110,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.DocumentEncryptionSettings_SetKeyLength(Handle, data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetErrorException(result);
             }
         }
 
@@ -118,7 +118,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.DocumentEncryptionSettings_GetUserAccessPermissions(Handle, out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetErrorException(result);
             }
 
             return (PdfUserAccessPermissionFlags)data;
@@ -128,7 +128,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.DocumentEncryptionSettings_SetUserAccessPermissions(Handle, (Int32)data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetErrorException(result);
             }
         }
 
@@ -136,7 +136,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.DocumentEncryptionSettings_GetUserPassword(Handle, out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfBuffer(data);
@@ -146,7 +146,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.DocumentEncryptionSettings_SetUserPassword(Handle, data.Handle);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
         }
 
@@ -154,7 +154,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.DocumentEncryptionSettings_GetOwnerPassword(Handle, out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfBuffer(data);
@@ -164,7 +164,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.DocumentEncryptionSettings_SetOwnerPassword(Handle, data.Handle);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
         }
 

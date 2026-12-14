@@ -42,7 +42,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.TransparencyGroup_Create(out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfTransparencyGroup(data);
@@ -60,7 +60,7 @@ namespace vanillapdf.net.PdfSemantics
             }
 
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return data;
@@ -74,7 +74,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.TransparencyGroup_SetIsolated(Handle, value);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
         }
 
@@ -90,7 +90,7 @@ namespace vanillapdf.net.PdfSemantics
             }
 
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return data;
@@ -104,7 +104,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.TransparencyGroup_SetKnockout(Handle, value);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
         }
 
@@ -112,7 +112,7 @@ namespace vanillapdf.net.PdfSemantics
         {
             UInt32 result = NativeMethods.TransparencyGroup_GetBaseObject(Handle, out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfDictionaryObject(data);
