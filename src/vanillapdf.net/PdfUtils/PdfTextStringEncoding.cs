@@ -19,7 +19,9 @@ namespace vanillapdf.net.PdfUtils
         /// <returns>The detected <see cref="PdfTextStringEncodingType"/>.</returns>
         public static PdfTextStringEncodingType Detect(byte[] data)
         {
-            if (data == null) throw new ArgumentNullException(nameof(data));
+            if (data == null) {
+                throw new ArgumentNullException(nameof(data));
+            }
 
             UInt32 result = NativeMethods.TextStringEncoding_Detect(data, new UIntPtr((uint)data.Length), out PdfTextStringEncodingType value);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
@@ -68,7 +70,9 @@ namespace vanillapdf.net.PdfUtils
         /// <returns>The encoded bytes.</returns>
         internal static byte[] Encode(string value)
         {
-            if (value == null) throw new ArgumentNullException(nameof(value));
+            if (value == null) {
+                throw new ArgumentNullException(nameof(value));
+            }
 
             if (TryEncodePdfDocEncoding(value, out byte[] encoded) && !StartsWithByteOrderMark(encoded)) {
                 return encoded;
@@ -84,7 +88,9 @@ namespace vanillapdf.net.PdfUtils
         /// <returns>The decoded text.</returns>
         internal static string Decode(byte[] data)
         {
-            if (data == null) throw new ArgumentNullException(nameof(data));
+            if (data == null) {
+                throw new ArgumentNullException(nameof(data));
+            }
 
             PdfTextStringEncodingType encoding = Detect(data);
             switch (encoding) {
