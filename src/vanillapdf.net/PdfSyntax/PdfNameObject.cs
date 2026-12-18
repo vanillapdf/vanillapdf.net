@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Text;
 using vanillapdf.net.Interop;
 using vanillapdf.net.PdfUtils;
 using vanillapdf.net.Utils;
@@ -10,6 +11,12 @@ namespace vanillapdf.net.PdfSyntax
     /// </summary>
     public class PdfNameObject : PdfObject, IEquatable<PdfNameObject>
     {
+        // PDF 1.7 Annex C: the longest name every PDF 1.x reader must support
+        private const int MaxNameLength = 127;
+
+        // Strict for encoding: an unpaired surrogate in the input is a caller error
+        private static readonly UTF8Encoding StrictUtf8 = new UTF8Encoding(encoderShouldEmitUTF8Identifier: false, throwOnInvalidBytes: true);
+
         internal PdfNameObjectSafeHandle Handle { get; }
 
         internal PdfNameObject(PdfNameObjectSafeHandle handle)
@@ -26,6 +33,20 @@ namespace vanillapdf.net.PdfSyntax
         {
             get { return GetValue(); }
             set { SetValue(value); }
+        }
+
+        /// <summary>
+        /// Value of the name decoded as UTF-8 (PDF spec 7.3.5).
+        /// </summary>
+        /// <remarks>
+        /// Bytes that are not valid UTF-8, such as names written by older producers in a
+        /// single-byte code page, decode to U+FFFD, so the result does not always convert back
+        /// to the same name. To look up an entry, use the <see cref="PdfNameObject"/> read from
+        /// the file, or compare <see cref="Value"/>, which keeps the exact bytes.
+        /// </remarks>
+        public string Utf8Value
+        {
+            get { return GetUtf8Value(); }
         }
 
         /// <summary>
@@ -55,6 +76,11 @@ namespace vanillapdf.net.PdfSyntax
         /// </summary>
         /// <param name="data">Encoded string representation.</param>
         /// <returns>Newly created name object.</returns>
+        /// <remarks>
+        /// The string is marshalled as bytes through the platform ANSI code page (the system code page
+        /// on Windows, UTF-8 on Linux and macOS). For a name with non-ASCII characters use
+        /// <see cref="CreateFromUtf8String"/>.
+        /// </remarks>
         public static PdfNameObject CreateFromEncodedString(string data)
         {
             UInt32 result = NativeMethods.NameObject_CreateFromEncodedString(data, out var handle);
@@ -70,6 +96,11 @@ namespace vanillapdf.net.PdfSyntax
         /// </summary>
         /// <param name="data">Decoded string representation.</param>
         /// <returns>Newly created name object.</returns>
+        /// <remarks>
+        /// The string is marshalled as bytes through the platform ANSI code page (the system code page
+        /// on Windows, UTF-8 on Linux and macOS). For a name with non-ASCII characters use
+        /// <see cref="CreateFromUtf8String"/>.
+        /// </remarks>
         public static PdfNameObject CreateFromDecodedString(string data)
         {
             UInt32 result = NativeMethods.NameObject_CreateFromDecodedString(data, out var handle);
@@ -78,6 +109,63 @@ namespace vanillapdf.net.PdfSyntax
             }
 
             return new PdfNameObject(handle);
+        }
+
+        /// <summary>
+        /// Create a <see cref="PdfNameObject"/> whose value is the UTF-8 encoding of the text (PDF spec 7.3.5).
+        /// </summary>
+        /// <remarks>
+        /// UTF-8 names are valid in every PDF version. Bytes outside the regular ASCII
+        /// characters are written as <c>#xx</c> escapes when the file is saved.
+        /// Read the text back with <see cref="Utf8Value"/>.
+        /// </remarks>
+        /// <param name="value">Name without the leading solidus, for example <c>Fönt</c>.</param>
+        /// <returns>Newly created name object.</returns>
+        /// <exception cref="ArgumentNullException"><paramref name="value"/> is null.</exception>
+        /// <exception cref="ArgumentException">
+        /// <paramref name="value"/> contains U+0000 or an unpaired surrogate, or its UTF-8 encoding
+        /// is longer than 127 bytes, the name length every PDF 1.x reader must support (PDF 1.7 Annex C).
+        /// </exception>
+        public static PdfNameObject CreateFromUtf8String(string value)
+        {
+            byte[] encoded = EncodeUtf8Name(value);
+
+            using (var buffer = PdfBuffer.CreateFromData(encoded)) {
+                var name = Create();
+                name.Value = buffer;
+                return name;
+            }
+        }
+
+        private static byte[] EncodeUtf8Name(string value)
+        {
+            if (value == null) {
+                throw new ArgumentNullException(nameof(value));
+            }
+
+            if (value.IndexOf('\0') >= 0) {
+                throw new ArgumentException("A name cannot contain U+0000.", nameof(value));
+            }
+
+            byte[] encoded;
+            try {
+                encoded = StrictUtf8.GetBytes(value);
+            } catch (EncoderFallbackException ex) {
+                throw new ArgumentException("The name contains an unpaired surrogate.", nameof(value), ex);
+            }
+
+            if (encoded.Length > MaxNameLength) {
+                throw new ArgumentException($"The UTF-8 encoding of the name is {encoded.Length} bytes; the limit is {MaxNameLength}.", nameof(value));
+            }
+
+            return encoded;
+        }
+
+        private string GetUtf8Value()
+        {
+            using (var value = GetValue()) {
+                return Encoding.UTF8.GetString(value.Data);
+            }
         }
 
         private PdfBuffer GetValue()
@@ -111,6 +199,10 @@ namespace vanillapdf.net.PdfSyntax
         /// <summary>
         /// Implicit conversion from <see cref="string"/> to <see cref="PdfNameObject"/>.
         /// </summary>
+        /// <remarks>
+        /// Uses <see cref="CreateFromDecodedString"/>, so the same ANSI marshalling applies.
+        /// For a name with non-ASCII characters use <see cref="CreateFromUtf8String"/>.
+        /// </remarks>
         public static implicit operator PdfNameObject(string data)
         {
             return CreateFromDecodedString(data);
