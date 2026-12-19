@@ -73,6 +73,8 @@ namespace vanillapdf.net.PdfSyntax
         /// <remarks>
         /// Use for strings that hold human readable text, such as document information
         /// entries, annotation contents or outline titles.
+        /// A language escape sequence (PDF spec 7.9.2.2.1), an ESC-delimited language tag inside
+        /// UTF-16BE or UTF-8 text, is not removed and is returned as part of the text.
         /// </remarks>
         public string TextValue
         {

@@ -114,6 +114,8 @@ namespace vanillapdf.net.PdfSyntax
         /// </remarks>
         /// <param name="value">Human readable text</param>
         /// <returns>New instance of \ref PdfLiteralStringObject on success, throws exception on failure</returns>
+        /// <exception cref="ArgumentNullException"><paramref name="value"/> is null.</exception>
+        /// <exception cref="ArgumentException"><paramref name="value"/> contains an unpaired surrogate.</exception>
         public static PdfLiteralStringObject CreateFromTextString(string value)
         {
             byte[] encoded = PdfTextStringEncoding.Encode(value);

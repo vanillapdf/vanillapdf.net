@@ -134,6 +134,14 @@ namespace vanillapdf.net.nunit.PdfSyntax
             Assert.Throws<ArgumentNullException>(CreateFromNull);
         }
 
+        [Test]
+        public void TestUnpairedSurrogateThrows()
+        {
+            // Built in code: the compiler stores [TestCase] strings as UTF-8 and replaces unpaired surrogates
+            Assert.Throws<ArgumentException>(() => PdfLiteralStringObject.CreateFromTextString("A\uD800"));
+            Assert.Throws<ArgumentException>(() => PdfHexadecimalStringObject.CreateFromTextString("\uDC00B"));
+        }
+
         private static string SaveTitleAndReadBack(string value)
         {
             using var file = PdfFile.Open(SourcePath);

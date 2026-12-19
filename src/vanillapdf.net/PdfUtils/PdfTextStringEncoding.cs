@@ -48,7 +48,8 @@ namespace vanillapdf.net.PdfUtils
 
         #region Text string conversion
 
-        private const UInt32 ReplacementCharacter = 0xFFFD;
+        // U+FFFD REPLACEMENT CHARACTER, which native returns for undefined PDFDocEncoding codes
+        private static readonly char ReplacementCharacter = Convert.ToChar(0xFFFD);
 
         private static readonly byte[] Utf16BigEndianByteOrderMark = { 0xFE, 0xFF };
         private static readonly byte[] Utf8ByteOrderMark = { 0xEF, 0xBB, 0xBF };
@@ -57,7 +58,7 @@ namespace vanillapdf.net.PdfUtils
         private static readonly UnicodeEncoding StrictUtf16BigEndian = new UnicodeEncoding(bigEndian: true, byteOrderMark: false, throwOnInvalidBytes: true);
 
         // The tables come from native, so the binding and native agree on every byte
-        private static readonly Lazy<UInt32[]> DecodeTable = new Lazy<UInt32[]>(CreateDecodeTable);
+        private static readonly Lazy<char[]> DecodeTable = new Lazy<char[]>(CreateDecodeTable);
         private static readonly Lazy<Dictionary<char, byte>> EncodeTable = new Lazy<Dictionary<char, byte>>(CreateEncodeTable);
 
         /// <summary>
@@ -124,7 +125,13 @@ namespace vanillapdf.net.PdfUtils
         private static byte[] EncodeUtf16BigEndian(string value)
         {
             int byteOrderMarkLength = Utf16BigEndianByteOrderMark.Length;
-            int textLength = StrictUtf16BigEndian.GetByteCount(value);
+
+            int textLength;
+            try {
+                textLength = StrictUtf16BigEndian.GetByteCount(value);
+            } catch (EncoderFallbackException ex) {
+                throw new ArgumentException("The text contains an unpaired surrogate.", nameof(value), ex);
+            }
 
             byte[] encoded = new byte[byteOrderMarkLength + textLength];
             Array.Copy(Utf16BigEndianByteOrderMark, encoded, byteOrderMarkLength);
@@ -135,14 +142,14 @@ namespace vanillapdf.net.PdfUtils
 
         private static string DecodePdfDocEncoding(byte[] data)
         {
-            UInt32[] table = DecodeTable.Value;
+            char[] table = DecodeTable.Value;
 
-            var builder = new StringBuilder(data.Length);
-            foreach (byte value in data) {
-                builder.Append(char.ConvertFromUtf32((int)table[value]));
+            var chars = new char[data.Length];
+            for (int i = 0; i < data.Length; ++i) {
+                chars[i] = table[data[i]];
             }
 
-            return builder.ToString();
+            return new string(chars);
         }
 
         private static string DecodeWithoutByteOrderMark(Encoding encoding, byte[] data, int byteOrderMarkLength)
@@ -170,11 +177,15 @@ namespace vanillapdf.net.PdfUtils
             return true;
         }
 
-        private static UInt32[] CreateDecodeTable()
+        private static char[] CreateDecodeTable()
         {
-            var table = new UInt32[256];
+            var table = new char[256];
             for (int i = 0; i < table.Length; ++i) {
-                table[i] = PDFDocEncodingByteToUnicode((byte)i);
+                byte code = Convert.ToByte(i);
+                UInt32 codepoint = PDFDocEncodingByteToUnicode(code);
+
+                // Every PDFDocEncoding character is in the BMP; Convert throws if native ever returns one outside it
+                table[i] = Convert.ToChar(codepoint);
             }
 
             return table;
@@ -182,20 +193,19 @@ namespace vanillapdf.net.PdfUtils
 
         private static Dictionary<char, byte> CreateEncodeTable()
         {
-            UInt32[] decodeTable = DecodeTable.Value;
+            char[] decodeTable = DecodeTable.Value;
 
             var table = new Dictionary<char, byte>();
             for (int i = 0; i < decodeTable.Length; ++i) {
-                UInt32 codepoint = decodeTable[i];
+                char character = decodeTable[i];
 
-                // Undefined codes come back as U+FFFD, and every PDFDocEncoding character is in the BMP
-                if (codepoint == ReplacementCharacter || codepoint > char.MaxValue) {
+                // Undefined codes come back as U+FFFD
+                if (character == ReplacementCharacter) {
                     continue;
                 }
 
-                char character = (char)codepoint;
                 if (!table.ContainsKey(character)) {
-                    table.Add(character, (byte)i);
+                    table.Add(character, Convert.ToByte(i));
                 }
             }
 
