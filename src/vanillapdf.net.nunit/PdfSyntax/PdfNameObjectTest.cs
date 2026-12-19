@@ -33,28 +33,28 @@ namespace vanillapdf.net.nunit.PdfSyntax
 
         [TestCase("Fönt")]
         [TestCase("字体")]
-        public void TestUtf8NameStoresUtf8Bytes(string text)
+        public void TestCreateFromTextStoresUtf8Bytes(string text)
         {
-            using var name = PdfNameObject.CreateFromUtf8String(text);
+            using var name = PdfNameObject.CreateFromText(text);
             using var value = name.Value;
 
             CollectionAssert.AreEqual(Encoding.UTF8.GetBytes(text), value.Data);
-            ClassicAssert.AreEqual(text, name.Utf8Value);
+            ClassicAssert.AreEqual(text, name.TextValue);
         }
 
         [Test]
-        public void TestUtf8NameIsEscapedInPdfSyntax()
+        public void TestCreateFromTextIsEscapedInPdfSyntax()
         {
             // PDF spec 7.3.5: bytes outside the regular characters are written as #xx.
             // Native writes the name without the leading solidus.
-            using var name = PdfNameObject.CreateFromUtf8String("Fönt");
+            using var name = PdfNameObject.CreateFromText("Fönt");
 
             ClassicAssert.AreEqual("F#C3#B6nt", name.ToString());
         }
 
         [TestCase("Fönt")]
         [TestCase("字体")]
-        public void TestUtf8NameRoundTripsThroughSave(string text)
+        public void TestCreateFromTextRoundTripsThroughSave(string text)
         {
             using var source = PdfFile.Open(SourcePath);
             source.Initialize();
@@ -62,7 +62,7 @@ namespace vanillapdf.net.nunit.PdfSyntax
 
             using (var page = document.GetPage(1))
             using (var pageDictionary = page.BaseObject)
-            using (var key = PdfNameObject.CreateFromUtf8String(text))
+            using (var key = PdfNameObject.CreateFromText(text))
             using (var value = PdfIntegerObject.Create()) {
                 value.IntegerValue = 42;
                 pageDictionary.Insert(key, value);
@@ -74,14 +74,14 @@ namespace vanillapdf.net.nunit.PdfSyntax
             using var reopenedPage = reopenedDocument.GetPage(1);
             using var reopenedDictionary = reopenedPage.BaseObject;
 
-            using var lookupKey = PdfNameObject.CreateFromUtf8String(text);
+            using var lookupKey = PdfNameObject.CreateFromText(text);
             using var found = reopenedDictionary.FindAs<PdfIntegerObject>(lookupKey);
             ClassicAssert.AreEqual(42, found.IntegerValue);
 
             bool keyFound = false;
             foreach (var key in reopenedDictionary.Keys) {
                 using (key) {
-                    keyFound |= key.Utf8Value == text;
+                    keyFound |= key.TextValue == text;
                 }
             }
 
@@ -89,51 +89,51 @@ namespace vanillapdf.net.nunit.PdfSyntax
         }
 
         [Test]
-        public void TestUtf8NameInvalidBytesDecodeAsReplacementCharacter()
+        public void TestTextValueInvalidBytesDecodeAsReplacementCharacter()
         {
             // A name written in Windows-1252 by an older producer: "Fönt" with ö as 0xF6
             using var buffer = PdfBuffer.CreateFromData(new byte[] { 0x46, 0xF6, 0x6E, 0x74 });
             using var name = PdfNameObject.Create();
             name.Value = buffer;
 
-            ClassicAssert.AreEqual("F�nt", name.Utf8Value);
+            ClassicAssert.AreEqual("F�nt", name.TextValue);
         }
 
         [Test]
-        public void TestUtf8NameAtLengthLimit()
+        public void TestCreateFromTextAtLengthLimit()
         {
             // 63 two-byte characters and one ASCII character: 127 bytes
             string text = new string('ö', 63) + "a";
-            using var name = PdfNameObject.CreateFromUtf8String(text);
+            using var name = PdfNameObject.CreateFromText(text);
 
-            ClassicAssert.AreEqual(text, name.Utf8Value);
+            ClassicAssert.AreEqual(text, name.TextValue);
         }
 
         [Test]
-        public void TestUtf8NameOverLengthLimitThrows()
+        public void TestCreateFromTextOverLengthLimitThrows()
         {
             // 64 two-byte characters: 128 bytes
             string text = new string('ö', 64);
 
-            Assert.Throws<ArgumentException>(() => PdfNameObject.CreateFromUtf8String(text));
+            Assert.Throws<ArgumentException>(() => PdfNameObject.CreateFromText(text));
         }
 
         [Test]
-        public void TestUtf8NameWithNulThrows()
+        public void TestCreateFromTextWithNulThrows()
         {
-            Assert.Throws<ArgumentException>(() => PdfNameObject.CreateFromUtf8String("F\0nt"));
+            Assert.Throws<ArgumentException>(() => PdfNameObject.CreateFromText("F\0nt"));
         }
 
         [Test]
-        public void TestUtf8NameWithUnpairedSurrogateThrows()
+        public void TestCreateFromTextWithUnpairedSurrogateThrows()
         {
-            Assert.Throws<ArgumentException>(() => PdfNameObject.CreateFromUtf8String("F\uD800nt"));
+            Assert.Throws<ArgumentException>(() => PdfNameObject.CreateFromText("F\uD800nt"));
         }
 
         [Test]
-        public void TestUtf8NameNullThrows()
+        public void TestCreateFromTextNullThrows()
         {
-            Assert.Throws<ArgumentNullException>(() => PdfNameObject.CreateFromUtf8String(null!));
+            Assert.Throws<ArgumentNullException>(() => PdfNameObject.CreateFromText(null!));
         }
 
         [Test]
