@@ -56,7 +56,7 @@ namespace vanillapdf.net.PdfSyntax
         /// <remarks>
         /// The string is marshalled as bytes through the platform ANSI code page (the system code page
         /// on Windows, UTF-8 on Linux and macOS), which is not a PDF text string encoding.
-        /// For human readable text use <see cref="CreateFromTextString"/>; for exact bytes use <see cref="CreateFromEncodedBuffer"/>.
+        /// For human readable text use <see cref="CreateFromText"/>; for exact bytes use <see cref="CreateFromEncodedBuffer"/>.
         /// </remarks>
         public static PdfLiteralStringObject CreateFromEncodedString(string value)
         {
@@ -91,7 +91,7 @@ namespace vanillapdf.net.PdfSyntax
         /// <remarks>
         /// The string is marshalled as bytes through the platform ANSI code page (the system code page
         /// on Windows, UTF-8 on Linux and macOS), which is not a PDF text string encoding.
-        /// For human readable text use <see cref="CreateFromTextString"/>; for exact bytes use <see cref="CreateFromDecodedBuffer"/>.
+        /// For human readable text use <see cref="CreateFromText"/>; for exact bytes use <see cref="CreateFromDecodedBuffer"/>.
         /// </remarks>
         public static PdfLiteralStringObject CreateFromDecodedString(string value)
         {
@@ -116,10 +116,10 @@ namespace vanillapdf.net.PdfSyntax
         /// <returns>New instance of \ref PdfLiteralStringObject on success, throws exception on failure</returns>
         /// <exception cref="ArgumentNullException"><paramref name="value"/> is null.</exception>
         /// <exception cref="ArgumentException"><paramref name="value"/> contains an unpaired surrogate.</exception>
-        public static PdfLiteralStringObject CreateFromTextString(string value)
+        public static PdfLiteralStringObject CreateFromText(string value)
         {
-            byte[] encoded = PdfTextStringEncoding.Encode(value);
-            using (var buffer = PdfBuffer.CreateFromData(encoded)) {
+            byte[] textBytes = PdfTextStringEncoding.Encode(value);
+            using (var buffer = PdfBuffer.CreateFromData(textBytes)) {
                 return CreateFromDecodedBuffer(buffer);
             }
         }
@@ -129,7 +129,7 @@ namespace vanillapdf.net.PdfSyntax
         /// </summary>
         /// <remarks>
         /// Uses <see cref="CreateFromDecodedString"/>, so the same ANSI marshalling applies.
-        /// For human readable text use <see cref="CreateFromTextString"/>.
+        /// For human readable text use <see cref="CreateFromText"/>.
         /// </remarks>
         public static implicit operator PdfLiteralStringObject(string value)
         {
