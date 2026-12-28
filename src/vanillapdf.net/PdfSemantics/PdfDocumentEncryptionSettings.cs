@@ -36,8 +36,15 @@ namespace vanillapdf.net.PdfSemantics
         }
 
         /// <summary>
-        /// Permissions for user, when opening the document with user password
+        /// Permissions for user, when opening the document with user password.
+        /// Each flag that is set grants its action, and an action without its flag is denied.
         /// </summary>
+        /// <remarks>
+        /// The default is <see cref="PdfUserAccessPermissionFlags.None"/>, which denies every action.
+        /// To keep the document without restrictions, combine all the flags.
+        /// The owner password always grants full access. When the owner password is empty, the user password
+        /// is also the owner password, so the permissions do not restrict anyone.
+        /// </remarks>
         public PdfUserAccessPermissionFlags UserAccessPermissions
         {
             get { return GetUserAccessPermissions(); }

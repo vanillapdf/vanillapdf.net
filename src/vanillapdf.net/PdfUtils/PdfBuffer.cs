@@ -154,6 +154,26 @@ namespace vanillapdf.net.PdfUtils
             }
         }
 
+        /// <summary>
+        /// Create a new instance of \ref PdfBuffer with the data decoded from base64 text
+        /// </summary>
+        /// <param name="base64">Base64 text in the standard alphabet with padding (RFC 4648, section 4). Spaces, tabs and line breaks are skipped.</param>
+        /// <returns>New instance of \ref PdfBuffer on success, throws exception on failure</returns>
+        /// <exception cref="PdfParameterValueException">The text is not valid base64.</exception>
+        public static PdfBuffer CreateFromBase64(PdfBuffer base64)
+        {
+            if (base64 == null) {
+                throw new ArgumentNullException(nameof(base64));
+            }
+
+            UInt32 result = NativeMethods.Buffer_FromBase64(base64.Handle, out PdfBufferSafeHandle handle);
+            if (result != PdfReturnValues.ERROR_SUCCESS) {
+                throw PdfErrors.GetLastErrorException(result);
+            }
+
+            return new PdfBuffer(handle);
+        }
+
         private unsafe byte[] GetData()
         {
             lock (Handle) {
@@ -356,6 +376,20 @@ namespace vanillapdf.net.PdfUtils
             }
 
             return data.ToUInt64();
+        }
+
+        /// <summary>
+        /// Encode the data as base64 text, in the standard alphabet with padding and without line breaks
+        /// </summary>
+        /// <returns>New instance of \ref PdfBuffer with the encoded text on success, throws exception on failure</returns>
+        public PdfBuffer ToBase64()
+        {
+            UInt32 result = NativeMethods.Buffer_ToBase64(Handle, out PdfBufferSafeHandle handle);
+            if (result != PdfReturnValues.ERROR_SUCCESS) {
+                throw PdfErrors.GetLastErrorException(result);
+            }
+
+            return new PdfBuffer(handle);
         }
 
         /// <summary>

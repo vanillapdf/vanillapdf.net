@@ -13,6 +13,46 @@ namespace vanillapdf.net.nunit.PdfUtils
     [TestFixture]
     public class PdfBufferTest
     {
+        [TestCase("", "")]
+        [TestCase("f", "Zg==")]
+        [TestCase("foobar", "Zm9vYmFy")]
+        public void TestBase64RoundTrip(string text, string base64)
+        {
+            using var buffer = PdfBuffer.CreateFromData(System.Text.Encoding.ASCII.GetBytes(text));
+            using var encoded = buffer.ToBase64();
+            ClassicAssert.AreEqual(base64, encoded.StringData);
+
+            using var decoded = PdfBuffer.CreateFromBase64(encoded);
+            ClassicAssert.AreEqual(text, decoded.StringData);
+        }
+
+        [Test]
+        public void TestBase64BinaryDataWithLineBreaks()
+        {
+            var data = new byte[256];
+            for (int i = 0; i < data.Length; ++i) {
+                data[i] = (byte)i;
+            }
+
+            using var buffer = PdfBuffer.CreateFromData(data);
+            using var encoded = buffer.ToBase64();
+            ClassicAssert.AreEqual(Convert.ToBase64String(data), encoded.StringData);
+
+            // Line breaks are never written, but they are skipped when decoding
+            using var wrapped = PdfBuffer.Create();
+            wrapped.StringData = Convert.ToBase64String(data, Base64FormattingOptions.InsertLineBreaks);
+            using var decoded = PdfBuffer.CreateFromBase64(wrapped);
+            CollectionAssert.AreEqual(data, decoded.ToArray());
+        }
+
+        [TestCase("Zg=")]
+        [TestCase("Zm9v!mFy")]
+        public void TestBase64RejectsInvalidText(string base64)
+        {
+            using var buffer = PdfBuffer.CreateFromData(System.Text.Encoding.ASCII.GetBytes(base64));
+            Assert.Throws<PdfParameterValueException>(() => PdfBuffer.CreateFromBase64(buffer));
+        }
+
         [Test]
         public void TestData()
         {

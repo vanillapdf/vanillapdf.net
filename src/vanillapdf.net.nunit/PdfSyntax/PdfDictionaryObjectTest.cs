@@ -3,6 +3,7 @@ using NUnit.Framework.Legacy;
 using System;
 using System.Collections.Generic;
 using vanillapdf.net.PdfSyntax;
+using vanillapdf.net.PdfUtils;
 using vanillapdf.net.Utils;
 
 namespace vanillapdf.net.nunit.PdfSyntax
@@ -140,6 +141,18 @@ namespace vanillapdf.net.nunit.PdfSyntax
             ClassicAssert.IsNotNull(integerFromReal);
             ClassicAssert.AreEqual(612, integerFromReal.IntegerValue);
             integerFromReal.Dispose();
+        }
+
+        [Test]
+        public void DirectStreamIsRejected()
+        {
+            // A stream is always an indirect object, only a reference to it can be stored
+            using var dict = PdfDictionaryObject.Create();
+            using var key = PdfNameObject.CreateFromDecodedString("Stream");
+            using var stream = PdfStreamObject.Create();
+
+            Assert.Throws<PdfParameterValueException>(() => dict.Insert(key, stream));
+            ClassicAssert.IsFalse(dict.Contains(key));
         }
 
         [Test]

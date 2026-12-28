@@ -19,7 +19,7 @@ namespace vanillapdf.net.nunit.PdfUtils
         public void TestSignatureVerificationStatusEnumValues()
         {
             var values = Enum.GetValues(typeof(SignatureVerificationStatus));
-            ClassicAssert.AreEqual(11, values.Length, "SignatureVerificationStatus should have 11 values");
+            ClassicAssert.AreEqual(14, values.Length, "SignatureVerificationStatus should have 14 values");
 
             ClassicAssert.IsTrue(Enum.IsDefined(typeof(SignatureVerificationStatus), SignatureVerificationStatus.Undefined));
             ClassicAssert.IsTrue(Enum.IsDefined(typeof(SignatureVerificationStatus), SignatureVerificationStatus.Valid));
@@ -32,6 +32,11 @@ namespace vanillapdf.net.nunit.PdfUtils
             ClassicAssert.IsTrue(Enum.IsDefined(typeof(SignatureVerificationStatus), SignatureVerificationStatus.WeakAlgorithm));
             ClassicAssert.IsTrue(Enum.IsDefined(typeof(SignatureVerificationStatus), SignatureVerificationStatus.MissingCertificate));
             ClassicAssert.IsTrue(Enum.IsDefined(typeof(SignatureVerificationStatus), SignatureVerificationStatus.Unknown));
+
+            // Appended by native 2.4.0-alpha.3, the numbers are part of the C API
+            ClassicAssert.AreEqual(11, (int)SignatureVerificationStatus.RevocationUnknown);
+            ClassicAssert.AreEqual(12, (int)SignatureVerificationStatus.MalformedSignature);
+            ClassicAssert.AreEqual(13, (int)SignatureVerificationStatus.UnsupportedSignatureFormat);
         }
 
         #endregion
@@ -72,6 +77,8 @@ namespace vanillapdf.net.nunit.PdfUtils
             ClassicAssert.IsFalse(settings.SkipCertificateValidation);
             ClassicAssert.IsFalse(settings.CheckSigningTime);
             ClassicAssert.IsFalse(settings.AllowWeakAlgorithms);
+            ClassicAssert.IsFalse(settings.CheckRevocation);
+            ClassicAssert.IsFalse(settings.AllowPartialChain);
         }
 
         [Test]

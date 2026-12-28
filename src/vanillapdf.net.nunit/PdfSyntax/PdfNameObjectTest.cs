@@ -27,6 +27,17 @@ namespace vanillapdf.net.nunit.PdfSyntax
         }
 
         [Test]
+        public void NulByteIsRejected()
+        {
+            using var name = PdfNameObject.CreateFromDecodedString("Original");
+            using var buffer = PdfBuffer.CreateFromData(new byte[] { 0x41, 0x00, 0x42 });
+
+            Assert.Throws<PdfParameterValueException>(() => name.Value = buffer);
+            ClassicAssert.AreEqual("Original", (string)name);
+            Assert.Throws<PdfParameterValueException>(() => PdfNameObject.CreateFromEncodedString("A#00B"));
+        }
+
+        [Test]
         public void TestStability()
         {
             for (int i = 0; i < OneTimeSetup.STABILITY_REPEAT_COUNT; ++i) {

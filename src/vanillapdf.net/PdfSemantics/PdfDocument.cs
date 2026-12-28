@@ -192,8 +192,16 @@ namespace vanillapdf.net.PdfSemantics
         /// <summary>
         /// Sign current document using specified settings
         /// </summary>
+        /// <remarks>
+        /// A document opened from a file is signed as an incremental update, so the signatures it already
+        /// carries stay valid. A new document, a recovered file (<see cref="PdfFile.Recovered"/>) and
+        /// a document whose encryption was changed are written whole.
+        /// </remarks>
         /// <param name="destination">Destination of the signed file</param>
         /// <param name="settings">Signature settings</param>
+        /// <exception cref="PdfNotSupportedException">
+        /// The document is written whole and already carries a signature, or its certification permits no changes.
+        /// </exception>
         public void Sign(PdfFile destination, PdfDocumentSignatureSettings settings)
         {
             UInt32 result = NativeMethods.Document_Sign(Handle, destination.Handle, settings.Handle);
@@ -209,12 +217,16 @@ namespace vanillapdf.net.PdfSemantics
         /// <remarks>
         /// <see cref="Sign"/> creates an invisible field of its own. This signs into one the caller
         /// has built and attached, see <see cref="PdfSignatureField.CreateFromDocument"/>.
-        /// A document that already carries a signature is refused, and a failed attempt leaves the
-        /// unfinished signature in the field - open the source again to retry.
+        /// The document is written the same way as by <see cref="Sign"/>, so signatures in other fields stay valid.
+        /// A failed attempt leaves the unfinished signature in the field - open the source again to retry.
         /// </remarks>
         /// <param name="destination">Destination of the signed file</param>
         /// <param name="qualifiedName">Fully qualified name of the signature field, as <see cref="PdfField.GetQualifiedName"/> produces it</param>
         /// <param name="settings">Signature settings</param>
+        /// <exception cref="PdfParameterValueException">The field is not a signature field, or it is signed already.</exception>
+        /// <exception cref="PdfNotSupportedException">
+        /// The document is written whole and already carries a signature, or its certification permits no changes.
+        /// </exception>
         public void SignField(PdfFile destination, string qualifiedName, PdfDocumentSignatureSettings settings)
         {
             byte[] name = Encoding.UTF8.GetBytes(qualifiedName);
@@ -246,6 +258,25 @@ namespace vanillapdf.net.PdfSemantics
             if (result != PdfReturnValues.ERROR_SUCCESS) {
                 throw PdfErrors.GetLastErrorException(result);
             }
+        }
+
+        /// <summary>
+        /// Get the user access permissions of the encrypted document. Each flag that is set grants its action.
+        /// </summary>
+        /// <remarks>
+        /// The permissions apply when \ref PdfSyntax.PdfFile.EncryptionAccess is
+        /// <see cref="PdfEncryptionAccessType.User"/>.
+        /// </remarks>
+        /// <returns>Permission flags on success, throws exception on failure</returns>
+        /// <exception cref="PdfInvalidOperationException">The document is not encrypted.</exception>
+        public PdfUserAccessPermissionFlags GetUserAccessPermissions()
+        {
+            UInt32 result = NativeMethods.Document_GetUserAccessPermissions(Handle, out Int32 data);
+            if (result != PdfReturnValues.ERROR_SUCCESS) {
+                throw PdfErrors.GetLastErrorException(result);
+            }
+
+            return (PdfUserAccessPermissionFlags)data;
         }
 
         /// <summary>

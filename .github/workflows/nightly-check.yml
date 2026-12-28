@@ -110,17 +110,6 @@ jobs:
       # Verify the native binary for this RID is actually present after publish
       - name: Verify native binary ships for ${{ matrix.config.rid }}
         shell: bash
-        run: |
-          set -euo pipefail
-          OUTPUT_DIR=$(mktemp -d)
-          dotnet publish src/vanillapdf.net/vanillapdf.net.csproj \
-            -c Release -f netstandard2.0 -r "${{ matrix.config.rid }}" \
-            -o "$OUTPUT_DIR" --no-self-contained --nologo
-          NATIVE_DIR="$OUTPUT_DIR/runtimes/${{ matrix.config.rid }}/native"
-          if [ ! -d "$NATIVE_DIR" ] || [ -z "$(ls -A "$NATIVE_DIR")" ]; then
-            echo "No native binary published for ${{ matrix.config.rid }} (looked in $NATIVE_DIR)" >&2
-            exit 1
-          fi
-          echo "Native binary present for ${{ matrix.config.rid }}:"
-          ls -A "$NATIVE_DIR"
-          rm -rf "$OUTPUT_DIR"
+        env:
+          VANILLAPDF_RID: ${{ matrix.config.rid }}
+        run: ./scripts/test_dotnet_publish.sh

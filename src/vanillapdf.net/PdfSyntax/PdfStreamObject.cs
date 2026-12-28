@@ -29,7 +29,8 @@ namespace vanillapdf.net.PdfSyntax
         }
 
         /// <summary>
-        /// Binary data content of the stream's body
+        /// Decoded data of the stream's body.
+        /// When the file is written, the data is encoded with the filters of the header.
         /// </summary>
         public PdfBuffer Body
         {
@@ -38,11 +39,26 @@ namespace vanillapdf.net.PdfSyntax
         }
 
         /// <summary>
-        /// Binary data content of the stream's body in the raw compressed format
+        /// Data of the stream's body as stored in the file: encoded with the filters of the header,
+        /// and encrypted when the file is encrypted.
         /// </summary>
         public PdfBuffer BodyRaw
         {
             get { return GetBodyRaw(); }
+        }
+
+        /// <summary>
+        /// Data of the stream's body encoded with the filters of the header, but never encrypted.
+        /// For example the JPEG data of an image with DCTDecode.
+        /// </summary>
+        /// <remarks>
+        /// The assigned data is written as it is. The Filter and DecodeParms entries of the header
+        /// must describe it, which is not checked.
+        /// </remarks>
+        public PdfBuffer BodyEncoded
+        {
+            get { return GetBodyEncoded(); }
+            set { SetBodyEncoded(value); }
         }
 
         /// <summary>
@@ -100,6 +116,28 @@ namespace vanillapdf.net.PdfSyntax
         private void SetBody(PdfBuffer data)
         {
             UInt32 result = NativeMethods.StreamObject_SetBody(Handle, data.Handle);
+            if (result != PdfReturnValues.ERROR_SUCCESS) {
+                throw PdfErrors.GetLastErrorException(result);
+            }
+        }
+
+        private PdfBuffer GetBodyEncoded()
+        {
+            UInt32 result = NativeMethods.StreamObject_GetBodyEncoded(Handle, out var value);
+            if (result != PdfReturnValues.ERROR_SUCCESS) {
+                throw PdfErrors.GetLastErrorException(result);
+            }
+
+            return new PdfBuffer(value);
+        }
+
+        private void SetBodyEncoded(PdfBuffer data)
+        {
+            if (data == null) {
+                throw new ArgumentNullException(nameof(data));
+            }
+
+            UInt32 result = NativeMethods.StreamObject_SetBodyEncoded(Handle, data.Handle);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
                 throw PdfErrors.GetLastErrorException(result);
             }
