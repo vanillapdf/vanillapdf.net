@@ -29,7 +29,7 @@ namespace vanillapdf.net.PdfContents
         {
             UInt32 result = NativeMethods.ContentOperationBeginText_Create(out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException();
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return new PdfContentOperationBeginText(data);
@@ -46,7 +46,6 @@ namespace vanillapdf.net.PdfContents
         }
 
         /// <inheritdoc/>
-
         public override void Dispose()
         {
             base.Dispose();
