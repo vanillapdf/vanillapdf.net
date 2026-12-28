@@ -639,10 +639,10 @@ namespace vanillapdf.net.nunit.PdfUtils
             return certificate.CopyWithPrivateKey(key);
         }
 
-        // Reuses the key of the signer, only the validity period differs
+        // The key has to be a new one, macOS can't attach the key of an existing certificate to another one
         private X509Certificate2 CreateSigner(DateTimeOffset notBefore, DateTimeOffset notAfter)
         {
-            using var key = _signer.GetRSAPrivateKey();
+            using var key = RSA.Create(2048);
             var request = new CertificateRequest("CN=Test Signer", key, HashAlgorithmName.SHA256, RSASignaturePadding.Pkcs1);
             AddExtensions(request, false);
             using var certificate = Issue(request, _intermediate, notBefore, notAfter);
