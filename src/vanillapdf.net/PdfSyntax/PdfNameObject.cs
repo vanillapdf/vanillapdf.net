@@ -147,8 +147,7 @@ namespace vanillapdf.net.PdfSyntax
                 throw new ArgumentNullException(nameof(value));
             }
 
-            // A name cannot contain a NUL byte (PDF spec 7.3.5). Native accepts one today,
-            // so check here until native rejects it on every path.
+            // A name cannot contain a NUL byte (PDF spec 7.3.5).
             if (value.IndexOf('\0') >= 0) {
                 throw new ArgumentException("A name cannot contain U+0000.", nameof(value));
             }
