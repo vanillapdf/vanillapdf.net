@@ -152,8 +152,11 @@ namespace vanillapdf.net.PdfUtils
         }
 
         /// <summary>
-        /// Get number of certificates in the chain
+        /// Get number of certificates embedded in the signature, including the signer's certificate
         /// </summary>
+        /// <remarks>
+        /// This is not the verified path. Certificates found only in the trust store, usually the root, are not included.
+        /// </remarks>
         public int CertificateChainCount
         {
             get
@@ -167,9 +170,9 @@ namespace vanillapdf.net.PdfUtils
         }
 
         /// <summary>
-        /// Get certificate from chain at index (DER-encoded)
+        /// Get certificate embedded in the signature at index (DER-encoded)
         /// </summary>
-        /// <param name="index">Certificate index (0 = signer, 1+ = intermediate/root)</param>
+        /// <param name="index">Certificate index (0 = signer, 1+ = the other embedded certificates)</param>
         /// <returns>DER-encoded certificate</returns>
         public PdfBuffer GetCertificateChainAt(int index)
         {

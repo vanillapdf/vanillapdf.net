@@ -175,6 +175,21 @@ namespace vanillapdf.net.nunit.PdfSyntax
         }
 
         [Test]
+        public void DirectStreamIsRejected()
+        {
+            using var array = PdfArrayObject.Create();
+            using var number = PdfIntegerObject.Create();
+            array.Append(number);
+
+            // A stream is always an indirect object, only a reference to it can be stored
+            using var stream = PdfStreamObject.Create();
+            Assert.Throws<PdfParameterValueException>(() => array.Append(stream));
+            Assert.Throws<PdfParameterValueException>(() => array.Insert(0UL, stream));
+            Assert.Throws<PdfParameterValueException>(() => array.SetValue(0UL, stream));
+            ClassicAssert.AreEqual(1, array.GetSize());
+        }
+
+        [Test]
         public void TryGetValueAs_WithIntegerObject_ReturnsReal()
         {
             using var array = PdfArrayObject.Create();

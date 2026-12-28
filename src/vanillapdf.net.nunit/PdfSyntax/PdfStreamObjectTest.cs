@@ -1,8 +1,6 @@
 ﻿using NUnit.Framework;
 using NUnit.Framework.Legacy;
 using System;
-using System.IO;
-using System.IO.Compression;
 using System.Text;
 using vanillapdf.net.PdfSyntax;
 using vanillapdf.net.PdfUtils;
@@ -30,7 +28,7 @@ namespace vanillapdf.net.nunit.PdfSyntax
         public void TestBodyEncoded()
         {
             byte[] content = Encoding.ASCII.GetBytes("q 1 0 0 1 10 20 cm Q");
-            byte[] encoded = Compress(content);
+            byte[] encoded = content.EncodeFlate();
 
             using var stream = PdfStreamObject.Create();
             using var header = stream.Header;
@@ -46,16 +44,6 @@ namespace vanillapdf.net.nunit.PdfSyntax
             CollectionAssert.AreEqual(encoded, readEncoded.ToArray());
             using var readBody = stream.Body;
             CollectionAssert.AreEqual(content, readBody.ToArray());
-        }
-
-        private static byte[] Compress(byte[] data)
-        {
-            using var output = new MemoryStream();
-            using (var compressor = new ZLibStream(output, CompressionLevel.Optimal)) {
-                compressor.Write(data);
-            }
-
-            return output.ToArray();
         }
 
         [Test]

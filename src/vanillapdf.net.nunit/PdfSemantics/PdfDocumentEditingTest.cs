@@ -92,6 +92,82 @@ namespace vanillapdf.net.nunit.PdfSemantics
         }
 
         [Test]
+        public void TestPageBoxesAndResourcesInheritedFromPageTree()
+        {
+            using var file = PdfFile.Open(SourcePath);
+            file.Initialize();
+            using var document = PdfDocument.OpenFile(file);
+            using var page = document.GetPage(1);
+            using var pageDictionary = page.BaseObject;
+            using var parentKey = PdfNameObject.CreateFromDecodedString("Parent");
+            using var parent = pageDictionary.FindAs<PdfDictionaryObject>(parentKey);
+
+            using var mediaBox = CreateBox(300, 400);
+            using var cropBox = CreateBox(200, 250);
+            using var resources = PdfDictionaryObject.Create();
+            using var markerKey = PdfNameObject.CreateFromDecodedString("Marker");
+            using var marker = PdfIntegerObject.Create();
+            resources.Insert(markerKey, marker);
+            MoveToParent(pageDictionary, parent, "MediaBox", mediaBox);
+            MoveToParent(pageDictionary, parent, "CropBox", cropBox);
+            MoveToParent(pageDictionary, parent, "Resources", resources);
+
+            using var inheritedMediaBox = page.MediaBox;
+            ClassicAssert.AreEqual(300, inheritedMediaBox.UpperRightXReal);
+            ClassicAssert.AreEqual(400, inheritedMediaBox.UpperRightYReal);
+            using var inheritedCropBox = page.CropBox;
+            ClassicAssert.AreEqual(200, inheritedCropBox.UpperRightXReal);
+            ClassicAssert.AreEqual(250, inheritedCropBox.UpperRightYReal);
+            using var inheritedResources = page.GetResources();
+            using var inheritedDictionary = inheritedResources.BaseObject;
+            ClassicAssert.IsTrue(inheritedDictionary.Contains(markerKey));
+
+            // The inherited box is a copy, only assigning it stores it on the page
+            inheritedCropBox.UpperRightXReal = 150;
+            using var unchangedCropBox = page.CropBox;
+            ClassicAssert.AreEqual(200, unchangedCropBox.UpperRightXReal);
+
+            page.CropBox = inheritedCropBox;
+            using var ownCropBox = page.CropBox;
+            ClassicAssert.AreEqual(150, ownCropBox.UpperRightXReal);
+        }
+
+        private static void MoveToParent(PdfDictionaryObject page, PdfDictionaryObject parent, string key, PdfObject value)
+        {
+            using var name = PdfNameObject.CreateFromDecodedString(key);
+            page.Remove(name);
+            parent.Insert(name, value, true);
+        }
+
+        private static PdfArrayObject CreateBox(int width, int height)
+        {
+            var box = PdfArrayObject.Create();
+            foreach (int coordinate in new[] { 0, 0, width, height }) {
+                using var number = PdfIntegerObject.Create();
+                number.IntegerValue = coordinate;
+                box.Append(number);
+            }
+
+            return box;
+        }
+
+        [Test]
+        public void TestXrefStreamOffset()
+        {
+            string path = Path.Combine("Resources", "objstm_self_reference.pdf");
+            byte[] data = File.ReadAllBytes(path);
+            using var file = PdfFile.Open(path);
+            file.Initialize();
+            using var chain = file.XrefChain;
+            using var xref = chain.First();
+
+            // The offset of a cross-reference stream is the offset of its object
+            int offset = (int)xref.GetOffset();
+            string text = Encoding.ASCII.GetString(data, offset, 20);
+            Assert.That(text, Does.Match(@"^\d+ \d+ obj"));
+        }
+
+        [Test]
         public void TestPageRotateRejectsNonRightAngle()
         {
             using var file = PdfFile.Open(SourcePath);
@@ -206,14 +282,7 @@ namespace vanillapdf.net.nunit.PdfSemantics
             ClassicAssert.AreEqual("Incremental title", reopenedTitle.Value.StringData);
 
             // Each section has its own offset, and the update lies after the original content
-            using var chain = reopenedFile.XrefChain;
-            var offsets = new List<Int64>();
-            foreach (var xref in chain) {
-                using (xref) {
-                    offsets.Add(xref.GetOffset());
-                }
-            }
-
+            var offsets = GetXrefOffsets(reopenedFile);
             CollectionAssert.AllItemsAreUnique(offsets);
             Int64 newest = offsets.Max();
             Assert.That(newest, Is.GreaterThanOrEqualTo(original.Length));
@@ -222,6 +291,19 @@ namespace vanillapdf.net.nunit.PdfSemantics
             string tail = Encoding.ASCII.GetString(saved, original.Length, saved.Length - original.Length);
             string startXref = tail.Substring(tail.LastIndexOf("startxref") + "startxref".Length).Split((char[])null, StringSplitOptions.RemoveEmptyEntries)[0];
             ClassicAssert.AreEqual(Int64.Parse(startXref), newest);
+        }
+
+        private static List<Int64> GetXrefOffsets(PdfFile file)
+        {
+            var offsets = new List<Int64>();
+            using var chain = file.XrefChain;
+            foreach (var xref in chain) {
+                using (xref) {
+                    offsets.Add(xref.GetOffset());
+                }
+            }
+
+            return offsets;
         }
 
         [Test]
@@ -241,6 +323,10 @@ namespace vanillapdf.net.nunit.PdfSemantics
             ClassicAssert.IsFalse(file.Recovered);
             file.Initialize();
             ClassicAssert.IsTrue(file.Recovered);
+
+            // The rebuilt table does not come from the file. The cross-reference streams found
+            // by the recovery do, so they keep their offsets.
+            CollectionAssert.Contains(GetXrefOffsets(file), -1L);
 
             using var document = PdfDocument.OpenFile(file);
             using var destinationStream = PdfInputOutputStream.CreateFromMemory();

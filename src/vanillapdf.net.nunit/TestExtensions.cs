@@ -1,4 +1,6 @@
 using System;
+using System.IO;
+using System.IO.Compression;
 using vanillapdf.net.PdfSemantics;
 using vanillapdf.net.PdfSyntax;
 using vanillapdf.net.PdfUtils;
@@ -52,6 +54,19 @@ namespace vanillapdf.net.nunit
             using var annotations = page.GetAnnotations() ?? PdfPageAnnotations.Create();
             annotations.Append(annotation);
             page.SetAnnotations(annotations);
+        }
+
+        /// <summary>
+        /// Encode the data for the FlateDecode filter.
+        /// </summary>
+        public static byte[] EncodeFlate(this byte[] data)
+        {
+            using var output = new MemoryStream();
+            using (var compressor = new ZLibStream(output, CompressionLevel.Optimal)) {
+                compressor.Write(data);
+            }
+
+            return output.ToArray();
         }
 
         /// <summary>

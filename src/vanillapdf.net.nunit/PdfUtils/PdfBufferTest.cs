@@ -26,6 +26,25 @@ namespace vanillapdf.net.nunit.PdfUtils
             ClassicAssert.AreEqual(text, decoded.StringData);
         }
 
+        [Test]
+        public void TestBase64BinaryDataWithLineBreaks()
+        {
+            var data = new byte[256];
+            for (int i = 0; i < data.Length; ++i) {
+                data[i] = (byte)i;
+            }
+
+            using var buffer = PdfBuffer.CreateFromData(data);
+            using var encoded = buffer.ToBase64();
+            ClassicAssert.AreEqual(Convert.ToBase64String(data), encoded.StringData);
+
+            // Line breaks are never written, but they are skipped when decoding
+            using var wrapped = PdfBuffer.Create();
+            wrapped.StringData = Convert.ToBase64String(data, Base64FormattingOptions.InsertLineBreaks);
+            using var decoded = PdfBuffer.CreateFromBase64(wrapped);
+            CollectionAssert.AreEqual(data, decoded.ToArray());
+        }
+
         [TestCase("Zg=")]
         [TestCase("Zm9v!mFy")]
         public void TestBase64RejectsInvalidText(string base64)
