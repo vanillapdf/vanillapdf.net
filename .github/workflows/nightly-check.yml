@@ -64,15 +64,22 @@ jobs:
           - { name: "win-x86",     os: windows-2025,   rid: win-x86,   test_args: "-a x86" }
           - { name: "win-arm64",   os: windows-11-arm, rid: win-arm64 }
 
-          # Linux
-          - { name: "linux-x64",   os: ubuntu-24.04,     rid: linux-x64 }
-          - { name: "linux-arm64", os: ubuntu-24.04-arm, rid: linux-arm64 }
+          # Linux - two LTS versions, both architectures
+          - { name: "ubuntu.24-x64",   os: ubuntu-24.04,     rid: linux-x64 }
+          - { name: "ubuntu.24-arm64", os: ubuntu-24.04-arm, rid: linux-arm64 }
+          - { name: "ubuntu.26-x64",   os: ubuntu-26.04,     rid: linux-x64 }
+          - { name: "ubuntu.26-arm64", os: ubuntu-26.04-arm, rid: linux-arm64 }
 
-          # macOS - two majors, both architectures (osx.<version>-<arch>, matching the native repo)
+          # macOS (osx.<version>-<arch>, matching the native repo).
+          # macOS 15 is the oldest version the native library supports.
           - { name: "osx.15-x64",   os: macos-15-intel, rid: osx-x64 }
           - { name: "osx.15-arm64", os: macos-15,       rid: osx-arm64 }
           - { name: "osx.26-x64",   os: macos-26-intel, rid: osx-x64 }
           - { name: "osx.26-arm64", os: macos-26,       rid: osx-arm64 }
+
+          # GitHub names the macOS 27 image after its Xcode (xcode-27), and it
+          # exists for Apple Silicon only: macOS 27 drops Intel Macs.
+          - { name: "osx.27-arm64", os: xcode-27,       rid: osx-arm64 }
 
     steps:
       # Checks-out your repository under $GITHUB_WORKSPACE, so your job can access it
