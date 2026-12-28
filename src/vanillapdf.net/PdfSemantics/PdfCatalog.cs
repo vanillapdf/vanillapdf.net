@@ -155,6 +155,29 @@ namespace vanillapdf.net.PdfSemantics
         }
 
         /// <summary>
+        /// Get the certification signature of the document (the DocMDP entry of the /Perms dictionary).
+        /// </summary>
+        /// <remarks>
+        /// The certification is valid only when the signature verifies. It is not checked that the signature
+        /// is the value of a signature field, compare it with the signature fields before relying on it.
+        /// The permitted changes are returned by <see cref="PdfDigitalSignature.GetCertificationLevel"/>.
+        /// </remarks>
+        /// <returns>The certification signature, or null if the document is not certified.</returns>
+        public PdfDigitalSignature GetCertificationSignature()
+        {
+            UInt32 result = NativeMethods.Catalog_GetCertificationSignature(Handle, out var data);
+            if (result == PdfReturnValues.ERROR_OBJECT_MISSING) {
+                return null;
+            }
+
+            if (result != PdfReturnValues.ERROR_SUCCESS) {
+                throw PdfErrors.GetLastErrorException(result);
+            }
+
+            return new PdfDigitalSignature(data);
+        }
+
+        /// <summary>
         /// Retrieve the document's interactive form (AcroForm).
         /// </summary>
         /// <returns>The <see cref="PdfAcroForm"/> object or <c>null</c> if none exists.</returns>

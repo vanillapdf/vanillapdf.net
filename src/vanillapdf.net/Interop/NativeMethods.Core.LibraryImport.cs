@@ -129,6 +129,12 @@ namespace vanillapdf.net.Interop
         [LibraryImport(LibraryName)]
         public static partial UInt32 Buffer_Hash(PdfBufferSafeHandle handle, out UIntPtr data);
 
+        [LibraryImport(LibraryName)]
+        public static partial UInt32 Buffer_ToBase64(PdfBufferSafeHandle handle, out PdfBufferSafeHandle data);
+
+        [LibraryImport(LibraryName)]
+        public static partial UInt32 Buffer_FromBase64(PdfBufferSafeHandle handle, out PdfBufferSafeHandle data);
+
         #endregion
 
         #region InputStream
@@ -304,6 +310,12 @@ namespace vanillapdf.net.Interop
         [LibraryImport(LibraryName)]
         public static partial UInt32 TrustedCertificateStore_AddCertificateFromDER(TrustedCertificateStoreSafeHandle handle, PdfBufferSafeHandle derData);
 
+        [LibraryImport(LibraryName)]
+        public static partial UInt32 TrustedCertificateStore_AddCrlFromPEM(TrustedCertificateStoreSafeHandle handle, PdfBufferSafeHandle pemData);
+
+        [LibraryImport(LibraryName)]
+        public static partial UInt32 TrustedCertificateStore_AddCrlFromDER(TrustedCertificateStoreSafeHandle handle, PdfBufferSafeHandle derData);
+
         [LibraryImport(LibraryName, StringMarshalling = StringMarshalling.Utf8)]
         public static partial UInt32 TrustedCertificateStore_LoadFromDirectory(TrustedCertificateStoreSafeHandle handle, string directoryPath);
 
@@ -337,6 +349,18 @@ namespace vanillapdf.net.Interop
 
         [LibraryImport(LibraryName)]
         public static partial UInt32 SignatureVerificationSettings_SetAllowWeakAlgorithmsFlag(SignatureVerificationSettingsSafeHandle handle, [MarshalAs(UnmanagedType.U1)] bool value);
+
+        [LibraryImport(LibraryName)]
+        public static partial UInt32 SignatureVerificationSettings_GetCheckRevocationFlag(SignatureVerificationSettingsSafeHandle handle, [MarshalAs(UnmanagedType.U1)] out bool value);
+
+        [LibraryImport(LibraryName)]
+        public static partial UInt32 SignatureVerificationSettings_SetCheckRevocationFlag(SignatureVerificationSettingsSafeHandle handle, [MarshalAs(UnmanagedType.U1)] bool value);
+
+        [LibraryImport(LibraryName)]
+        public static partial UInt32 SignatureVerificationSettings_GetAllowPartialChainFlag(SignatureVerificationSettingsSafeHandle handle, [MarshalAs(UnmanagedType.U1)] out bool value);
+
+        [LibraryImport(LibraryName)]
+        public static partial UInt32 SignatureVerificationSettings_SetAllowPartialChainFlag(SignatureVerificationSettingsSafeHandle handle, [MarshalAs(UnmanagedType.U1)] bool value);
 
         #endregion
 

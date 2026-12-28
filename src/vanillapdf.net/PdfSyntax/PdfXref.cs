@@ -34,14 +34,36 @@ namespace vanillapdf.net.PdfSyntax
         }
 
         /// <summary>
-        /// Get byte offset in the decoded stream from the beginning of the file to the beginning of the xref keyword in the last cross-reference section.
+        /// Get the value of the startxref keyword that follows this section.
         /// </summary>
+        /// <remarks>
+        /// It is known only for sections the library has written or rebuilt. For the sections of a parsed
+        /// file it is -1, use <see cref="GetOffset"/> for their position.
+        /// </remarks>
         /// <returns>Offset of the cross-reference section on success, throws exception on failure</returns>
         public Int64 GetLastXrefOffset()
         {
             UInt32 result = NativeMethods.Xref_GetLastXrefOffset(Handle, out var value);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
                 throw PdfErrors.GetErrorException(result);
+            }
+
+            return value;
+        }
+
+        /// <summary>
+        /// Get the byte offset of this cross-reference section in the file.
+        /// </summary>
+        /// <remarks>
+        /// For a cross-reference table it is the offset of the xref keyword, for a cross-reference stream
+        /// the offset of its object. Each section of an incrementally updated file has its own offset.
+        /// </remarks>
+        /// <returns>Offset of the section, or -1 if the section does not come from the file, throws exception on failure</returns>
+        public Int64 GetOffset()
+        {
+            UInt32 result = NativeMethods.Xref_GetOffset(Handle, out var value);
+            if (result != PdfReturnValues.ERROR_SUCCESS) {
+                throw PdfErrors.GetLastErrorException(result);
             }
 
             return value;

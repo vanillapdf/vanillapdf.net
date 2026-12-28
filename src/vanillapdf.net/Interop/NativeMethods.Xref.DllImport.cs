@@ -20,6 +20,9 @@ namespace vanillapdf.net.Interop
         public static extern UInt32 Xref_GetLastXrefOffset(PdfXrefSafeHandle handle, out Int64 data);
 
         [DllImport(LibraryName, CallingConvention = LibraryCallingConvention)]
+        public static extern UInt32 Xref_GetOffset(PdfXrefSafeHandle handle, out Int64 data);
+
+        [DllImport(LibraryName, CallingConvention = LibraryCallingConvention)]
         public static extern UInt32 Xref_GetIterator(PdfXrefSafeHandle handle, out PdfXrefIteratorSafeHandle data);
 
         #endregion

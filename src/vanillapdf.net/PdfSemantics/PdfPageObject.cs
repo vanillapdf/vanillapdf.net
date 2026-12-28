@@ -22,6 +22,8 @@ namespace vanillapdf.net.PdfSemantics
 
         /// <summary>
         /// The media box defining the visible region of the page.
+        /// When the page has no entry of its own, a copy of the one inherited from the page tree is returned.
+        /// Returns null if absent from the page and the page tree.
         /// </summary>
         public PdfRectangle MediaBox
         {
@@ -31,7 +33,9 @@ namespace vanillapdf.net.PdfSemantics
 
         /// <summary>
         /// The crop box defining the visible region of default user space; the page contents are clipped to it.
-        /// Only the page's own entry is read, an inherited value is not resolved. Returns null if absent.
+        /// When the page has no entry of its own, a copy of the one inherited from the page tree is returned,
+        /// or of the media box when there is none.
+        /// Changing the copy does not change the page, assign it to store it on this page.
         /// </summary>
         public PdfRectangle CropBox
         {
@@ -129,6 +133,10 @@ namespace vanillapdf.net.PdfSemantics
         /// <summary>
         /// A dictionary containing any resources required by the page(see 7.8.3, "Resource Dictionaries").
         /// </summary>
+        /// <remarks>
+        /// When the page has no entry of its own, the one inherited from the page tree is returned.
+        /// An inherited dictionary is shared, changing it affects every page that inherits it.
+        /// </remarks>
         /// <returns>Handle to \ref PdfResourceDictionary object on success, throws exception on failure</returns>
         public PdfResourceDictionary GetResources()
         {
@@ -324,16 +332,12 @@ namespace vanillapdf.net.PdfSemantics
         /// <summary>
         /// Get the number of degrees by which the page shall be rotated clockwise when displayed or printed.
         /// The stored value is returned unmodified, interpreting it is left to the caller.
-        /// Only the page's own entry is read, an inherited value is not resolved.
+        /// When the page has no entry of its own, the value inherited from the page tree is returned.
         /// </summary>
-        /// <returns>The value, or null if the entry is absent, in which case the page is not rotated.</returns>
-        public Int64? GetRotate()
+        /// <returns>The value, or 0 if the entry is absent from the page and the page tree.</returns>
+        public Int64 GetRotate()
         {
             UInt32 result = NativeMethods.PageObject_GetRotate(Handle, out Int64 data);
-            if (result == PdfReturnValues.ERROR_OBJECT_MISSING) {
-                return null;
-            }
-
             if (result != PdfReturnValues.ERROR_SUCCESS) {
                 throw PdfErrors.GetLastErrorException(result);
             }

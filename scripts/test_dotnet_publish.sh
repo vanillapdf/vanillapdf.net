@@ -47,18 +47,24 @@ echo "Publishing $PROJECT for $RID..."
 
 dotnet publish "$PROJECT" -c Release -f netstandard2.0 -r "$RID" -o "$OUTPUT_DIR" --no-self-contained --nologo
 
-NATIVE_DIR="$OUTPUT_DIR/runtimes/$RID/native"
+case "$RID" in
+    win-*) NATIVE_LIBRARY="libvanillapdf.dll";;
+    osx-*) NATIVE_LIBRARY="libvanillapdf.dylib";;
+    *) NATIVE_LIBRARY="libvanillapdf.so";;
+esac
 
-if [ ! -d "$NATIVE_DIR" ]; then
-    echo "Missing native directory $NATIVE_DIR" >&2
+# A publish for a runtime identifier places the matching binary into the output root
+if [ ! -s "$OUTPUT_DIR/$NATIVE_LIBRARY" ]; then
+    echo "Missing native library $OUTPUT_DIR/$NATIVE_LIBRARY" >&2
     exit 1
 fi
 
-if [ -z "$(ls -A "$NATIVE_DIR")" ]; then
-    echo "Native directory $NATIVE_DIR is empty" >&2
+# Binaries of other platforms must not be published along with it
+if [ -d "$OUTPUT_DIR/runtimes" ]; then
+    echo "Unexpected directory $OUTPUT_DIR/runtimes" >&2
     exit 1
 fi
 
-echo "dotnet publish produced native files in $NATIVE_DIR"
+echo "dotnet publish produced the native library $OUTPUT_DIR/$NATIVE_LIBRARY"
 
 rm -rf "$OUTPUT_DIR"

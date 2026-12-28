@@ -2,6 +2,7 @@
 
 using System;
 using System.Runtime.InteropServices;
+using vanillapdf.net.PdfSemantics;
 using vanillapdf.net.Utils;
 
 namespace vanillapdf.net.Interop
@@ -51,6 +52,9 @@ namespace vanillapdf.net.Interop
 
         [LibraryImport(LibraryName)]
         public static partial UInt32 Document_RemoveEncryption(PdfDocumentSafeHandle handle);
+
+        [LibraryImport(LibraryName)]
+        public static partial UInt32 Document_GetUserAccessPermissions(PdfDocumentSafeHandle handle, out Int32 data);
 
         [LibraryImport(LibraryName)]
         public static partial UInt32 Document_GetDocumentInfo(PdfDocumentSafeHandle handle, out PdfDocumentInfoSafeHandle data);
@@ -172,6 +176,9 @@ namespace vanillapdf.net.Interop
 
         [LibraryImport(LibraryName)]
         public static partial UInt32 Catalog_GetOpenAction(PdfCatalogSafeHandle handle, out PdfObjectSafeHandle result);
+
+        [LibraryImport(LibraryName)]
+        public static partial UInt32 Catalog_GetCertificationSignature(PdfCatalogSafeHandle handle, out PdfDigitalSignatureSafeHandle result);
 
         [LibraryImport(LibraryName)]
         public static partial UInt32 Catalog_GetAcroForm(PdfCatalogSafeHandle handle, out PdfInteractiveFormSafeHandle data);
@@ -514,6 +521,9 @@ namespace vanillapdf.net.Interop
 
         [LibraryImport(LibraryName)]
         public static partial UInt32 DigitalSignature_GetSubFilter(PdfDigitalSignatureSafeHandle handle, out PdfNameObjectSafeHandle data);
+
+        [LibraryImport(LibraryName)]
+        public static partial UInt32 DigitalSignature_GetCertificationLevel(PdfDigitalSignatureSafeHandle handle, out PdfCertificationLevelType data);
 
         #endregion
 

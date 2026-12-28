@@ -67,6 +67,21 @@ namespace vanillapdf.net.PdfSyntax
         }
 
         /// <summary>
+        /// Value decoded as a PDF text string (PDF spec 7.9.2.2).
+        /// The encoding is detected by the byte order mark: UTF-16BE, UTF-8 or PDFDocEncoding.
+        /// </summary>
+        /// <remarks>
+        /// Use for strings that hold human readable text, such as document information
+        /// entries, annotation contents or outline titles.
+        /// A language escape sequence (PDF spec 7.9.2.2.1), an ESC-delimited language tag inside
+        /// UTF-16BE or UTF-8 text, is not removed and is returned as part of the text.
+        /// </remarks>
+        public string TextValue
+        {
+            get { return GetTextValue(); }
+        }
+
+        /// <summary>
         /// Get derived type of current object
         /// </summary>
         /// <returns>Type of derived object on success, throws exception on failure</returns>
@@ -88,6 +103,13 @@ namespace vanillapdf.net.PdfSyntax
             }
 
             return new PdfBuffer(value);
+        }
+
+        private string GetTextValue()
+        {
+            using (var value = GetValue()) {
+                return PdfTextStringEncoding.Decode(value.Data);
+            }
         }
 
         private void SetValue(PdfBuffer value)

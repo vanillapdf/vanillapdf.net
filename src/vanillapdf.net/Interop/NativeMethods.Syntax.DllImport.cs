@@ -2,6 +2,7 @@
 
 using System;
 using System.Runtime.InteropServices;
+using vanillapdf.net.PdfSyntax;
 using vanillapdf.net.Utils;
 
 namespace vanillapdf.net.Interop
@@ -62,6 +63,15 @@ namespace vanillapdf.net.Interop
 
         [DllImport(LibraryName, CallingConvention = LibraryCallingConvention)]
         public static extern UInt32 File_AllocateNewEntry(PdfFileSafeHandle handle, out PdfXrefUsedEntrySafeHandle data);
+
+        [DllImport(LibraryName, CallingConvention = LibraryCallingConvention)]
+        public static extern UInt32 File_IsRecovered(PdfFileSafeHandle handle, [MarshalAs(UnmanagedType.I1)] out bool data);
+
+        [DllImport(LibraryName, CallingConvention = LibraryCallingConvention)]
+        public static extern UInt32 File_GetEncryptionAccess(PdfFileSafeHandle handle, out PdfEncryptionAccessType data);
+
+        [DllImport(LibraryName, CallingConvention = LibraryCallingConvention)]
+        public static extern UInt32 File_GetUserAccessPermissions(PdfFileSafeHandle handle, out Int32 data);
 
         [DllImport(LibraryName, CallingConvention = LibraryCallingConvention)]
         public static extern UInt32 File_OpenWithStrategy(
@@ -481,6 +491,12 @@ namespace vanillapdf.net.Interop
 
         [DllImport(LibraryName, CallingConvention = LibraryCallingConvention)]
         public static extern UInt32 StreamObject_SetBody(PdfStreamObjectSafeHandle handle, PdfBufferSafeHandle value);
+
+        [DllImport(LibraryName, CallingConvention = LibraryCallingConvention)]
+        public static extern UInt32 StreamObject_GetBodyEncoded(PdfStreamObjectSafeHandle handle, out PdfBufferSafeHandle value);
+
+        [DllImport(LibraryName, CallingConvention = LibraryCallingConvention)]
+        public static extern UInt32 StreamObject_SetBodyEncoded(PdfStreamObjectSafeHandle handle, PdfBufferSafeHandle value);
 
         #endregion
 

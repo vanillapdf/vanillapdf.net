@@ -43,6 +43,29 @@ namespace vanillapdf.net.PdfSyntax
         }
 
         /// <summary>
+        /// Determines if the cross-reference data could not be read and was rebuilt by scanning the whole file.
+        /// Such a file cannot be saved as an incremental update.
+        /// Returns false before <see cref="Initialize"/>.
+        /// </summary>
+        public bool Recovered
+        {
+            get { return IsRecovered(); }
+        }
+
+        /// <summary>
+        /// The access granted by unlocking the encrypted file.
+        /// </summary>
+        /// <remarks>
+        /// The owner password is checked first, so a password that is both the owner and the user password
+        /// gives <see cref="PdfEncryptionAccessType.Owner"/>. The access is only ever raised: unlocking with
+        /// the user password after the owner password keeps the owner access.
+        /// </remarks>
+        public PdfEncryptionAccessType EncryptionAccess
+        {
+            get { return GetEncryptionAccess(); }
+        }
+
+        /// <summary>
         /// Cross-reference chain contains list of all indirect objects
         /// </summary>
         public PdfXrefChain XrefChain
@@ -182,6 +205,47 @@ namespace vanillapdf.net.PdfSyntax
         private bool IsEncrypted()
         {
             UInt32 result = NativeMethods.File_IsEncrypted(Handle, out bool data);
+            if (result != PdfReturnValues.ERROR_SUCCESS) {
+                throw PdfErrors.GetLastErrorException(result);
+            }
+
+            return data;
+        }
+
+        private bool IsRecovered()
+        {
+            UInt32 result = NativeMethods.File_IsRecovered(Handle, out bool data);
+            if (result != PdfReturnValues.ERROR_SUCCESS) {
+                throw PdfErrors.GetLastErrorException(result);
+            }
+
+            return data;
+        }
+
+        private PdfEncryptionAccessType GetEncryptionAccess()
+        {
+            UInt32 result = NativeMethods.File_GetEncryptionAccess(Handle, out PdfEncryptionAccessType data);
+            if (result != PdfReturnValues.ERROR_SUCCESS) {
+                throw PdfErrors.GetLastErrorException(result);
+            }
+
+            return EnumUtil<PdfEncryptionAccessType>.CheckedCast(data);
+        }
+
+        /// <summary>
+        /// Get the user access permissions of the encrypted file as the bits stored in the file,
+        /// including the reserved ones. The value is usually negative.
+        /// </summary>
+        /// <remarks>
+        /// A set bit grants its action. The permissions apply when <see cref="EncryptionAccess"/> is
+        /// <see cref="PdfEncryptionAccessType.User"/>. For the permissions as flags use
+        /// \ref PdfSemantics.PdfDocument.GetUserAccessPermissions.
+        /// </remarks>
+        /// <returns>Permission bits on success, throws exception on failure</returns>
+        /// <exception cref="PdfInvalidOperationException">The file is not encrypted.</exception>
+        public Int32 GetUserAccessPermissions()
+        {
+            UInt32 result = NativeMethods.File_GetUserAccessPermissions(Handle, out Int32 data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
                 throw PdfErrors.GetLastErrorException(result);
             }
