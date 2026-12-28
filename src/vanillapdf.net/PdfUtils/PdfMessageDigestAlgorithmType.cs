@@ -70,6 +70,21 @@
         /// <summary>
         /// WHIRLPOOL is a cryptographic hash function designed by Vincent Rijmen.
         /// </summary>
-        WHIRLPOOL
+        WHIRLPOOL,
+
+        /// <summary>
+        /// SHA3-256 of the SHA-3 family (FIPS 202), added to PDF signatures by ISO/TS 32001.
+        /// </summary>
+        SHA3_256,
+
+        /// <summary>
+        /// SHA3-384 of the SHA-3 family (FIPS 202), added to PDF signatures by ISO/TS 32001.
+        /// </summary>
+        SHA3_384,
+
+        /// <summary>
+        /// SHA3-512 of the SHA-3 family (FIPS 202), added to PDF signatures by ISO/TS 32001.
+        /// </summary>
+        SHA3_512
     };
 }

@@ -78,7 +78,79 @@ namespace vanillapdf.net.nunit.PdfSemantics
             ClassicAssert.IsFalse(file.SetEncryptionPassword("definitely-wrong-password"));
         }
 
+        [TestCase(PdfEncryptionAlgorithmType.AES, 128)]
+        [TestCase(PdfEncryptionAlgorithmType.AES, 256)]
+        [TestCase(PdfEncryptionAlgorithmType.RC4, 128)]
+        public void EncryptedDocument_GrantsRequestedPermissions(PdfEncryptionAlgorithmType algorithm, int keyLength)
+        {
+            const PdfUserAccessPermissionFlags permissions = PdfUserAccessPermissionFlags.PrintDegraded | PdfUserAccessPermissionFlags.CopyAndExtract;
+
+            using var stream = PdfInputOutputStream.CreateFromMemory();
+            EncryptToStream(SourceDocument, stream, algorithm, keyLength, permissions);
+
+            using var file = stream.OpenInitialized();
+            ClassicAssert.IsTrue(file.SetEncryptionPassword(UserPassword));
+            using var document = PdfDocument.OpenFile(file);
+
+            ClassicAssert.AreEqual(permissions, document.GetUserAccessPermissions());
+
+            // The file returns all the stored bits, a denied action has its bit clear
+            int storedBits = file.GetUserAccessPermissions();
+            ClassicAssert.AreEqual((int)permissions, storedBits & (int)permissions);
+            ClassicAssert.AreEqual(0, storedBits & (int)PdfUserAccessPermissionFlags.ModifyContents);
+        }
+
+        [Test]
+        public void EncryptedDocument_DefaultPermissionsDenyEverything()
+        {
+            using var stream = PdfInputOutputStream.CreateFromMemory();
+            EncryptToStream(SourceDocument, stream, PdfEncryptionAlgorithmType.AES, 256);
+
+            using var file = stream.OpenInitialized();
+            ClassicAssert.IsTrue(file.SetEncryptionPassword(UserPassword));
+            using var document = PdfDocument.OpenFile(file);
+
+            ClassicAssert.AreEqual(PdfUserAccessPermissionFlags.None, document.GetUserAccessPermissions());
+        }
+
+        [Test]
+        public void EncryptionAccess_ReportsWhatUnlockedTheFile()
+        {
+            using var stream = PdfInputOutputStream.CreateFromMemory();
+            EncryptToStream(SourceDocument, stream, PdfEncryptionAlgorithmType.AES, 256);
+
+            using var file = stream.OpenInitialized();
+            ClassicAssert.AreEqual(PdfEncryptionAccessType.None, file.EncryptionAccess);
+
+            ClassicAssert.IsTrue(file.SetEncryptionPassword(UserPassword));
+            ClassicAssert.AreEqual(PdfEncryptionAccessType.User, file.EncryptionAccess);
+
+            ClassicAssert.IsTrue(file.SetEncryptionPassword(OwnerPassword));
+            ClassicAssert.AreEqual(PdfEncryptionAccessType.Owner, file.EncryptionAccess);
+
+            // The access is only raised
+            ClassicAssert.IsTrue(file.SetEncryptionPassword(UserPassword));
+            ClassicAssert.AreEqual(PdfEncryptionAccessType.Owner, file.EncryptionAccess);
+        }
+
+        [Test]
+        public void UnencryptedDocument_HasNoPermissions()
+        {
+            using var file = PdfFile.Open(SourceDocument);
+            file.Initialize();
+            using var document = PdfDocument.OpenFile(file);
+
+            ClassicAssert.AreEqual(PdfEncryptionAccessType.None, file.EncryptionAccess);
+            Assert.Throws<PdfInvalidOperationException>(() => file.GetUserAccessPermissions());
+            Assert.Throws<PdfInvalidOperationException>(() => document.GetUserAccessPermissions());
+        }
+
         private static void EncryptToStream(string source, PdfInputOutputStream destinationStream, PdfEncryptionAlgorithmType algorithm, int keyLength)
+        {
+            EncryptToStream(source, destinationStream, algorithm, keyLength, PdfUserAccessPermissionFlags.None);
+        }
+
+        private static void EncryptToStream(string source, PdfInputOutputStream destinationStream, PdfEncryptionAlgorithmType algorithm, int keyLength, PdfUserAccessPermissionFlags permissions)
         {
             using var file = PdfFile.Open(source);
             file.Initialize();
@@ -95,6 +167,7 @@ namespace vanillapdf.net.nunit.PdfSemantics
             settings.KeyLength = keyLength;
             settings.UserPassword = userPassword;
             settings.OwnerPassword = ownerPassword;
+            settings.UserAccessPermissions = permissions;
 
             document.AddEncryption(settings);
             document.SaveFile(destinationFile);

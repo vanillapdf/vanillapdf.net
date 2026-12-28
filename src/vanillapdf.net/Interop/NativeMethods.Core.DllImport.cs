@@ -125,6 +125,12 @@ namespace vanillapdf.net.Interop
         [DllImport(LibraryName, CallingConvention = LibraryCallingConvention)]
         public static extern UInt32 Buffer_Hash(PdfBufferSafeHandle handle, out UIntPtr data);
 
+        [DllImport(LibraryName, CallingConvention = LibraryCallingConvention)]
+        public static extern UInt32 Buffer_ToBase64(PdfBufferSafeHandle handle, out PdfBufferSafeHandle data);
+
+        [DllImport(LibraryName, CallingConvention = LibraryCallingConvention)]
+        public static extern UInt32 Buffer_FromBase64(PdfBufferSafeHandle handle, out PdfBufferSafeHandle data);
+
         #endregion
 
         #region InputStream
@@ -301,6 +307,12 @@ namespace vanillapdf.net.Interop
         public static extern UInt32 TrustedCertificateStore_AddCertificateFromDER(TrustedCertificateStoreSafeHandle handle, PdfBufferSafeHandle derData);
 
         [DllImport(LibraryName, CallingConvention = LibraryCallingConvention)]
+        public static extern UInt32 TrustedCertificateStore_AddCrlFromPEM(TrustedCertificateStoreSafeHandle handle, PdfBufferSafeHandle pemData);
+
+        [DllImport(LibraryName, CallingConvention = LibraryCallingConvention)]
+        public static extern UInt32 TrustedCertificateStore_AddCrlFromDER(TrustedCertificateStoreSafeHandle handle, PdfBufferSafeHandle derData);
+
+        [DllImport(LibraryName, CallingConvention = LibraryCallingConvention)]
         public static extern UInt32 TrustedCertificateStore_LoadFromDirectory(
             TrustedCertificateStoreSafeHandle handle,
             [MarshalAs(UnmanagedType.CustomMarshaler, MarshalTypeRef = typeof(Utf8StringMarshaler))]
@@ -336,6 +348,18 @@ namespace vanillapdf.net.Interop
 
         [DllImport(LibraryName, CallingConvention = LibraryCallingConvention)]
         public static extern UInt32 SignatureVerificationSettings_SetAllowWeakAlgorithmsFlag(SignatureVerificationSettingsSafeHandle handle, [MarshalAs(UnmanagedType.I1)] bool value);
+
+        [DllImport(LibraryName, CallingConvention = LibraryCallingConvention)]
+        public static extern UInt32 SignatureVerificationSettings_GetCheckRevocationFlag(SignatureVerificationSettingsSafeHandle handle, [MarshalAs(UnmanagedType.I1)] out bool value);
+
+        [DllImport(LibraryName, CallingConvention = LibraryCallingConvention)]
+        public static extern UInt32 SignatureVerificationSettings_SetCheckRevocationFlag(SignatureVerificationSettingsSafeHandle handle, [MarshalAs(UnmanagedType.I1)] bool value);
+
+        [DllImport(LibraryName, CallingConvention = LibraryCallingConvention)]
+        public static extern UInt32 SignatureVerificationSettings_GetAllowPartialChainFlag(SignatureVerificationSettingsSafeHandle handle, [MarshalAs(UnmanagedType.I1)] out bool value);
+
+        [DllImport(LibraryName, CallingConvention = LibraryCallingConvention)]
+        public static extern UInt32 SignatureVerificationSettings_SetAllowPartialChainFlag(SignatureVerificationSettingsSafeHandle handle, [MarshalAs(UnmanagedType.I1)] bool value);
 
         #endregion
 

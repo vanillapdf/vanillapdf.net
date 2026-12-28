@@ -80,6 +80,27 @@ namespace vanillapdf.net.PdfSemantics
         public PdfNameObject SubFilter => GetSubFilter();
 
         /// <summary>
+        /// Get the changes this certification signature permits.
+        /// </summary>
+        /// <remarks>
+        /// It is not checked that the changes made after the certification are permitted by the level.
+        /// </remarks>
+        /// <returns>The certification level, or null if this is not a certification signature.</returns>
+        public PdfCertificationLevelType? GetCertificationLevel()
+        {
+            UInt32 result = NativeMethods.DigitalSignature_GetCertificationLevel(Handle, out PdfCertificationLevelType data);
+            if (result == PdfReturnValues.ERROR_OBJECT_MISSING) {
+                return null;
+            }
+
+            if (result != PdfReturnValues.ERROR_SUCCESS) {
+                throw PdfErrors.GetLastErrorException(result);
+            }
+
+            return EnumUtil<PdfCertificationLevelType>.CheckedCast(data);
+        }
+
+        /// <summary>
         /// Verify this digital signature against the given document and trust store.
         /// </summary>
         /// <param name="document">The open PDF document that contains this signature.</param>

@@ -13,6 +13,27 @@ namespace vanillapdf.net.nunit.PdfUtils
     [TestFixture]
     public class PdfBufferTest
     {
+        [TestCase("", "")]
+        [TestCase("f", "Zg==")]
+        [TestCase("foobar", "Zm9vYmFy")]
+        public void TestBase64RoundTrip(string text, string base64)
+        {
+            using var buffer = PdfBuffer.CreateFromData(System.Text.Encoding.ASCII.GetBytes(text));
+            using var encoded = buffer.ToBase64();
+            ClassicAssert.AreEqual(base64, encoded.StringData);
+
+            using var decoded = PdfBuffer.CreateFromBase64(encoded);
+            ClassicAssert.AreEqual(text, decoded.StringData);
+        }
+
+        [TestCase("Zg=")]
+        [TestCase("Zm9v!mFy")]
+        public void TestBase64RejectsInvalidText(string base64)
+        {
+            using var buffer = PdfBuffer.CreateFromData(System.Text.Encoding.ASCII.GetBytes(base64));
+            Assert.Throws<PdfParameterValueException>(() => PdfBuffer.CreateFromBase64(buffer));
+        }
+
         [Test]
         public void TestData()
         {

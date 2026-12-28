@@ -55,8 +55,51 @@ namespace vanillapdf.net.PdfUtils
         }
 
         /// <summary>
-        /// Load certificates from directory (e.g., /etc/ssl/certs)
+        /// Add certificate revocation lists (CRL) from PEM format
         /// </summary>
+        /// <remarks>
+        /// All the CRLs in the data are added. When one of them is damaged, none is added.
+        /// They are used only with <see cref="SignatureVerificationSettings.CheckRevocation"/>.
+        /// </remarks>
+        /// <param name="pemData">PEM-encoded CRL data</param>
+        public void AddCrlFromPEM(PdfBuffer pemData)
+        {
+            if (pemData == null) {
+                throw new ArgumentNullException(nameof(pemData));
+            }
+
+            UInt32 result = NativeMethods.TrustedCertificateStore_AddCrlFromPEM(Handle, pemData.Handle);
+            if (result != PdfReturnValues.ERROR_SUCCESS) {
+                throw PdfErrors.GetLastErrorException(result);
+            }
+        }
+
+        /// <summary>
+        /// Add a certificate revocation list (CRL) from DER format
+        /// </summary>
+        /// <remarks>
+        /// It is used only with <see cref="SignatureVerificationSettings.CheckRevocation"/>.
+        /// </remarks>
+        /// <param name="derData">DER-encoded CRL data</param>
+        public void AddCrlFromDER(PdfBuffer derData)
+        {
+            if (derData == null) {
+                throw new ArgumentNullException(nameof(derData));
+            }
+
+            UInt32 result = NativeMethods.TrustedCertificateStore_AddCrlFromDER(Handle, derData.Handle);
+            if (result != PdfReturnValues.ERROR_SUCCESS) {
+                throw PdfErrors.GetLastErrorException(result);
+            }
+        }
+
+        /// <summary>
+        /// Load certificates from an OpenSSL hashed certificate directory (e.g., /etc/ssl/certs)
+        /// </summary>
+        /// <remarks>
+        /// Only PEM files named by the subject hash (<c>&lt;hash&gt;.&lt;N&gt;</c>, and <c>&lt;hash&gt;.r&lt;N&gt;</c>
+        /// for CRLs) are found, other files are ignored without an error.
+        /// </remarks>
         /// <param name="directoryPath">Path to directory containing certificates</param>
         public void LoadFromDirectory(string directoryPath)
         {

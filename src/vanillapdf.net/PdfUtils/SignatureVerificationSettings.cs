@@ -103,6 +103,71 @@ namespace vanillapdf.net.PdfUtils
             }
         }
 
+        /// <summary>
+        /// Gets or sets whether to check every certificate of the chain against the CRLs of the trust store.
+        /// The default is false.
+        /// </summary>
+        /// <remarks>
+        /// Nothing is downloaded, and the revocation data embedded in the document is not read. A certificate
+        /// without a usable CRL gives <see cref="SignatureVerificationStatus.RevocationUnknown"/>.
+        /// Has no effect with <see cref="SkipCertificateValidation"/>.
+        /// </remarks>
+        public bool CheckRevocation
+        {
+            get { return GetCheckRevocation(); }
+            set { SetCheckRevocation(value); }
+        }
+
+        /// <summary>
+        /// Gets or sets whether the chain can end at any certificate of the trust store.
+        /// By default it must end at a self-signed root.
+        /// </summary>
+        /// <remarks>
+        /// When enabled, every certificate in the trust store is a trust anchor.
+        /// Add only certificates that are trusted as issuers.
+        /// </remarks>
+        public bool AllowPartialChain
+        {
+            get { return GetAllowPartialChain(); }
+            set { SetAllowPartialChain(value); }
+        }
+
+        private bool GetCheckRevocation()
+        {
+            UInt32 result = NativeMethods.SignatureVerificationSettings_GetCheckRevocationFlag(Handle, out var value);
+            if (result != PdfReturnValues.ERROR_SUCCESS) {
+                throw PdfErrors.GetLastErrorException(result);
+            }
+
+            return value;
+        }
+
+        private void SetCheckRevocation(bool value)
+        {
+            UInt32 result = NativeMethods.SignatureVerificationSettings_SetCheckRevocationFlag(Handle, value);
+            if (result != PdfReturnValues.ERROR_SUCCESS) {
+                throw PdfErrors.GetLastErrorException(result);
+            }
+        }
+
+        private bool GetAllowPartialChain()
+        {
+            UInt32 result = NativeMethods.SignatureVerificationSettings_GetAllowPartialChainFlag(Handle, out var value);
+            if (result != PdfReturnValues.ERROR_SUCCESS) {
+                throw PdfErrors.GetLastErrorException(result);
+            }
+
+            return value;
+        }
+
+        private void SetAllowPartialChain(bool value)
+        {
+            UInt32 result = NativeMethods.SignatureVerificationSettings_SetAllowPartialChainFlag(Handle, value);
+            if (result != PdfReturnValues.ERROR_SUCCESS) {
+                throw PdfErrors.GetLastErrorException(result);
+            }
+        }
+
         /// <inheritdoc/>
         public void Dispose()
         {

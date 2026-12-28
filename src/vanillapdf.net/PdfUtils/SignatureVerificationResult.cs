@@ -14,13 +14,13 @@ namespace vanillapdf.net.PdfUtils
         Undefined = 0,
         /// <summary>Signature is cryptographically valid</summary>
         Valid,
-        /// <summary>Signature verification failed</summary>
+        /// <summary>The signature does not match the signed bytes: the document was changed after signing, or another key made the signature</summary>
         Invalid,
         /// <summary>Certificate has expired</summary>
         CertificateExpired,
         /// <summary>Certificate not yet valid</summary>
         CertificateNotYetValid,
-        /// <summary>Certificate has been revoked</summary>
+        /// <summary>Certificate has been revoked, returned only with <see cref="SignatureVerificationSettings.CheckRevocation"/></summary>
         CertificateRevoked,
         /// <summary>Certificate chain not trusted</summary>
         CertificateUntrusted,
@@ -31,7 +31,16 @@ namespace vanillapdf.net.PdfUtils
         /// <summary>Signature missing certificate</summary>
         MissingCertificate,
         /// <summary>Unable to determine status</summary>
-        Unknown
+        Unknown,
+        /// <summary>
+        /// Revocation of a certificate in the chain is not known: a CRL of its issuer is missing or cannot be used.
+        /// Returned only with <see cref="SignatureVerificationSettings.CheckRevocation"/>
+        /// </summary>
+        RevocationUnknown,
+        /// <summary>Signature value or byte range cannot be read, so it is not known whether the document was changed</summary>
+        MalformedSignature,
+        /// <summary>Signature encoding (/SubFilter) is not supported</summary>
+        UnsupportedSignatureFormat
     }
 
     /// <summary>
@@ -98,6 +107,10 @@ namespace vanillapdf.net.PdfUtils
         /// <summary>
         /// Check if document bytes are intact (ByteRange matches)
         /// </summary>
+        /// <remarks>
+        /// False also when the bytes could not be checked. Only <see cref="SignatureVerificationStatus.Invalid"/>
+        /// means that they do not match the signature.
+        /// </remarks>
         public bool IsDocumentIntact
         {
             get

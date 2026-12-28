@@ -1,8 +1,10 @@
 using NUnit.Framework;
 using NUnit.Framework.Legacy;
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Text;
 using vanillapdf.net.PdfSemantics;
 using vanillapdf.net.PdfSyntax;
 using vanillapdf.net.PdfUtils;
@@ -55,6 +57,38 @@ namespace vanillapdf.net.nunit.PdfSemantics
             using var reopenedGroup = reopenedPage.Group;
             ClassicAssert.AreEqual(true, reopenedGroup.GetIsolated());
             ClassicAssert.IsNull(reopenedGroup.GetKnockout());
+        }
+
+        [Test]
+        public void TestPageAttributesInheritedFromPageTree()
+        {
+            using var file = PdfFile.Open(SourcePath);
+            file.Initialize();
+            using var document = PdfDocument.OpenFile(file);
+            using var page = document.GetPage(1);
+            using var pageDictionary = page.BaseObject;
+
+            using var rotateKey = PdfNameObject.CreateFromDecodedString("Rotate");
+            using var cropBoxKey = PdfNameObject.CreateFromDecodedString("CropBox");
+            pageDictionary.Remove(rotateKey);
+            pageDictionary.Remove(cropBoxKey);
+
+            using var parentKey = PdfNameObject.CreateFromDecodedString("Parent");
+            using var parent = pageDictionary.FindAs<PdfDictionaryObject>(parentKey);
+            parent.Remove(rotateKey);
+            parent.Remove(cropBoxKey);
+
+            // Without any entry the defaults apply
+            ClassicAssert.AreEqual(0, page.GetRotate());
+            using var mediaBox = page.MediaBox;
+            using var defaultCropBox = page.CropBox;
+            ClassicAssert.AreEqual(mediaBox.UpperRightXReal, defaultCropBox.UpperRightXReal);
+            ClassicAssert.AreEqual(mediaBox.UpperRightYReal, defaultCropBox.UpperRightYReal);
+
+            using var rotate = PdfIntegerObject.Create();
+            rotate.IntegerValue = 270;
+            parent.Insert(rotateKey, rotate);
+            ClassicAssert.AreEqual(270, page.GetRotate());
         }
 
         [Test]
@@ -170,6 +204,48 @@ namespace vanillapdf.net.nunit.PdfSemantics
             using var reopenedInfo = reopened.GetDocumentInfo();
             using var reopenedTitle = reopenedInfo.Title;
             ClassicAssert.AreEqual("Incremental title", reopenedTitle.Value.StringData);
+
+            // Each section has its own offset, and the update lies after the original content
+            using var chain = reopenedFile.XrefChain;
+            var offsets = new List<Int64>();
+            foreach (var xref in chain) {
+                using (xref) {
+                    offsets.Add(xref.GetOffset());
+                }
+            }
+
+            CollectionAssert.AllItemsAreUnique(offsets);
+            Int64 newest = offsets.Max();
+            Assert.That(newest, Is.GreaterThanOrEqualTo(original.Length));
+
+            // The startxref at the end of the file points to the newest section
+            string tail = Encoding.ASCII.GetString(saved, original.Length, saved.Length - original.Length);
+            string startXref = tail.Substring(tail.LastIndexOf("startxref") + "startxref".Length).Split((char[])null, StringSplitOptions.RemoveEmptyEntries)[0];
+            ClassicAssert.AreEqual(Int64.Parse(startXref), newest);
+        }
+
+        [Test]
+        public void TestRecoveredFileRejectsIncrementalSave()
+        {
+            // Damage a copy: the final startxref does not point to a cross-reference section
+            byte[] data = File.ReadAllBytes(SourcePath);
+            int offset = data.AsSpan().LastIndexOf("startxref\r\n116\r\n"u8);
+            Assert.That(offset, Is.GreaterThan(0));
+            "999"u8.CopyTo(data.AsSpan(offset + "startxref\r\n".Length));
+
+            using var damaged = PdfBuffer.CreateFromData(data);
+            using var stream = PdfInputOutputStream.CreateFromMemory();
+            stream.WriteBuffer(damaged);
+
+            using var file = PdfFile.OpenStream(stream, "damaged");
+            ClassicAssert.IsFalse(file.Recovered);
+            file.Initialize();
+            ClassicAssert.IsTrue(file.Recovered);
+
+            using var document = PdfDocument.OpenFile(file);
+            using var destinationStream = PdfInputOutputStream.CreateFromMemory();
+            using var destination = PdfFile.CreateStream(destinationStream, "incremental");
+            Assert.Throws<PdfNotSupportedException>(() => document.SaveIncrementalFile(destination));
         }
     }
 }
