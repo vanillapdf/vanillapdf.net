@@ -38,12 +38,27 @@ permissions:
 jobs:
 
   sanity-check:
-    name: Sanity check - ${{ matrix.os }}
-    runs-on: ${{ matrix.os }}
+    name: Sanity check - ${{ matrix.config.name }}
+    runs-on: ${{ matrix.config.os }}
+
+    # Pin the target RID for the publish script. On windows-11-arm the bundled
+    # x64 Git reports uname -m as x86_64, so uname detection would silently test
+    # win-x64 instead of win-arm64. See scripts/test_dotnet_publish.sh.
+    env:
+      VANILLAPDF_RID: ${{ matrix.config.rid }}
 
     strategy:
+      # Keep going, so a job that fails or gets no runner can be re-run on its own
+      fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-26-intel, macos-latest]
+        # The platforms of sanity-check.yml, on the same pinned OS versions
+        config:
+          - { name: "linux-x64",    os: ubuntu-24.04,     rid: linux-x64 }
+          - { name: "linux-arm64",  os: ubuntu-24.04-arm, rid: linux-arm64 }
+          - { name: "win-x64",      os: windows-2025,     rid: win-x64 }
+          - { name: "win-arm64",    os: windows-11-arm,   rid: win-arm64 }
+          - { name: "osx.26-x64",   os: macos-26-intel,   rid: osx-x64 }
+          - { name: "osx.26-arm64", os: macos-26,         rid: osx-arm64 }
 
     steps:
       # Checks-out your repository under $GITHUB_WORKSPACE, so your job can access it
@@ -61,10 +76,10 @@ jobs:
           NUGET_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       # Build and test on current OS
-      - name: Build and test on ${{ matrix.os }}
+      - name: Build and test on ${{ matrix.config.name }}
         run: dotnet test src/vanillapdf.net.sln --configuration Release --nologo
 
-      - name: Verify publish on ${{ matrix.os }}
+      - name: Verify publish on ${{ matrix.config.name }}
         shell: bash
         run: ./scripts/test_dotnet_publish.sh
 
