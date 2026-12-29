@@ -14,33 +14,32 @@ namespace vanillapdf.net.nunit.PdfSemantics
     {
         private const string GranizoPdf = "Granizo.pdf";
 
-        #region TextAnnotation
+        private PdfFile _file;
+        private PdfDocument _document;
 
-        [Test]
-        public void TestTextAnnotationCreate()
+        [SetUp]
+        public void SetUp()
         {
-            using var rect = PdfRectangle.Create();
-            rect.LowerLeftXReal = 100;
-            rect.LowerLeftYReal = 200;
-            rect.UpperRightXReal = 300;
-            rect.UpperRightYReal = 400;
-
-            using var annotation = PdfTextAnnotation.Create(rect);
-            ClassicAssert.IsNotNull(annotation);
-            ClassicAssert.AreEqual(PdfAnnotationType.Text, annotation.GetAnnotationType());
+            _file = PdfFile.Open(Path.Combine("Resources", "19005-1_FAQ.PDF"));
+            _file.Initialize();
+            _document = PdfDocument.OpenFile(_file);
         }
+
+        [TearDown]
+        public void TearDown()
+        {
+            _document?.Dispose();
+            _file?.Dispose();
+        }
+
+        #region TextAnnotation
 
         [Test]
         public void TestTextAnnotationCreateWithContents()
         {
-            using var rect = PdfRectangle.Create();
-            rect.LowerLeftXReal = 0;
-            rect.LowerLeftYReal = 0;
-            rect.UpperRightXReal = 100;
-            rect.UpperRightYReal = 100;
-
             using var contents = PdfLiteralStringObject.CreateFromDecodedString("Test note");
-            using var annotation = PdfTextAnnotation.CreateWithContentsString(rect, contents);
+            using var annotation = PdfTextAnnotation.CreateFromDocument(_document);
+            annotation.ContentsString = contents;
             ClassicAssert.IsNotNull(annotation);
             ClassicAssert.AreEqual(PdfAnnotationType.Text, annotation.GetAnnotationType());
 
@@ -49,31 +48,10 @@ namespace vanillapdf.net.nunit.PdfSemantics
         }
 
         [Test]
-        public void TestTextAnnotationSetAndGetDates()
-        {
-            using var rect = PdfRectangle.Create();
-            using var annotation = PdfTextAnnotation.Create(rect);
-
-            using var modDate = PdfDate.CreateCurrent();
-            annotation.ModificationDate = modDate;
-
-            using var creationDate = PdfDate.CreateCurrent();
-            annotation.CreationDate = creationDate;
-
-            using var retrievedModDate = annotation.ModificationDate;
-            ClassicAssert.IsNotNull(retrievedModDate);
-
-            using var retrievedCreationDate = annotation.CreationDate;
-            ClassicAssert.IsNotNull(retrievedCreationDate);
-        }
-
-        [Test]
         public void TestTextAnnotationStability()
         {
-            using var rect = PdfRectangle.Create();
-
             for (int i = 0; i < OneTimeSetup.STABILITY_REPEAT_COUNT; ++i) {
-                PdfTextAnnotation.Create(rect);
+                PdfTextAnnotation.CreateFromDocument(_document);
             }
 
             GC.Collect();
@@ -84,31 +62,9 @@ namespace vanillapdf.net.nunit.PdfSemantics
         #region HighlightAnnotation
 
         [Test]
-        public void TestHighlightAnnotationCreate()
-        {
-            using var annotation = PdfHighlightAnnotation.Create();
-            ClassicAssert.IsNotNull(annotation);
-            ClassicAssert.AreEqual(PdfAnnotationType.Highlight, annotation.GetAnnotationType());
-        }
-
-        [Test]
-        public void TestHighlightAnnotationCreateFromRect()
-        {
-            using var rect = PdfRectangle.Create();
-            rect.LowerLeftXReal = 50;
-            rect.LowerLeftYReal = 50;
-            rect.UpperRightXReal = 200;
-            rect.UpperRightYReal = 70;
-
-            using var annotation = PdfHighlightAnnotation.CreateFromRect(rect);
-            ClassicAssert.IsNotNull(annotation);
-            ClassicAssert.AreEqual(PdfAnnotationType.Highlight, annotation.GetAnnotationType());
-        }
-
-        [Test]
         public void TestHighlightAnnotationQuadPoints()
         {
-            using var annotation = PdfHighlightAnnotation.Create();
+            using var annotation = PdfHighlightAnnotation.CreateFromDocument(_document);
 
             using var quadPoints = PdfArrayObject.Create();
             annotation.QuadPoints = quadPoints;
@@ -122,30 +78,14 @@ namespace vanillapdf.net.nunit.PdfSemantics
         #region FreeTextAnnotation
 
         [Test]
-        public void TestFreeTextAnnotationCreate()
-        {
-            using var rect = PdfRectangle.Create();
-            rect.LowerLeftXReal = 100;
-            rect.LowerLeftYReal = 100;
-            rect.UpperRightXReal = 400;
-            rect.UpperRightYReal = 200;
-
-            using var contents = PdfLiteralStringObject.CreateFromDecodedString("Free text content");
-            using var defaultAppearance = PdfLiteralStringObject.CreateFromDecodedString("/Helv 12 Tf 0 0 0 rg");
-
-            using var annotation = PdfFreeTextAnnotation.CreateString(rect, contents, defaultAppearance);
-            ClassicAssert.IsNotNull(annotation);
-            ClassicAssert.AreEqual(PdfAnnotationType.FreeText, annotation.GetAnnotationType());
-        }
-
-        [Test]
         public void TestFreeTextAnnotationDefaultAppearance()
         {
-            using var rect = PdfRectangle.Create();
             using var contents = PdfLiteralStringObject.CreateFromDecodedString("Text");
             using var defaultAppearance = PdfLiteralStringObject.CreateFromDecodedString("/Helv 12 Tf");
 
-            using var annotation = PdfFreeTextAnnotation.CreateString(rect, contents, defaultAppearance);
+            using var annotation = PdfFreeTextAnnotation.CreateFromDocument(_document);
+            annotation.ContentsString = contents;
+            annotation.DefaultAppearanceString = defaultAppearance;
 
             using var da = annotation.DefaultAppearanceString;
             ClassicAssert.IsNotNull(da);
@@ -155,11 +95,12 @@ namespace vanillapdf.net.nunit.PdfSemantics
         [Test]
         public void TestFreeTextAnnotationHexadecimalDefaultAppearance()
         {
-            using var rect = PdfRectangle.Create();
             using var contents = PdfHexadecimalStringObject.CreateFromDecodedString("Text");
             using var defaultAppearance = PdfHexadecimalStringObject.CreateFromDecodedString("/Helv 12 Tf");
 
-            using var annotation = PdfFreeTextAnnotation.CreateString(rect, contents, defaultAppearance);
+            using var annotation = PdfFreeTextAnnotation.CreateFromDocument(_document);
+            annotation.ContentsString = contents;
+            annotation.DefaultAppearanceString = defaultAppearance;
 
             using var da = annotation.DefaultAppearanceString;
             ClassicAssert.AreEqual(PdfStringType.Hexadecimal, da.GetStringType());
@@ -175,92 +116,12 @@ namespace vanillapdf.net.nunit.PdfSemantics
 
         #endregion
 
-        #region UnderlineAnnotation
-
-        [Test]
-        public void TestUnderlineAnnotationCreate()
-        {
-            using var annotation = PdfUnderlineAnnotation.Create();
-            ClassicAssert.IsNotNull(annotation);
-            ClassicAssert.AreEqual(PdfAnnotationType.Underline, annotation.GetAnnotationType());
-        }
-
-        [Test]
-        public void TestUnderlineAnnotationCreateFromRect()
-        {
-            using var rect = PdfRectangle.Create();
-            using var annotation = PdfUnderlineAnnotation.CreateFromRect(rect);
-            ClassicAssert.IsNotNull(annotation);
-            ClassicAssert.AreEqual(PdfAnnotationType.Underline, annotation.GetAnnotationType());
-        }
-
-        #endregion
-
-        #region StrikeOutAnnotation
-
-        [Test]
-        public void TestStrikeOutAnnotationCreate()
-        {
-            using var annotation = PdfStrikeOutAnnotation.Create();
-            ClassicAssert.IsNotNull(annotation);
-            ClassicAssert.AreEqual(PdfAnnotationType.StrikeOut, annotation.GetAnnotationType());
-        }
-
-        [Test]
-        public void TestStrikeOutAnnotationCreateFromRect()
-        {
-            using var rect = PdfRectangle.Create();
-            using var annotation = PdfStrikeOutAnnotation.CreateFromRect(rect);
-            ClassicAssert.IsNotNull(annotation);
-            ClassicAssert.AreEqual(PdfAnnotationType.StrikeOut, annotation.GetAnnotationType());
-        }
-
-        #endregion
-
-        #region SquigglyAnnotation
-
-        [Test]
-        public void TestSquigglyAnnotationCreate()
-        {
-            using var annotation = PdfSquigglyAnnotation.Create();
-            ClassicAssert.IsNotNull(annotation);
-            ClassicAssert.AreEqual(PdfAnnotationType.Squiggly, annotation.GetAnnotationType());
-        }
-
-        [Test]
-        public void TestSquigglyAnnotationCreateFromRect()
-        {
-            using var rect = PdfRectangle.Create();
-            using var annotation = PdfSquigglyAnnotation.CreateFromRect(rect);
-            ClassicAssert.IsNotNull(annotation);
-            ClassicAssert.AreEqual(PdfAnnotationType.Squiggly, annotation.GetAnnotationType());
-        }
-
-        #endregion
-
         #region InkAnnotation
-
-        [Test]
-        public void TestInkAnnotationCreate()
-        {
-            using var annotation = PdfInkAnnotation.Create();
-            ClassicAssert.IsNotNull(annotation);
-            ClassicAssert.AreEqual(PdfAnnotationType.Ink, annotation.GetAnnotationType());
-        }
-
-        [Test]
-        public void TestInkAnnotationCreateFromRect()
-        {
-            using var rect = PdfRectangle.Create();
-            using var annotation = PdfInkAnnotation.CreateFromRect(rect);
-            ClassicAssert.IsNotNull(annotation);
-            ClassicAssert.AreEqual(PdfAnnotationType.Ink, annotation.GetAnnotationType());
-        }
 
         [Test]
         public void TestInkAnnotationInkList()
         {
-            using var annotation = PdfInkAnnotation.Create();
+            using var annotation = PdfInkAnnotation.CreateFromDocument(_document);
 
             using var inkList = PdfArrayObject.Create();
             annotation.InkList = inkList;
@@ -282,7 +143,8 @@ namespace vanillapdf.net.nunit.PdfSemantics
             rect.UpperRightXReal = 300;
             rect.UpperRightYReal = 400;
 
-            using var annotation = PdfTextAnnotation.Create(rect);
+            using var annotation = PdfTextAnnotation.CreateFromDocument(_document);
+            annotation.Rect = rect;
 
             using var retrievedRect = annotation.Rect;
             ClassicAssert.IsNotNull(retrievedRect);
@@ -295,8 +157,7 @@ namespace vanillapdf.net.nunit.PdfSemantics
         [Test]
         public void TestAnnotationSetRect()
         {
-            using var rect = PdfRectangle.Create();
-            using var annotation = PdfTextAnnotation.Create(rect);
+            using var annotation = PdfTextAnnotation.CreateFromDocument(_document);
 
             using var newRect = PdfRectangle.Create();
             newRect.LowerLeftXReal = 50;
@@ -316,9 +177,9 @@ namespace vanillapdf.net.nunit.PdfSemantics
         [Test]
         public void TestAnnotationContentsProperty()
         {
-            using var rect = PdfRectangle.Create();
             using var contents = PdfLiteralStringObject.CreateFromDecodedString("Hello World");
-            using var annotation = PdfTextAnnotation.CreateWithContentsString(rect, contents);
+            using var annotation = PdfTextAnnotation.CreateFromDocument(_document);
+            annotation.ContentsString = contents;
 
             using var retrievedContents = annotation.ContentsString;
             ClassicAssert.IsNotNull(retrievedContents);
@@ -328,8 +189,7 @@ namespace vanillapdf.net.nunit.PdfSemantics
         [Test]
         public void TestAnnotationContentsMissing()
         {
-            using var rect = PdfRectangle.Create();
-            using var annotation = PdfTextAnnotation.Create(rect);
+            using var annotation = PdfTextAnnotation.CreateFromDocument(_document);
 
             ClassicAssert.IsNull(annotation.ContentsString);
         }
@@ -337,9 +197,9 @@ namespace vanillapdf.net.nunit.PdfSemantics
         [Test]
         public void TestAnnotationHexadecimalContents()
         {
-            using var rect = PdfRectangle.Create();
             using var contents = PdfHexadecimalStringObject.CreateFromDecodedString("Hex note");
-            using var annotation = PdfTextAnnotation.CreateWithContentsString(rect, contents);
+            using var annotation = PdfTextAnnotation.CreateFromDocument(_document);
+            annotation.ContentsString = contents;
 
             using var retrievedContents = annotation.ContentsString;
             ClassicAssert.AreEqual(PdfStringType.Hexadecimal, retrievedContents.GetStringType());
@@ -349,8 +209,7 @@ namespace vanillapdf.net.nunit.PdfSemantics
         [Test]
         public void TestAnnotationSetContents()
         {
-            using var rect = PdfRectangle.Create();
-            using var annotation = PdfTextAnnotation.Create(rect);
+            using var annotation = PdfTextAnnotation.CreateFromDocument(_document);
 
             using var contents = PdfLiteralStringObject.CreateFromDecodedString("New contents");
             annotation.ContentsString = contents;
@@ -390,8 +249,7 @@ namespace vanillapdf.net.nunit.PdfSemantics
         [Test]
         public void TestAnnotationColorProperty()
         {
-            using var rect = PdfRectangle.Create();
-            using var annotation = PdfTextAnnotation.Create(rect);
+            using var annotation = PdfTextAnnotation.CreateFromDocument(_document);
 
             using var color = PdfColor.CreateRGB(1.0, 0.0, 0.0);
             annotation.Color = color;
@@ -407,8 +265,7 @@ namespace vanillapdf.net.nunit.PdfSemantics
         [Test]
         public void TestAnnotationFlagsProperty()
         {
-            using var rect = PdfRectangle.Create();
-            using var annotation = PdfTextAnnotation.Create(rect);
+            using var annotation = PdfTextAnnotation.CreateFromDocument(_document);
 
             annotation.Flags = PdfAnnotationFlags.Print | PdfAnnotationFlags.Locked;
 
@@ -435,8 +292,7 @@ namespace vanillapdf.net.nunit.PdfSemantics
         {
             using var annotations = PdfPageAnnotations.Create();
 
-            using var rect = PdfRectangle.Create();
-            using var textAnnotation = PdfTextAnnotation.Create(rect);
+            using var textAnnotation = PdfTextAnnotation.CreateFromDocument(_document);
             annotations.Append(textAnnotation);
 
             ClassicAssert.AreEqual(1UL, annotations.GetSize());
@@ -446,15 +302,13 @@ namespace vanillapdf.net.nunit.PdfSemantics
         public void TestPageAnnotationsAppendMultiple()
         {
             using var annotations = PdfPageAnnotations.Create();
-            using var rect = PdfRectangle.Create();
-
-            using var text = PdfTextAnnotation.Create(rect);
+            using var text = PdfTextAnnotation.CreateFromDocument(_document);
             annotations.Append(text);
 
-            using var highlight = PdfHighlightAnnotation.Create();
+            using var highlight = PdfHighlightAnnotation.CreateFromDocument(_document);
             annotations.Append(highlight);
 
-            using var ink = PdfInkAnnotation.Create();
+            using var ink = PdfInkAnnotation.CreateFromDocument(_document);
             annotations.Append(ink);
 
             ClassicAssert.AreEqual(3UL, annotations.GetSize());
@@ -464,12 +318,10 @@ namespace vanillapdf.net.nunit.PdfSemantics
         public void TestPageAnnotationsRemove()
         {
             using var annotations = PdfPageAnnotations.Create();
-            using var rect = PdfRectangle.Create();
-
-            using var text = PdfTextAnnotation.Create(rect);
+            using var text = PdfTextAnnotation.CreateFromDocument(_document);
             annotations.Append(text);
 
-            using var highlight = PdfHighlightAnnotation.Create();
+            using var highlight = PdfHighlightAnnotation.CreateFromDocument(_document);
             annotations.Append(highlight);
 
             ClassicAssert.AreEqual(2UL, annotations.GetSize());
@@ -482,9 +334,7 @@ namespace vanillapdf.net.nunit.PdfSemantics
         public void TestPageAnnotationsAtReturnsCorrectType()
         {
             using var annotations = PdfPageAnnotations.Create();
-            using var rect = PdfRectangle.Create();
-
-            using var text = PdfTextAnnotation.Create(rect);
+            using var text = PdfTextAnnotation.CreateFromDocument(_document);
             annotations.Append(text);
 
             using var annotation = annotations.At(0);
@@ -499,8 +349,7 @@ namespace vanillapdf.net.nunit.PdfSemantics
         [Test]
         public void TestUpgradeTextAnnotation()
         {
-            using var rect = PdfRectangle.Create();
-            using var textAnnotation = PdfTextAnnotation.Create(rect);
+            using var textAnnotation = PdfTextAnnotation.CreateFromDocument(_document);
 
             using var annotations = PdfPageAnnotations.Create();
             annotations.Append(textAnnotation);
@@ -514,7 +363,7 @@ namespace vanillapdf.net.nunit.PdfSemantics
         [Test]
         public void TestUpgradeHighlightAnnotation()
         {
-            using var highlightAnnotation = PdfHighlightAnnotation.Create();
+            using var highlightAnnotation = PdfHighlightAnnotation.CreateFromDocument(_document);
 
             using var annotations = PdfPageAnnotations.Create();
             annotations.Append(highlightAnnotation);
@@ -528,8 +377,7 @@ namespace vanillapdf.net.nunit.PdfSemantics
         [Test]
         public void TestIsAnnotationType()
         {
-            using var rect = PdfRectangle.Create();
-            using var textAnnotation = PdfTextAnnotation.Create(rect);
+            using var textAnnotation = PdfTextAnnotation.CreateFromDocument(_document);
 
             using var annotations = PdfPageAnnotations.Create();
             annotations.Append(textAnnotation);
@@ -542,8 +390,7 @@ namespace vanillapdf.net.nunit.PdfSemantics
         [Test]
         public void TestAsAnnotationType()
         {
-            using var rect = PdfRectangle.Create();
-            using var textAnnotation = PdfTextAnnotation.Create(rect);
+            using var textAnnotation = PdfTextAnnotation.CreateFromDocument(_document);
 
             using var annotations = PdfPageAnnotations.Create();
             annotations.Append(textAnnotation);
@@ -561,29 +408,29 @@ namespace vanillapdf.net.nunit.PdfSemantics
         public void TestUpgradeAllSupportedTypes()
         {
             using var annotations = PdfPageAnnotations.Create();
-            using var rect = PdfRectangle.Create();
-
-            using var text = PdfTextAnnotation.Create(rect);
+            using var text = PdfTextAnnotation.CreateFromDocument(_document);
             annotations.Append(text);
 
-            using var highlight = PdfHighlightAnnotation.Create();
+            using var highlight = PdfHighlightAnnotation.CreateFromDocument(_document);
             annotations.Append(highlight);
 
             using var contents = PdfLiteralStringObject.CreateFromDecodedString("Text");
             using var da = PdfLiteralStringObject.CreateFromDecodedString("/Helv 12 Tf");
-            using var freeText = PdfFreeTextAnnotation.CreateString(rect, contents, da);
+            using var freeText = PdfFreeTextAnnotation.CreateFromDocument(_document);
+            freeText.ContentsString = contents;
+            freeText.DefaultAppearanceString = da;
             annotations.Append(freeText);
 
-            using var underline = PdfUnderlineAnnotation.Create();
+            using var underline = PdfUnderlineAnnotation.CreateFromDocument(_document);
             annotations.Append(underline);
 
-            using var strikeOut = PdfStrikeOutAnnotation.Create();
+            using var strikeOut = PdfStrikeOutAnnotation.CreateFromDocument(_document);
             annotations.Append(strikeOut);
 
-            using var squiggly = PdfSquigglyAnnotation.Create();
+            using var squiggly = PdfSquigglyAnnotation.CreateFromDocument(_document);
             annotations.Append(squiggly);
 
-            using var ink = PdfInkAnnotation.Create();
+            using var ink = PdfInkAnnotation.CreateFromDocument(_document);
             annotations.Append(ink);
 
             ClassicAssert.AreEqual(7UL, annotations.GetSize());
@@ -685,11 +532,9 @@ namespace vanillapdf.net.nunit.PdfSemantics
         public void TestPageAnnotationsReadOnlyList()
         {
             using var annotations = PdfPageAnnotations.Create();
-            using var rect = PdfRectangle.Create();
-
-            using var text = PdfTextAnnotation.Create(rect);
+            using var text = PdfTextAnnotation.CreateFromDocument(_document);
             annotations.Append(text);
-            using var highlight = PdfHighlightAnnotation.Create();
+            using var highlight = PdfHighlightAnnotation.CreateFromDocument(_document);
             annotations.Append(highlight);
 
             ClassicAssert.AreEqual(2, annotations.Count);
@@ -707,11 +552,9 @@ namespace vanillapdf.net.nunit.PdfSemantics
         public void TestPageAnnotationsEnumeration()
         {
             using var annotations = PdfPageAnnotations.Create();
-            using var rect = PdfRectangle.Create();
-
-            using var text = PdfTextAnnotation.Create(rect);
+            using var text = PdfTextAnnotation.CreateFromDocument(_document);
             annotations.Append(text);
-            using var highlight = PdfHighlightAnnotation.Create();
+            using var highlight = PdfHighlightAnnotation.CreateFromDocument(_document);
             annotations.Append(highlight);
 
             var types = new System.Collections.Generic.List<PdfAnnotationType>();

@@ -10,7 +10,7 @@ namespace vanillapdf.net.PdfSemantics
     /// A highlight annotation appears as a highlight over a region of text in the document.
     /// When opened, it shall display a pop-up window containing the text of the associated note.
     /// </summary>
-    public class PdfHighlightAnnotation : PdfAnnotation
+    public class PdfHighlightAnnotation : PdfMarkupAnnotation
     {
         internal PdfHighlightAnnotationSafeHandle Handle { get; }
 
@@ -20,8 +20,28 @@ namespace vanillapdf.net.PdfSemantics
         }
 
         /// <summary>
+        /// Create a new highlight annotation registered as an indirect object within the document.
+        /// </summary>
+        /// <remarks>
+        /// The new annotation carries an empty rectangle; set it with <see cref="PdfAnnotation.Rect"/>.
+        /// Add it to a page through <see cref="PdfPageAnnotations"/>.
+        /// </remarks>
+        /// <param name="document">The document that owns the new annotation.</param>
+        /// <returns>A new <see cref="PdfHighlightAnnotation"/> instance.</returns>
+        public static PdfHighlightAnnotation CreateFromDocument(PdfDocument document)
+        {
+            UInt32 result = NativeMethods.HighlightAnnotation_CreateFromDocument(document.Handle, out var data);
+            if (result != PdfReturnValues.ERROR_SUCCESS) {
+                throw PdfErrors.GetLastErrorException(result);
+            }
+
+            return new PdfHighlightAnnotation(data);
+        }
+
+        /// <summary>
         /// Create a new empty highlight annotation.
         /// </summary>
+        [Obsolete("Creates an annotation that is not registered within a document, so other objects cannot refer to it. Use CreateFromDocument instead.")]
         public static PdfHighlightAnnotation Create()
         {
             UInt32 result = NativeMethods.HighlightAnnotation_Create(out var data);
@@ -35,6 +55,7 @@ namespace vanillapdf.net.PdfSemantics
         /// Create a new highlight annotation with the specified rectangle.
         /// </summary>
         /// <param name="rect">The bounding rectangle for the annotation.</param>
+        [Obsolete("Creates an annotation that is not registered within a document, so other objects cannot refer to it. Use CreateFromDocument instead.")]
         public static PdfHighlightAnnotation CreateFromRect(PdfRectangle rect)
         {
             UInt32 result = NativeMethods.HighlightAnnotation_CreateFromRect(rect.Handle, out var data);
@@ -48,7 +69,7 @@ namespace vanillapdf.net.PdfSemantics
         /// Create a highlight annotation from a base annotation.
         /// </summary>
         /// <param name="annotation">The base annotation to convert.</param>
-        public static PdfHighlightAnnotation FromAnnotation(PdfAnnotation annotation)
+        public static new PdfHighlightAnnotation FromAnnotation(PdfAnnotation annotation)
         {
             UInt32 result = NativeMethods.HighlightAnnotation_FromBaseAnnotation(annotation.AnnotationHandle, out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
@@ -74,75 +95,6 @@ namespace vanillapdf.net.PdfSemantics
             set
             {
                 UInt32 result = NativeMethods.HighlightAnnotation_SetQuadPoints(Handle, value.Handle);
-                if (result != PdfReturnValues.ERROR_SUCCESS) {
-                    throw PdfErrors.GetLastErrorException(result);
-                }
-            }
-        }
-
-        /// <summary>
-        /// Get or set the annotation author.
-        /// </summary>
-        public PdfStringObject Author
-        {
-            get
-            {
-                UInt32 result = NativeMethods.HighlightAnnotation_GetAuthor(Handle, out var data);
-                if (result == PdfReturnValues.ERROR_OBJECT_MISSING) return null;
-                if (result != PdfReturnValues.ERROR_SUCCESS) {
-                    throw PdfErrors.GetLastErrorException(result);
-                }
-                return new PdfStringObject(data);
-            }
-            set
-            {
-                UInt32 result = NativeMethods.HighlightAnnotation_SetAuthor(Handle, value.StringHandle);
-                if (result != PdfReturnValues.ERROR_SUCCESS) {
-                    throw PdfErrors.GetLastErrorException(result);
-                }
-            }
-        }
-
-        /// <summary>
-        /// Get or set the annotation modification date.
-        /// </summary>
-        public PdfDate ModificationDate
-        {
-            get
-            {
-                UInt32 result = NativeMethods.HighlightAnnotation_GetModificationDate(Handle, out var data);
-                if (result == PdfReturnValues.ERROR_OBJECT_MISSING) return null;
-                if (result != PdfReturnValues.ERROR_SUCCESS) {
-                    throw PdfErrors.GetLastErrorException(result);
-                }
-                return new PdfDate(data);
-            }
-            set
-            {
-                UInt32 result = NativeMethods.HighlightAnnotation_SetModificationDate(Handle, value.Handle);
-                if (result != PdfReturnValues.ERROR_SUCCESS) {
-                    throw PdfErrors.GetLastErrorException(result);
-                }
-            }
-        }
-
-        /// <summary>
-        /// Get or set the annotation creation date.
-        /// </summary>
-        public PdfDate CreationDate
-        {
-            get
-            {
-                UInt32 result = NativeMethods.HighlightAnnotation_GetCreationDate(Handle, out var data);
-                if (result == PdfReturnValues.ERROR_OBJECT_MISSING) return null;
-                if (result != PdfReturnValues.ERROR_SUCCESS) {
-                    throw PdfErrors.GetLastErrorException(result);
-                }
-                return new PdfDate(data);
-            }
-            set
-            {
-                UInt32 result = NativeMethods.HighlightAnnotation_SetCreationDate(Handle, value.Handle);
                 if (result != PdfReturnValues.ERROR_SUCCESS) {
                     throw PdfErrors.GetLastErrorException(result);
                 }

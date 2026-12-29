@@ -428,6 +428,29 @@ namespace vanillapdf.net.Utils
         protected override bool ReleaseHandle() => NativeMethods.Color_Release(handle) == PdfReturnValues.ERROR_SUCCESS;
     }
 
+    internal sealed class PdfMarkupAnnotationSafeHandle : PdfSafeHandle
+    {
+        protected override bool ReleaseHandle() => NativeMethods.MarkupAnnotation_Release(handle) == PdfReturnValues.ERROR_SUCCESS;
+
+        public static implicit operator PdfAnnotationSafeHandle(PdfMarkupAnnotationSafeHandle handle)
+        {
+            UInt32 result = NativeMethods.MarkupAnnotation_ToBaseAnnotation(handle, out PdfAnnotationSafeHandle data);
+            if (result != PdfReturnValues.ERROR_SUCCESS) {
+                throw PdfErrors.GetErrorException(result);
+            }
+            return data;
+        }
+
+        public static implicit operator PdfMarkupAnnotationSafeHandle(PdfAnnotationSafeHandle handle)
+        {
+            UInt32 result = NativeMethods.MarkupAnnotation_FromBaseAnnotation(handle, out PdfMarkupAnnotationSafeHandle data);
+            if (result != PdfReturnValues.ERROR_SUCCESS) {
+                throw PdfErrors.GetErrorException(result);
+            }
+            return data;
+        }
+    }
+
     internal sealed class PdfTextAnnotationSafeHandle : PdfSafeHandle
     {
         protected override bool ReleaseHandle() => NativeMethods.TextAnnotation_Release(handle) == PdfReturnValues.ERROR_SUCCESS;

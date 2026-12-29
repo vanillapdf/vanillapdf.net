@@ -171,6 +171,20 @@ namespace vanillapdf.net.PdfSemantics
         }
 
         /// <summary>
+        /// Get or set the page the annotation is associated with (P entry).
+        /// Returns null if the entry is not present.
+        /// </summary>
+        /// <remarks>
+        /// The entry is optional, an annotation without it can still be on a page. Setting it
+        /// does not add the annotation to the page, use <see cref="PdfPageAnnotations.Append"/> for that.
+        /// </remarks>
+        public PdfPageObject Page
+        {
+            get { return GetPage(); }
+            set { SetPage(value); }
+        }
+
+        /// <summary>
         /// Underlying annotation dictionary object.
         /// </summary>
         public PdfDictionaryObject BaseObject
@@ -216,6 +230,32 @@ namespace vanillapdf.net.PdfSemantics
         public void SetAppearance(PdfAppearanceType type, PdfFormXObject value)
         {
             UInt32 result = NativeMethods.Annotation_SetAppearance(AnnotationHandle, (Int32)type, value.Handle);
+            if (result != PdfReturnValues.ERROR_SUCCESS) {
+                throw PdfErrors.GetLastErrorException(result);
+            }
+        }
+
+        private PdfPageObject GetPage()
+        {
+            UInt32 result = NativeMethods.Annotation_GetPage(AnnotationHandle, out var data);
+            if (result == PdfReturnValues.ERROR_OBJECT_MISSING) {
+                return null;
+            }
+
+            if (result != PdfReturnValues.ERROR_SUCCESS) {
+                throw PdfErrors.GetLastErrorException(result);
+            }
+
+            return new PdfPageObject(data);
+        }
+
+        private void SetPage(PdfPageObject value)
+        {
+            if (value == null) {
+                throw new ArgumentNullException(nameof(value));
+            }
+
+            UInt32 result = NativeMethods.Annotation_SetPage(AnnotationHandle, value.Handle);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
                 throw PdfErrors.GetLastErrorException(result);
             }
