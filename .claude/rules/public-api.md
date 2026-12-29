@@ -16,7 +16,7 @@ When the native library deprecates a function and adds a replacement:
 2. Mark it `[Obsolete("<why it is deprecated>. Use <NewMember> instead.")]`.
 3. Add a new member, named after the native replacement. Examples:
    - `Annotation_GetContentsString` → `PdfAnnotation.ContentsString`
-   - `FreeTextAnnotation_CreateString` → `PdfFreeTextAnnotation.CreateString`
+   - `FreeTextAnnotation_GetDefaultAppearanceString` → `PdfFreeTextAnnotation.DefaultAppearanceString`
    - the `Rectangle_*Real` functions → `PdfRectangle.LowerLeftXReal` and the other `*Real` coordinates
 
 Give the new member a **new name**, not an overload. With an overload, existing callers

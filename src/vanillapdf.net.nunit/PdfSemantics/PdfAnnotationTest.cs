@@ -31,21 +31,34 @@ namespace vanillapdf.net.nunit.PdfSemantics
         }
 
         [Test]
-        public void TestTextAnnotationCreateWithContents()
+        public void TestTextAnnotationCreateFromDocument()
         {
-            using var rect = PdfRectangle.Create();
-            rect.LowerLeftXReal = 0;
-            rect.LowerLeftYReal = 0;
-            rect.UpperRightXReal = 100;
-            rect.UpperRightYReal = 100;
+            using var file = PdfFile.Open(Path.Combine("Resources", GranizoPdf));
+            file.Initialize();
+            using var document = PdfDocument.OpenFile(file);
 
-            using var contents = PdfLiteralStringObject.CreateFromDecodedString("Test note");
-            using var annotation = PdfTextAnnotation.CreateWithContentsString(rect, contents);
-            ClassicAssert.IsNotNull(annotation);
-            ClassicAssert.AreEqual(PdfAnnotationType.Text, annotation.GetAnnotationType());
+            using (var page = document.GetPage(1))
+            using (var annotation = PdfTextAnnotation.CreateFromDocument(document))
+            using (var rect = TestExtensions.CreateRectangle(10, 20, 110, 120)) {
+                ClassicAssert.AreEqual(PdfAnnotationType.Text, annotation.GetAnnotationType());
+                using var dictionary = annotation.BaseObject;
+                ClassicAssert.IsTrue(dictionary.IsIndirect);
 
-            using var retrievedContents = annotation.ContentsString;
-            ClassicAssert.AreEqual("Test note", retrievedContents.Value.StringData);
+                annotation.Rect = rect;
+                annotation.ContentsText = "Test note";
+                page.AddAnnotation(annotation);
+            }
+
+            using var stream = document.SaveToMemory();
+            using var savedFile = stream.OpenInitialized();
+            using var savedDocument = PdfDocument.OpenFile(savedFile);
+            using var savedPage = savedDocument.GetPage(1);
+            using var annotations = savedPage.GetAnnotations();
+            using var saved = annotations[annotations.Count - 1];
+            ClassicAssert.IsTrue(saved.Is<PdfTextAnnotation>());
+            using var savedRect = saved.Rect;
+            ClassicAssert.AreEqual(110, savedRect.UpperRightXReal);
+            ClassicAssert.AreEqual("Test note", saved.ContentsText);
         }
 
         [Test]
@@ -175,51 +188,37 @@ namespace vanillapdf.net.nunit.PdfSemantics
         #region FreeTextAnnotation
 
         [Test]
-        public void TestFreeTextAnnotationCreate()
+        public void TestFreeTextAnnotationCreateFromDocument()
         {
-            using var rect = PdfRectangle.Create();
-            rect.LowerLeftXReal = 100;
-            rect.LowerLeftYReal = 100;
-            rect.UpperRightXReal = 400;
-            rect.UpperRightYReal = 200;
+            using var file = PdfFile.Open(Path.Combine("Resources", GranizoPdf));
+            file.Initialize();
+            using var document = PdfDocument.OpenFile(file);
 
-            using var contents = PdfLiteralStringObject.CreateFromDecodedString("Free text content");
-            using var defaultAppearance = PdfLiteralStringObject.CreateFromDecodedString("/Helv 12 Tf 0 0 0 rg");
-
-            using var annotation = PdfFreeTextAnnotation.CreateString(rect, contents, defaultAppearance);
-            ClassicAssert.IsNotNull(annotation);
+            using var annotation = PdfFreeTextAnnotation.CreateFromDocument(document);
             ClassicAssert.AreEqual(PdfAnnotationType.FreeText, annotation.GetAnnotationType());
+            ClassicAssert.IsNull(annotation.DefaultAppearanceString);
+
+            using var dictionary = annotation.BaseObject;
+            ClassicAssert.IsTrue(dictionary.IsIndirect);
         }
 
         [Test]
         public void TestFreeTextAnnotationDefaultAppearance()
         {
-            using var rect = PdfRectangle.Create();
-            using var contents = PdfLiteralStringObject.CreateFromDecodedString("Text");
-            using var defaultAppearance = PdfLiteralStringObject.CreateFromDecodedString("/Helv 12 Tf");
+            using var file = PdfFile.Open(Path.Combine("Resources", GranizoPdf));
+            file.Initialize();
+            using var document = PdfDocument.OpenFile(file);
 
-            using var annotation = PdfFreeTextAnnotation.CreateString(rect, contents, defaultAppearance);
-
-            using var da = annotation.DefaultAppearanceString;
-            ClassicAssert.IsNotNull(da);
-            ClassicAssert.AreEqual("/Helv 12 Tf", da.Value.StringData);
-        }
-
-        [Test]
-        public void TestFreeTextAnnotationHexadecimalDefaultAppearance()
-        {
-            using var rect = PdfRectangle.Create();
-            using var contents = PdfHexadecimalStringObject.CreateFromDecodedString("Text");
-            using var defaultAppearance = PdfHexadecimalStringObject.CreateFromDecodedString("/Helv 12 Tf");
-
-            using var annotation = PdfFreeTextAnnotation.CreateString(rect, contents, defaultAppearance);
+            using var annotation = PdfFreeTextAnnotation.CreateFromDocument(document);
+            using var hexadecimal = PdfHexadecimalStringObject.CreateFromDecodedString("/Helv 12 Tf");
+            annotation.DefaultAppearanceString = hexadecimal;
 
             using var da = annotation.DefaultAppearanceString;
             ClassicAssert.AreEqual(PdfStringType.Hexadecimal, da.GetStringType());
             ClassicAssert.AreEqual("/Helv 12 Tf", da.Value.StringData);
 
-            using var replacement = PdfLiteralStringObject.CreateFromDecodedString("/Cour 10 Tf");
-            annotation.DefaultAppearanceString = replacement;
+            using var literal = PdfLiteralStringObject.CreateFromDecodedString("/Cour 10 Tf");
+            annotation.DefaultAppearanceString = literal;
 
             using var updated = annotation.DefaultAppearanceString;
             ClassicAssert.AreEqual(PdfStringType.Literal, updated.GetStringType());
@@ -367,24 +366,53 @@ namespace vanillapdf.net.nunit.PdfSemantics
         }
 
         [Test]
-        public void TestAnnotationContentsProperty()
-        {
-            using var rect = PdfRectangle.Create();
-            using var contents = PdfLiteralStringObject.CreateFromDecodedString("Hello World");
-            using var annotation = PdfTextAnnotation.CreateWithContentsString(rect, contents);
-
-            using var retrievedContents = annotation.ContentsString;
-            ClassicAssert.IsNotNull(retrievedContents);
-            ClassicAssert.AreEqual("Hello World", retrievedContents.Value.StringData);
-        }
-
-        [Test]
         public void TestAnnotationContentsMissing()
         {
             using var rect = PdfRectangle.Create();
             using var annotation = PdfTextAnnotation.Create(rect);
 
             ClassicAssert.IsNull(annotation.ContentsString);
+            ClassicAssert.IsNull(annotation.ContentsText);
+        }
+
+        [TestCase("")]
+        [TestCase("Plain note")]
+        [TestCase("Caf\u00E9 \u20AC")]
+        [TestCase("P\u0159\u00EDli\u0161 \u017Elu\u0165ou\u010Dk\u00FD")]
+        [TestCase("\u65E5\u672C\u8A9E \U0001F600")]
+        public void TestAnnotationContentsText(string text)
+        {
+            using var rect = PdfRectangle.Create();
+            using var annotation = PdfTextAnnotation.Create(rect);
+            annotation.ContentsText = text;
+            ClassicAssert.AreEqual(text, annotation.ContentsText);
+
+            // Both properties read the same entry
+            using var contents = annotation.ContentsString;
+            ClassicAssert.AreEqual(PdfStringType.Literal, contents.GetStringType());
+            ClassicAssert.AreEqual(text, contents.TextValue);
+        }
+
+        [Test]
+        public void TestAnnotationContentsTextReadsHexadecimalString()
+        {
+            using var rect = PdfRectangle.Create();
+            using var annotation = PdfTextAnnotation.Create(rect);
+            using var contents = PdfHexadecimalStringObject.CreateFromText("\u017Elu\u0165ou\u010Dk\u00FD");
+            annotation.ContentsString = contents;
+
+            ClassicAssert.AreEqual("\u017Elu\u0165ou\u010Dk\u00FD", annotation.ContentsText);
+        }
+
+        [Test]
+        public void TestAnnotationContentsTextRejectsNull()
+        {
+            using var rect = PdfRectangle.Create();
+            using var annotation = PdfTextAnnotation.Create(rect);
+            annotation.ContentsText = "Kept";
+
+            Assert.Throws<ArgumentNullException>(() => annotation.ContentsText = null);
+            ClassicAssert.AreEqual("Kept", annotation.ContentsText);
         }
 
         [Test]
@@ -392,7 +420,8 @@ namespace vanillapdf.net.nunit.PdfSemantics
         {
             using var rect = PdfRectangle.Create();
             using var contents = PdfHexadecimalStringObject.CreateFromDecodedString("Hex note");
-            using var annotation = PdfTextAnnotation.CreateWithContentsString(rect, contents);
+            using var annotation = PdfTextAnnotation.Create(rect);
+            annotation.ContentsString = contents;
 
             using var retrievedContents = annotation.ContentsString;
             ClassicAssert.AreEqual(PdfStringType.Hexadecimal, retrievedContents.GetStringType());
@@ -613,6 +642,10 @@ namespace vanillapdf.net.nunit.PdfSemantics
         [Test]
         public void TestUpgradeAllSupportedTypes()
         {
+            using var file = PdfFile.Open(Path.Combine("Resources", GranizoPdf));
+            file.Initialize();
+            using var document = PdfDocument.OpenFile(file);
+
             using var annotations = PdfPageAnnotations.Create();
             using var rect = PdfRectangle.Create();
 
@@ -622,9 +655,7 @@ namespace vanillapdf.net.nunit.PdfSemantics
             using var highlight = PdfHighlightAnnotation.Create();
             annotations.Append(highlight);
 
-            using var contents = PdfLiteralStringObject.CreateFromDecodedString("Text");
-            using var da = PdfLiteralStringObject.CreateFromDecodedString("/Helv 12 Tf");
-            using var freeText = PdfFreeTextAnnotation.CreateString(rect, contents, da);
+            using var freeText = PdfFreeTextAnnotation.CreateFromDocument(document);
             annotations.Append(freeText);
 
             using var underline = PdfUnderlineAnnotation.Create();

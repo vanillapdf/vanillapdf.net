@@ -21,6 +21,26 @@ namespace vanillapdf.net.PdfSemantics
         }
 
         /// <summary>
+        /// Create a new text annotation registered as an indirect object within the document.
+        /// </summary>
+        /// <remarks>
+        /// The new annotation carries an empty rectangle; set it with <see cref="PdfAnnotation.Rect"/>.
+        /// Set the contents with <see cref="PdfAnnotation.ContentsText"/>.
+        /// Add it to a page through <see cref="PdfPageAnnotations"/>.
+        /// </remarks>
+        /// <param name="document">The document that owns the new annotation.</param>
+        /// <returns>A new <see cref="PdfTextAnnotation"/> instance.</returns>
+        public static PdfTextAnnotation CreateFromDocument(PdfDocument document)
+        {
+            UInt32 result = NativeMethods.TextAnnotation_CreateFromDocument(document.Handle, out var data);
+            if (result != PdfReturnValues.ERROR_SUCCESS) {
+                throw PdfErrors.GetLastErrorException(result);
+            }
+
+            return new PdfTextAnnotation(data);
+        }
+
+        /// <summary>
         /// Create a new text annotation with the specified rectangle.
         /// </summary>
         /// <param name="rect">The bounding rectangle for the annotation.</param>
@@ -38,24 +58,10 @@ namespace vanillapdf.net.PdfSemantics
         /// </summary>
         /// <param name="rect">The bounding rectangle for the annotation.</param>
         /// <param name="contents">The text contents of the annotation.</param>
-        [Obsolete("Accepts only a literal string. Use CreateWithContentsString instead.")]
+        [Obsolete("Accepts only a literal string. Use CreateFromDocument and set ContentsString instead.")]
         public static PdfTextAnnotation CreateWithContents(PdfRectangle rect, PdfLiteralStringObject contents)
         {
             UInt32 result = NativeMethods.TextAnnotation_CreateWithContents(rect.Handle, contents.Handle, out var data);
-            if (result != PdfReturnValues.ERROR_SUCCESS) {
-                throw PdfErrors.GetLastErrorException(result);
-            }
-            return new PdfTextAnnotation(data);
-        }
-
-        /// <summary>
-        /// Create a new text annotation with the specified rectangle and contents.
-        /// </summary>
-        /// <param name="rect">The bounding rectangle for the annotation.</param>
-        /// <param name="contents">The text contents of the annotation, either a literal or a hexadecimal string.</param>
-        public static PdfTextAnnotation CreateWithContentsString(PdfRectangle rect, PdfStringObject contents)
-        {
-            UInt32 result = NativeMethods.TextAnnotation_CreateWithContentsString(rect.Handle, contents.StringHandle, out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
                 throw PdfErrors.GetLastErrorException(result);
             }

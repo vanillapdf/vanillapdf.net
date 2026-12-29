@@ -86,6 +86,9 @@ namespace vanillapdf.net.PdfSemantics
         /// The entry may be stored as a literal or a hexadecimal string.
         /// Returns null if the annotation has no contents.
         /// </summary>
+        /// <remarks>
+        /// Gives access to the stored string object. For human readable text use <see cref="ContentsText"/>.
+        /// </remarks>
         public PdfStringObject ContentsString
         {
             get { return GetContentsString(); }
@@ -111,6 +114,37 @@ namespace vanillapdf.net.PdfSemantics
             UInt32 result = NativeMethods.Annotation_SetContentsString(AnnotationHandle, value.StringHandle);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
                 throw PdfErrors.GetLastErrorException(result);
+            }
+        }
+
+        /// <summary>
+        /// Get or set the annotation contents as human readable text.
+        /// Returns null if the annotation has no contents.
+        /// </summary>
+        /// <remarks>
+        /// The PDF text encoding is handled automatically, so any Unicode text can be used.
+        /// The text is always stored as a literal string; to store a hexadecimal string
+        /// use <see cref="ContentsString"/>.
+        /// </remarks>
+        /// <exception cref="ArgumentNullException">The value being set is null.</exception>
+        /// <exception cref="ArgumentException">The value being set contains an unpaired surrogate.</exception>
+        public string ContentsText
+        {
+            get { return GetContentsText(); }
+            set { SetContentsText(value); }
+        }
+
+        private string GetContentsText()
+        {
+            using (var contents = GetContentsString()) {
+                return contents?.TextValue;
+            }
+        }
+
+        private void SetContentsText(string value)
+        {
+            using (var contents = PdfLiteralStringObject.CreateFromText(value)) {
+                SetContentsString(contents);
             }
         }
 

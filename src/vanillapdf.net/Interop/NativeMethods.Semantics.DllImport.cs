@@ -822,13 +822,13 @@ namespace vanillapdf.net.Interop
         public static extern UInt32 TextAnnotation_Release(IntPtr handle);
 
         [DllImport(LibraryName, CallingConvention = LibraryCallingConvention)]
+        public static extern UInt32 TextAnnotation_CreateFromDocument(PdfDocumentSafeHandle handle, out PdfTextAnnotationSafeHandle data);
+
+        [DllImport(LibraryName, CallingConvention = LibraryCallingConvention)]
         public static extern UInt32 TextAnnotation_Create(PdfRectangleSafeHandle rect, out PdfTextAnnotationSafeHandle data);
 
         [DllImport(LibraryName, CallingConvention = LibraryCallingConvention)]
         public static extern UInt32 TextAnnotation_CreateWithContents(PdfRectangleSafeHandle rect, PdfLiteralStringObjectSafeHandle contents, out PdfTextAnnotationSafeHandle data);
-
-        [DllImport(LibraryName, CallingConvention = LibraryCallingConvention)]
-        public static extern UInt32 TextAnnotation_CreateWithContentsString(PdfRectangleSafeHandle rect, PdfStringObjectSafeHandle contents, out PdfTextAnnotationSafeHandle data);
 
         [DllImport(LibraryName, CallingConvention = LibraryCallingConvention)]
         public static extern UInt32 TextAnnotation_GetAuthor(PdfTextAnnotationSafeHandle handle, out PdfStringObjectSafeHandle data);
@@ -917,10 +917,10 @@ namespace vanillapdf.net.Interop
         public static extern UInt32 FreeTextAnnotation_Release(IntPtr handle);
 
         [DllImport(LibraryName, CallingConvention = LibraryCallingConvention)]
-        public static extern UInt32 FreeTextAnnotation_Create(PdfRectangleSafeHandle rect, PdfLiteralStringObjectSafeHandle contents, PdfLiteralStringObjectSafeHandle defaultAppearance, out PdfFreeTextAnnotationSafeHandle data);
+        public static extern UInt32 FreeTextAnnotation_CreateFromDocument(PdfDocumentSafeHandle handle, out PdfFreeTextAnnotationSafeHandle data);
 
         [DllImport(LibraryName, CallingConvention = LibraryCallingConvention)]
-        public static extern UInt32 FreeTextAnnotation_CreateString(PdfRectangleSafeHandle rect, PdfStringObjectSafeHandle contents, PdfStringObjectSafeHandle defaultAppearance, out PdfFreeTextAnnotationSafeHandle data);
+        public static extern UInt32 FreeTextAnnotation_Create(PdfRectangleSafeHandle rect, PdfLiteralStringObjectSafeHandle contents, PdfLiteralStringObjectSafeHandle defaultAppearance, out PdfFreeTextAnnotationSafeHandle data);
 
         [DllImport(LibraryName, CallingConvention = LibraryCallingConvention)]
         public static extern UInt32 FreeTextAnnotation_GetDefaultAppearance(PdfFreeTextAnnotationSafeHandle handle, out PdfLiteralStringObjectSafeHandle data);
