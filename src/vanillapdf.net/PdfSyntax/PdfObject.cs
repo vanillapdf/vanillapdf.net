@@ -11,6 +11,10 @@ namespace vanillapdf.net.PdfSyntax
     /// </summary>
     public class PdfObject : IDisposable
     {
+        // Longest chain of indirect references followed before giving up on a malformed file.
+        // For comparison, MuPDF stops after 10 steps and iText after 31.
+        internal const int MaxReferenceChainLength = 32;
+
         private PdfObjectSafeHandle _objectHandle;
 
         /// <summary>
@@ -221,14 +225,18 @@ namespace vanillapdf.net.PdfSyntax
         /// Resolves indirect references and returns the resolved object.
         /// The caller must dispose the returned object.
         /// </summary>
+        /// <remarks>
+        /// Returns <paramref name="obj"/> itself if it is not an indirect reference.
+        /// Otherwise <paramref name="obj"/> is not disposed and still belongs to the caller.
+        /// </remarks>
+        /// <exception cref="PdfManagedException">Thrown if the chain of indirect references is too long.</exception>
         public static PdfObject Resolve(PdfObject obj)
         {
-            while (obj.GetObjectType() == PdfObjectType.IndirectReference) {
-                using (var reference = PdfIndirectReferenceObject.FromObject(obj)) {
-                    obj = reference.ReferencedObject;
-                }
+            if (obj.GetObjectType() != PdfObjectType.IndirectReference) {
+                return obj;
             }
-            return obj;
+
+            return ResolveOwned(GetReferencedObject(obj), MaxReferenceChainLength - 1);
         }
 
         /// <summary>
@@ -237,15 +245,37 @@ namespace vanillapdf.net.PdfSyntax
         /// </summary>
         private protected static PdfObject ResolveRaw(PdfObjectSafeHandle handle)
         {
-            var obj = new PdfObject(handle);
-            while (obj.GetObjectType() == PdfObjectType.IndirectReference) {
-                using (var reference = PdfIndirectReferenceObject.FromObject(obj)) {
-                    var resolved = reference.ReferencedObject;
-                    obj.Dispose();
-                    obj = resolved;
+            return ResolveOwned(new PdfObject(handle), MaxReferenceChainLength);
+        }
+
+        // Takes ownership of the object and disposes every reference it follows.
+        // The limit stops a reference cycle, which would otherwise never end.
+        internal static PdfObject ResolveOwned(PdfObject obj, int remainingReferences)
+        {
+            using (var current = new OwnershipGuard<PdfObject>(obj)) {
+                while (current.Value.GetObjectType() == PdfObjectType.IndirectReference) {
+                    if (remainingReferences == 0) {
+                        throw CreateReferenceChainException();
+                    }
+
+                    current.Reset(GetReferencedObject(current.Value));
+                    remainingReferences--;
                 }
+
+                return current.Release();
             }
-            return obj;
+        }
+
+        internal static PdfManagedException CreateReferenceChainException()
+        {
+            return new PdfManagedException($"Indirect reference chain exceeds {MaxReferenceChainLength} references, possibly a cycle.");
+        }
+
+        private static PdfObject GetReferencedObject(PdfObject obj)
+        {
+            using (var reference = PdfIndirectReferenceObject.FromObject(obj)) {
+                return reference.ReferencedObject;
+            }
         }
 
         /// <inheritdoc/>

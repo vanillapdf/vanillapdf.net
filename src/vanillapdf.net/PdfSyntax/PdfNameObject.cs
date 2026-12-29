@@ -135,9 +135,7 @@ namespace vanillapdf.net.PdfSyntax
             byte[] utf8Bytes = GetTextBytes(value);
 
             using (var buffer = PdfBuffer.CreateFromData(utf8Bytes)) {
-                var name = Create();
-                name.Value = buffer;
-                return name;
+                return Ownership.Configure(Create(), name => name.Value = buffer);
             }
         }
 
