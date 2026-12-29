@@ -85,7 +85,11 @@ namespace vanillapdf.net.PdfSyntax
 
         private KeyValuePair<PdfNameObject, PdfObject> GetCurrent()
         {
-            return new KeyValuePair<PdfNameObject, PdfObject>(GetKey(), GetValue());
+            using (var key = new OwnershipGuard<PdfNameObject>(GetKey())) {
+                // Release the key last, reading the value can throw
+                PdfObject value = GetValue();
+                return new KeyValuePair<PdfNameObject, PdfObject>(key.Release(), value);
+            }
         }
 
         object IEnumerator.Current => GetCurrent();

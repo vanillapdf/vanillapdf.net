@@ -115,6 +115,97 @@ namespace vanillapdf.net.nunit
 
         #endregion
 
+        #region Reference chain
+
+        [Test]
+        public void Resolve_ReferenceChain_ReturnsFinalObject()
+        {
+            using var reference = CreateReferenceChain(2, 42);
+
+            using var resolved = PdfObject.Resolve(reference);
+            AssertInteger(42, resolved);
+
+            // The object passed in still belongs to the caller
+            ClassicAssert.AreEqual(PdfObjectType.IndirectReference, reference.GetObjectType());
+            using var resolvedAgain = PdfObject.Resolve(reference);
+            AssertInteger(42, resolvedAgain);
+        }
+
+        [Test]
+        public void Resolve_DirectObject_ReturnsSameObject()
+        {
+            using var integer = PdfIntegerObject.Create();
+            ClassicAssert.AreSame(integer, PdfObject.Resolve(integer));
+        }
+
+        [Test]
+        public void Accessors_ResolveOnly_FollowReferenceChain()
+        {
+            using var reference = CreateReferenceChain(2, 42);
+            using var key = PdfNameObject.CreateFromDecodedString("Key");
+            using var dictionary = PdfDictionaryObject.Create();
+            dictionary.Insert(key, reference);
+            using var array = PdfArrayObject.Create();
+            array.Append(reference);
+
+            LibraryInstance.UpgradePolicy = UpgradePolicy.ResolveOnly;
+            using var found = dictionary.Find(key);
+            AssertInteger(42, found);
+            ClassicAssert.IsTrue(dictionary.TryFind(key, out var tryFound));
+            using (tryFound) {
+                AssertInteger(42, tryFound);
+            }
+
+            using var element = array.GetValue(0);
+            AssertInteger(42, element);
+        }
+
+        // Uses a small limit: native 2.4.0-alpha.3 needs seconds to follow a chain of 10 references,
+        // and overflows the stack on a reference cycle
+        [Test]
+        public void ResolveOwned_StopsAtLimit()
+        {
+            using var resolved = PdfObject.ResolveOwned(CreateReferenceChain(4, 42), 4);
+            AssertInteger(42, resolved);
+
+            Assert.Throws<PdfManagedException>(() => PdfObject.ResolveOwned(CreateReferenceChain(4, 42), 3));
+        }
+
+        // A chain of the given number of references that ends with an integer.
+        // All its objects except the returned reference are indirect objects of the file.
+        private PdfIndirectReferenceObject CreateReferenceChain(int length, Int64 value)
+        {
+            using var integer = PdfIntegerObject.Create();
+            integer.IntegerValue = value;
+            AddToFile(integer);
+
+            var reference = PdfIndirectReferenceObject.Create();
+            reference.ReferencedObject = integer;
+            for (int i = 1; i < length; ++i) {
+                using var inner = reference;
+                AddToFile(inner);
+                reference = PdfIndirectReferenceObject.Create();
+                reference.ReferencedObject = inner;
+            }
+
+            return reference;
+        }
+
+        private void AddToFile(PdfObject obj)
+        {
+            using var entry = _file.AllocateNewEntry();
+            entry.Reference = obj;
+        }
+
+        private static void AssertInteger(Int64 expected, PdfObject obj)
+        {
+            ClassicAssert.AreEqual(PdfObjectType.Integer, obj.GetObjectType());
+            using var integer = PdfIntegerObject.FromObject(obj);
+            ClassicAssert.AreEqual(expected, integer.IntegerValue);
+        }
+
+        #endregion
+
         #region Content instruction accessor
 
         [Test]
