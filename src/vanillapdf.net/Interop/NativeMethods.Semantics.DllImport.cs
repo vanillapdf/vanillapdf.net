@@ -760,6 +760,12 @@ namespace vanillapdf.net.Interop
         public static extern UInt32 Annotation_SetAppearanceState(PdfAnnotationSafeHandle handle, PdfNameObjectSafeHandle value);
 
         [DllImport(LibraryName, CallingConvention = LibraryCallingConvention)]
+        public static extern UInt32 Annotation_GetPage(PdfAnnotationSafeHandle handle, out PdfPageObjectSafeHandle data);
+
+        [DllImport(LibraryName, CallingConvention = LibraryCallingConvention)]
+        public static extern UInt32 Annotation_SetPage(PdfAnnotationSafeHandle handle, PdfPageObjectSafeHandle value);
+
+        [DllImport(LibraryName, CallingConvention = LibraryCallingConvention)]
         public static extern UInt32 Annotation_GetBaseObject(PdfAnnotationSafeHandle handle, out PdfDictionaryObjectSafeHandle data);
 
         #endregion
@@ -841,6 +847,18 @@ namespace vanillapdf.net.Interop
 
         [DllImport(LibraryName, CallingConvention = LibraryCallingConvention)]
         public static extern UInt32 TextAnnotation_SetCreationDate(PdfTextAnnotationSafeHandle handle, PdfDateSafeHandle value);
+
+        [DllImport(LibraryName, CallingConvention = LibraryCallingConvention)]
+        public static extern UInt32 TextAnnotation_GetState(PdfTextAnnotationSafeHandle handle, out PdfStringObjectSafeHandle data);
+
+        [DllImport(LibraryName, CallingConvention = LibraryCallingConvention)]
+        public static extern UInt32 TextAnnotation_SetState(PdfTextAnnotationSafeHandle handle, PdfStringObjectSafeHandle value);
+
+        [DllImport(LibraryName, CallingConvention = LibraryCallingConvention)]
+        public static extern UInt32 TextAnnotation_GetStateModel(PdfTextAnnotationSafeHandle handle, out PdfStringObjectSafeHandle data);
+
+        [DllImport(LibraryName, CallingConvention = LibraryCallingConvention)]
+        public static extern UInt32 TextAnnotation_SetStateModel(PdfTextAnnotationSafeHandle handle, PdfStringObjectSafeHandle value);
 
         [DllImport(LibraryName, CallingConvention = LibraryCallingConvention)]
         public static extern UInt32 TextAnnotation_ToBaseAnnotation(PdfTextAnnotationSafeHandle handle, out PdfAnnotationSafeHandle data);

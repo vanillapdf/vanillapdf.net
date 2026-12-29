@@ -144,6 +144,85 @@ namespace vanillapdf.net.PdfSemantics
             }
         }
 
+        /// <summary>
+        /// Get or set the state of the annotation (State entry).
+        /// Returns null if the annotation has no state.
+        /// </summary>
+        /// <remarks>
+        /// A text annotation that is a reply to another annotation (IRT entry) can carry a state
+        /// of the annotation it refers to. The state belongs to a <see cref="StateModel"/>, so set both:
+        /// <c>Marked</c> and <c>Unmarked</c> in the <c>Marked</c> model, <c>Accepted</c>, <c>Rejected</c>,
+        /// <c>Cancelled</c>, <c>Completed</c> and <c>None</c> in the <c>Review</c> model.
+        /// </remarks>
+        public PdfStringObject State
+        {
+            get { return GetState(); }
+            set { SetState(value); }
+        }
+
+        /// <summary>
+        /// Get or set the state model <see cref="State"/> belongs to (StateModel entry).
+        /// The PDF specification defines the models <c>Marked</c> and <c>Review</c>.
+        /// Returns null if the annotation has no state model.
+        /// </summary>
+        public PdfStringObject StateModel
+        {
+            get { return GetStateModel(); }
+            set { SetStateModel(value); }
+        }
+
+        private PdfStringObject GetState()
+        {
+            UInt32 result = NativeMethods.TextAnnotation_GetState(Handle, out var data);
+            if (result == PdfReturnValues.ERROR_OBJECT_MISSING) {
+                return null;
+            }
+
+            if (result != PdfReturnValues.ERROR_SUCCESS) {
+                throw PdfErrors.GetLastErrorException(result);
+            }
+
+            return new PdfStringObject(data);
+        }
+
+        private void SetState(PdfStringObject value)
+        {
+            if (value == null) {
+                throw new ArgumentNullException(nameof(value));
+            }
+
+            UInt32 result = NativeMethods.TextAnnotation_SetState(Handle, value.StringHandle);
+            if (result != PdfReturnValues.ERROR_SUCCESS) {
+                throw PdfErrors.GetLastErrorException(result);
+            }
+        }
+
+        private PdfStringObject GetStateModel()
+        {
+            UInt32 result = NativeMethods.TextAnnotation_GetStateModel(Handle, out var data);
+            if (result == PdfReturnValues.ERROR_OBJECT_MISSING) {
+                return null;
+            }
+
+            if (result != PdfReturnValues.ERROR_SUCCESS) {
+                throw PdfErrors.GetLastErrorException(result);
+            }
+
+            return new PdfStringObject(data);
+        }
+
+        private void SetStateModel(PdfStringObject value)
+        {
+            if (value == null) {
+                throw new ArgumentNullException(nameof(value));
+            }
+
+            UInt32 result = NativeMethods.TextAnnotation_SetStateModel(Handle, value.StringHandle);
+            if (result != PdfReturnValues.ERROR_SUCCESS) {
+                throw PdfErrors.GetLastErrorException(result);
+            }
+        }
+
         /// <inheritdoc/>
         public override void Dispose()
         {
