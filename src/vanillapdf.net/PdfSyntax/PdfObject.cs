@@ -13,7 +13,7 @@ namespace vanillapdf.net.PdfSyntax
     {
         // Longest chain of indirect references followed before giving up on a malformed file.
         // For comparison, MuPDF stops after 10 steps and iText after 31.
-        internal const int MaxReferenceChainLength = 32;
+        private const int MaxReferenceChainLength = 32;
 
         private PdfObjectSafeHandle _objectHandle;
 
@@ -255,7 +255,7 @@ namespace vanillapdf.net.PdfSyntax
             using (var current = new OwnershipGuard<PdfObject>(obj)) {
                 while (current.Value.GetObjectType() == PdfObjectType.IndirectReference) {
                     if (remainingReferences == 0) {
-                        throw CreateReferenceChainException();
+                        throw new PdfManagedException($"Indirect reference chain exceeds {MaxReferenceChainLength} references, possibly a cycle.");
                     }
 
                     current.Reset(GetReferencedObject(current.Value));
@@ -264,11 +264,6 @@ namespace vanillapdf.net.PdfSyntax
 
                 return current.Release();
             }
-        }
-
-        internal static PdfManagedException CreateReferenceChainException()
-        {
-            return new PdfManagedException($"Indirect reference chain exceeds {MaxReferenceChainLength} references, possibly a cycle.");
         }
 
         private static PdfObject GetReferencedObject(PdfObject obj)

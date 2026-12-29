@@ -43,23 +43,12 @@ namespace vanillapdf.net.PdfSyntax.Extensions
         /// <exception cref="PdfManagedException">Thrown if the object type is unknown or the chain of indirect references is too long.</exception>
         internal static PdfObject Upgrade(this PdfObject obj)
         {
-            return Upgrade(obj, PdfObject.MaxReferenceChainLength);
-        }
-
-        private static PdfObject Upgrade(PdfObject obj, int remainingReferences)
-        {
-            // Resolve indirect references. The resolved object is owned here, not by the caller,
-            // so release it once the typed wrapper holds its own handle. Recursion follows chains,
-            // and the cap bounds its depth, so a reference cycle cannot overflow the stack.
+            // The resolved object is owned here, not by the caller, so release it
+            // once the typed wrapper holds its own handle.
             var objectType = obj.GetObjectType();
             if (objectType == PdfObjectType.IndirectReference) {
-                if (remainingReferences == 0) {
-                    throw PdfObject.CreateReferenceChainException();
-                }
-
-                using (var reference = PdfIndirectReferenceObject.FromObject(obj))
-                using (var resolved = reference.ReferencedObject) {
-                    return Upgrade(resolved, remainingReferences - 1);
+                using (var resolved = PdfObject.Resolve(obj)) {
+                    return resolved.Upgrade();
                 }
             }
 
