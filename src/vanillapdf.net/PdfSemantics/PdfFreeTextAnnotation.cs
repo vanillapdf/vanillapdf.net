@@ -26,7 +26,7 @@ namespace vanillapdf.net.PdfSemantics
         /// <remarks>
         /// The new annotation carries an empty rectangle; set it with <see cref="PdfAnnotation.Rect"/>.
         /// A free text annotation requires a default appearance, set it with <see cref="DefaultAppearanceString"/>,
-        /// and the contents with <see cref="PdfAnnotation.ContentsString"/>.
+        /// and the contents with <see cref="PdfAnnotation.ContentsText"/>.
         /// Add it to a page through <see cref="PdfPageAnnotations"/>.
         /// </remarks>
         /// <param name="document">The document that owns the new annotation.</param>

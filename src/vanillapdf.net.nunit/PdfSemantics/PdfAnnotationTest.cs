@@ -39,14 +39,13 @@ namespace vanillapdf.net.nunit.PdfSemantics
 
             using (var page = document.GetPage(1))
             using (var annotation = PdfTextAnnotation.CreateFromDocument(document))
-            using (var rect = TestExtensions.CreateRectangle(10, 20, 110, 120))
-            using (var contents = PdfLiteralStringObject.CreateFromDecodedString("Test note")) {
+            using (var rect = TestExtensions.CreateRectangle(10, 20, 110, 120)) {
                 ClassicAssert.AreEqual(PdfAnnotationType.Text, annotation.GetAnnotationType());
                 using var dictionary = annotation.BaseObject;
                 ClassicAssert.IsTrue(dictionary.IsIndirect);
 
                 annotation.Rect = rect;
-                annotation.ContentsString = contents;
+                annotation.ContentsText = "Test note";
                 page.AddAnnotation(annotation);
             }
 
@@ -59,8 +58,7 @@ namespace vanillapdf.net.nunit.PdfSemantics
             ClassicAssert.IsTrue(saved.Is<PdfTextAnnotation>());
             using var savedRect = saved.Rect;
             ClassicAssert.AreEqual(110, savedRect.UpperRightXReal);
-            using var savedContents = saved.ContentsString;
-            ClassicAssert.AreEqual("Test note", savedContents.Value.StringData);
+            ClassicAssert.AreEqual("Test note", saved.ContentsText);
         }
 
         [Test]
@@ -321,6 +319,47 @@ namespace vanillapdf.net.nunit.PdfSemantics
             using var annotation = PdfTextAnnotation.Create(rect);
 
             ClassicAssert.IsNull(annotation.ContentsString);
+            ClassicAssert.IsNull(annotation.ContentsText);
+        }
+
+        [TestCase("")]
+        [TestCase("Plain note")]
+        [TestCase("Caf\u00E9 \u20AC")]
+        [TestCase("P\u0159\u00EDli\u0161 \u017Elu\u0165ou\u010Dk\u00FD")]
+        [TestCase("\u65E5\u672C\u8A9E \U0001F600")]
+        public void TestAnnotationContentsText(string text)
+        {
+            using var rect = PdfRectangle.Create();
+            using var annotation = PdfTextAnnotation.Create(rect);
+            annotation.ContentsText = text;
+            ClassicAssert.AreEqual(text, annotation.ContentsText);
+
+            // Both properties read the same entry
+            using var contents = annotation.ContentsString;
+            ClassicAssert.AreEqual(PdfStringType.Literal, contents.GetStringType());
+            ClassicAssert.AreEqual(text, contents.TextValue);
+        }
+
+        [Test]
+        public void TestAnnotationContentsTextReadsHexadecimalString()
+        {
+            using var rect = PdfRectangle.Create();
+            using var annotation = PdfTextAnnotation.Create(rect);
+            using var contents = PdfHexadecimalStringObject.CreateFromText("\u017Elu\u0165ou\u010Dk\u00FD");
+            annotation.ContentsString = contents;
+
+            ClassicAssert.AreEqual("\u017Elu\u0165ou\u010Dk\u00FD", annotation.ContentsText);
+        }
+
+        [Test]
+        public void TestAnnotationContentsTextRejectsNull()
+        {
+            using var rect = PdfRectangle.Create();
+            using var annotation = PdfTextAnnotation.Create(rect);
+            annotation.ContentsText = "Kept";
+
+            Assert.Throws<ArgumentNullException>(() => annotation.ContentsText = null);
+            ClassicAssert.AreEqual("Kept", annotation.ContentsText);
         }
 
         [Test]
