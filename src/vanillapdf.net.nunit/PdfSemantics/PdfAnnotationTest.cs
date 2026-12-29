@@ -68,6 +68,59 @@ namespace vanillapdf.net.nunit.PdfSemantics
         }
 
         [Test]
+        public void TestTextAnnotationPageAndStateRoundTrip()
+        {
+            using var file = PdfFile.Open(Path.Combine("Resources", GranizoPdf));
+            file.Initialize();
+            using var document = PdfDocument.OpenFile(file);
+
+            using (var page = document.GetPage(2))
+            using (var rect = TestExtensions.CreateRectangle(10, 20, 110, 120))
+            using (var annotation = PdfTextAnnotation.Create(rect))
+            using (var model = PdfLiteralStringObject.CreateFromDecodedString("Review"))
+            using (var state = PdfHexadecimalStringObject.CreateFromDecodedString("Accepted")) {
+                ClassicAssert.IsNull(annotation.Page);
+                ClassicAssert.IsNull(annotation.State);
+                ClassicAssert.IsNull(annotation.StateModel);
+
+                annotation.Page = page;
+                annotation.StateModel = model;
+                annotation.State = state;
+                page.AddAnnotation(annotation);
+            }
+
+            using var stream = document.SaveToMemory();
+            using var savedFile = stream.OpenInitialized();
+            using var savedDocument = PdfDocument.OpenFile(savedFile);
+            using var savedPage = savedDocument.GetPage(2);
+            using var annotations = savedPage.GetAnnotations();
+            using var saved = annotations[annotations.Count - 1];
+
+            using var annotationPage = saved.Page;
+            using var annotationPageObject = annotationPage.BaseObject;
+            using var savedCatalog = savedDocument.GetCatalog();
+            using var savedPages = savedCatalog.GetPages();
+            ClassicAssert.AreEqual(2, savedPages.FindPageIndex(annotationPageObject));
+
+            using var text = saved.As<PdfTextAnnotation>();
+            using var savedModel = text.StateModel;
+            ClassicAssert.AreEqual("Review", savedModel.Value.StringData);
+            using var savedState = text.State;
+            ClassicAssert.AreEqual("Accepted", savedState.Value.StringData);
+        }
+
+        [Test]
+        public void TestTextAnnotationPageAndStateRejectNull()
+        {
+            using var rect = PdfRectangle.Create();
+            using var annotation = PdfTextAnnotation.Create(rect);
+
+            Assert.Throws<ArgumentNullException>(() => annotation.Page = null);
+            Assert.Throws<ArgumentNullException>(() => annotation.State = null);
+            Assert.Throws<ArgumentNullException>(() => annotation.StateModel = null);
+        }
+
+        [Test]
         public void TestTextAnnotationStability()
         {
             using var rect = PdfRectangle.Create();

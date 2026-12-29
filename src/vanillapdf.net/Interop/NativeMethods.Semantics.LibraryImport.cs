@@ -755,6 +755,12 @@ namespace vanillapdf.net.Interop
         public static partial UInt32 Annotation_SetAppearanceState(PdfAnnotationSafeHandle handle, PdfNameObjectSafeHandle value);
 
         [LibraryImport(LibraryName)]
+        public static partial UInt32 Annotation_GetPage(PdfAnnotationSafeHandle handle, out PdfPageObjectSafeHandle data);
+
+        [LibraryImport(LibraryName)]
+        public static partial UInt32 Annotation_SetPage(PdfAnnotationSafeHandle handle, PdfPageObjectSafeHandle value);
+
+        [LibraryImport(LibraryName)]
         public static partial UInt32 Annotation_GetBaseObject(PdfAnnotationSafeHandle handle, out PdfDictionaryObjectSafeHandle data);
 
         #endregion
@@ -836,6 +842,18 @@ namespace vanillapdf.net.Interop
 
         [LibraryImport(LibraryName)]
         public static partial UInt32 TextAnnotation_SetCreationDate(PdfTextAnnotationSafeHandle handle, PdfDateSafeHandle value);
+
+        [LibraryImport(LibraryName)]
+        public static partial UInt32 TextAnnotation_GetState(PdfTextAnnotationSafeHandle handle, out PdfStringObjectSafeHandle data);
+
+        [LibraryImport(LibraryName)]
+        public static partial UInt32 TextAnnotation_SetState(PdfTextAnnotationSafeHandle handle, PdfStringObjectSafeHandle value);
+
+        [LibraryImport(LibraryName)]
+        public static partial UInt32 TextAnnotation_GetStateModel(PdfTextAnnotationSafeHandle handle, out PdfStringObjectSafeHandle data);
+
+        [LibraryImport(LibraryName)]
+        public static partial UInt32 TextAnnotation_SetStateModel(PdfTextAnnotationSafeHandle handle, PdfStringObjectSafeHandle value);
 
         [LibraryImport(LibraryName)]
         [SuppressGCTransition]
