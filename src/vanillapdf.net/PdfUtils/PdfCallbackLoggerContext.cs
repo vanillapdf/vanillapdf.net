@@ -1,21 +1,28 @@
 ﻿using System;
 using System.Runtime.InteropServices;
+using System.Threading;
 
 namespace vanillapdf.net.PdfUtils
 {
     /// <summary>
     /// 
     /// </summary>
+    /// <remarks>
+    /// The context stays in memory until <see cref="Dispose"/> is called; the garbage collector
+    /// does not release it. Dispose it only after <see cref="PdfLogging.Shutdown"/>.
+    /// </remarks>
     public abstract class PdfCallbackLoggerContext : IDisposable
     {
-        internal GCHandle Handle { get; }
+        // A field and not a property: GCHandle is a struct, and Free has to clear this value, not a copy
+        private GCHandle _handle;
+        private int _disposed;
 
         /// <summary>
         /// Allocates a new handle to be used as a callback parameter
         /// </summary>
         public PdfCallbackLoggerContext()
         {
-            Handle = GCHandle.Alloc(this);
+            _handle = GCHandle.Alloc(this);
         }
 
         /// <summary>
@@ -31,27 +38,25 @@ namespace vanillapdf.net.PdfUtils
         public abstract void SinkFlush();
 
         /// <summary>
-        /// Release all managed and unmanaged resources
+        /// Release the context. Calling it again has no effect.
         /// </summary>
         public void Dispose()
         {
-            ReleaseUnmanagedResources();
+            if (Interlocked.Exchange(ref _disposed, 1) == 0) {
+                _handle.Free();
+            }
+
             GC.SuppressFinalize(this);
         }
 
-        private void ReleaseUnmanagedResources()
+        // Pointer passed to native code as the user data of the callbacks
+        internal IntPtr GetUserData()
         {
-            if (Handle.IsAllocated) {
-                Handle.Free();
+            if (Volatile.Read(ref _disposed) != 0) {
+                throw new ObjectDisposedException(GetType().Name);
             }
-        }
 
-        /// <summary>
-        /// Finalizer of the class, ensures the proper release of resources
-        /// </summary>
-        ~PdfCallbackLoggerContext()
-        {
-            ReleaseUnmanagedResources();
+            return GCHandle.ToIntPtr(_handle);
         }
     }
 }
