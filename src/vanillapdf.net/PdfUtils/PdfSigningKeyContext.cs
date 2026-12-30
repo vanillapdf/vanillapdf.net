@@ -1,22 +1,29 @@
 ﻿using System;
 using System.Runtime.InteropServices;
+using System.Threading;
 
 namespace vanillapdf.net.PdfUtils
 {
     /// <summary>
     /// Signing key context is used for transferring user data through Signature process
     /// </summary>
+    /// <remarks>
+    /// The context stays in memory until <see cref="Dispose"/> is called; the garbage collector
+    /// does not release it. Dispose it only after the last signing with a key created from it.
+    /// </remarks>
     public abstract class PdfSigningKeyContext : IDisposable
     {
+        // A field and not a property: GCHandle is a struct, and Free has to clear this value, not a copy
+        private GCHandle _handle;
+        private int _disposed;
+
         /// <summary>
         /// Allocates a new handle to be used as a callback parameter
         /// </summary>
         public PdfSigningKeyContext()
         {
-            Handle = GCHandle.Alloc(this);
+            _handle = GCHandle.Alloc(this);
         }
-
-        internal GCHandle Handle { get; }
 
         /// <summary>
         /// This function is called to seed and initialize signing engine
@@ -44,32 +51,26 @@ namespace vanillapdf.net.PdfUtils
         /// </summary>
         public abstract UInt32 Cleanup();
 
-        private void ReleaseUnmanagedResources()
-        {
-            if (Handle.IsAllocated) {
-                Handle.Free();
-            }
-        }
-
-        /// <inheritdoc/>
+        /// <summary>
+        /// Release the context. Calling it again has no effect.
+        /// </summary>
         public void Dispose()
         {
-            ReleaseUnmanagedResources();
+            if (Interlocked.Exchange(ref _disposed, 1) == 0) {
+                _handle.Free();
+            }
+
             GC.SuppressFinalize(this);
         }
 
-        /// <summary>
-        /// Destructor for <c>PdfSigningKeyContext</c>.
-        /// Ensures that any unmanaged resources associated with the signing key are released.
-        /// </summary>
-        /// <remarks>
-        /// Calls <see cref="ReleaseUnmanagedResources"/> to free native handles,
-        /// clear sensitive key data from memory, and close any underlying streams
-        /// before the object is destroyed.
-        /// </remarks>
-        ~PdfSigningKeyContext()
+        // Pointer passed to native code as the user data of the callbacks
+        internal IntPtr GetUserData()
         {
-            ReleaseUnmanagedResources();
+            if (Volatile.Read(ref _disposed) != 0) {
+                throw new ObjectDisposedException(GetType().Name);
+            }
+
+            return GCHandle.ToIntPtr(_handle);
         }
     }
 }
