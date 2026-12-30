@@ -58,11 +58,16 @@ namespace vanillapdf.net.PdfSyntax
                 GCHandle handle = GCHandle.FromIntPtr(userdata);
                 PdfFileWriterObserverContext context = (handle.Target as PdfFileWriterObserverContext);
 
-                PdfInputOutputStreamSafeHandle streamSafeHandle = new PdfInputOutputStreamSafeHandle();
-                streamSafeHandle.DangerousSetHandle(data);
+                using (PdfInputOutputStreamSafeHandle streamSafeHandle = new PdfInputOutputStreamSafeHandle()) {
+                    bool success = false;
 
-                using (var wrapper = new PdfInputOutputStream(streamSafeHandle)) {
-                    return context.OnInitializing(wrapper);
+                    // Native code owns the stream; the extra reference keeps Dispose from releasing it
+                    streamSafeHandle.DangerousSetHandle(data);
+                    streamSafeHandle.DangerousAddRef(ref success);
+
+                    using (var wrapper = new PdfInputOutputStream(streamSafeHandle)) {
+                        return context.OnInitializing(wrapper);
+                    }
                 }
             }
             catch {
@@ -76,11 +81,16 @@ namespace vanillapdf.net.PdfSyntax
                 GCHandle handle = GCHandle.FromIntPtr(userdata);
                 PdfFileWriterObserverContext context = (handle.Target as PdfFileWriterObserverContext);
 
-                PdfInputOutputStreamSafeHandle streamSafeHandle = new PdfInputOutputStreamSafeHandle();
-                streamSafeHandle.DangerousSetHandle(data);
+                using (PdfInputOutputStreamSafeHandle streamSafeHandle = new PdfInputOutputStreamSafeHandle()) {
+                    bool success = false;
 
-                using (var wrapper = new PdfInputOutputStream(streamSafeHandle)) {
-                    return context.OnFinalizing(wrapper);
+                    // Native code owns the stream; the extra reference keeps Dispose from releasing it
+                    streamSafeHandle.DangerousSetHandle(data);
+                    streamSafeHandle.DangerousAddRef(ref success);
+
+                    using (var wrapper = new PdfInputOutputStream(streamSafeHandle)) {
+                        return context.OnFinalizing(wrapper);
+                    }
                 }
             }
             catch {

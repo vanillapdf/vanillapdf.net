@@ -1,6 +1,8 @@
 using NUnit.Framework;
 using NUnit.Framework.Legacy;
 using System;
+using System.IO;
+using vanillapdf.net.PdfSemantics;
 using vanillapdf.net.PdfSyntax;
 using vanillapdf.net.PdfUtils;
 
@@ -11,6 +13,9 @@ namespace vanillapdf.net.nunit.PdfSyntax
     {
         public class PdfCustomFileWriterObserverContext : PdfFileWriterObserverContext
         {
+            public int InitializingCount { get; private set; }
+            public int FinalizingCount { get; private set; }
+
             public override uint OnAfterEntryOffsetRecalculation(PdfXrefEntry data)
             {
                 return PdfReturnValues.ERROR_SUCCESS;
@@ -53,11 +58,13 @@ namespace vanillapdf.net.nunit.PdfSyntax
 
             public override uint OnFinalizing(PdfInputOutputStream data)
             {
+                FinalizingCount++;
                 return PdfReturnValues.ERROR_SUCCESS;
             }
 
             public override uint OnInitializing(PdfInputOutputStream data)
             {
+                InitializingCount++;
                 return PdfReturnValues.ERROR_SUCCESS;
             }
         }
@@ -68,6 +75,36 @@ namespace vanillapdf.net.nunit.PdfSyntax
             foreach (var sourcePath in OneTimeSetup.TEST_DOCUMENTS) {
                 TestWriteInternal(sourcePath);
             }
+        }
+
+        [TestCase(false)]
+        [TestCase(true)]
+        public void TestObserverDoesNotReleaseDestinationStream(bool incremental)
+        {
+            using var context = new PdfCustomFileWriterObserverContext();
+            using var observer = PdfFileWriterObserver.CreateCustom(context);
+            using var writer = PdfFileWriter.Create();
+            writer.Subscribe(observer);
+
+            using var source = PdfFile.Open(Path.Combine("Resources", "minimalist.pdf"));
+            source.Initialize();
+            using var stream = PdfInputOutputStream.CreateFromMemory();
+            using (var destination = PdfFile.CreateStream(stream, "destination")) {
+                if (incremental) {
+                    writer.WriteIncremental(source, destination);
+                } else {
+                    writer.Write(source, destination);
+                }
+            }
+
+            ClassicAssert.AreEqual(1, context.InitializingCount);
+            ClassicAssert.AreEqual(1, context.FinalizingCount);
+
+            // The stream is still usable after the callbacks and the destination file released it
+            using var written = stream.OpenInitialized();
+            using var document = PdfDocument.OpenFile(written);
+            using var catalog = document.GetCatalog();
+            ClassicAssert.IsNotNull(catalog);
         }
 
         [Test]
