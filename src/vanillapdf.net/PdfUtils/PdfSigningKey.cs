@@ -29,7 +29,7 @@ namespace vanillapdf.net.PdfUtils
                 Marshal.GetFunctionPointerForDelegate(updateDelgate),
                 Marshal.GetFunctionPointerForDelegate(finalDelgate),
                 Marshal.GetFunctionPointerForDelegate(cleanupDelgate),
-                GCHandle.ToIntPtr(context.Handle),
+                context.GetUserData(),
                 out var data);
             if (result != PdfReturnValues.ERROR_SUCCESS) {
                 throw PdfErrors.GetLastErrorException(result);

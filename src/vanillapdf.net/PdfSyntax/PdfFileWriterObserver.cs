@@ -36,7 +36,7 @@ namespace vanillapdf.net.PdfSyntax
                 Marshal.GetFunctionPointerForDelegate(onAfterEntryOffsetRecalculationDelgate),
                 Marshal.GetFunctionPointerForDelegate(onBeforeOutputFlushDelegate),
                 Marshal.GetFunctionPointerForDelegate(onAfterOutputFlushDelegate),
-                GCHandle.ToIntPtr(context.Handle), out var data);
+                context.GetUserData(), out var data);
 
             if (result != PdfReturnValues.ERROR_SUCCESS) {
                 throw PdfErrors.GetLastErrorException(result);

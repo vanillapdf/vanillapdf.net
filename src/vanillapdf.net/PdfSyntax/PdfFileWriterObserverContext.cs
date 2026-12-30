@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Runtime.InteropServices;
+using System.Threading;
 using vanillapdf.net.PdfUtils;
 
 namespace vanillapdf.net.PdfSyntax
@@ -7,17 +8,23 @@ namespace vanillapdf.net.PdfSyntax
     /// <summary>
     /// File writer observer context is used for transferring user data through file serialization process
     /// </summary>
+    /// <remarks>
+    /// The context stays in memory until <see cref="Dispose"/> is called; the garbage collector
+    /// does not release it. Dispose it only after the last write with an observer created from it.
+    /// </remarks>
     public abstract class PdfFileWriterObserverContext : IDisposable
     {
+        // A field and not a property: GCHandle is a struct, and Free has to clear this value, not a copy
+        private GCHandle _handle;
+        private int _disposed;
+
         /// <summary>
         /// Allocates a new handle to be used as a callback parameter
         /// </summary>
         public PdfFileWriterObserverContext()
         {
-            Handle = GCHandle.Alloc(this);
+            _handle = GCHandle.Alloc(this);
         }
-
-        internal GCHandle Handle { get; }
 
         /// <summary>
         /// Callback function is used to initialize necessary user-specific data
@@ -89,33 +96,26 @@ namespace vanillapdf.net.PdfSyntax
         /// <returns>PdfReturnValues.ERROR_SUCCESS on success, other value means error and the file serialization will be terminated</returns>
         public abstract UInt32 OnAfterOutputFlush(PdfInputOutputStream data);
 
-        private void ReleaseUnmanagedResources()
-        {
-            if (Handle.IsAllocated) {
-                Handle.Free();
-            }
-        }
-
         /// <summary>
-        /// Release all managed and unmanaged resources
+        /// Release the context. Calling it again has no effect.
         /// </summary>
         public void Dispose()
         {
-            ReleaseUnmanagedResources();
+            if (Interlocked.Exchange(ref _disposed, 1) == 0) {
+                _handle.Free();
+            }
+
             GC.SuppressFinalize(this);
         }
 
-        /// <summary>
-        /// Destructor for <c>PdfFileWriterObserverContext</c>.
-        /// Ensures that all unmanaged resources held by this context are properly released.
-        /// </summary>
-        /// <remarks>
-        /// Invokes <see cref="ReleaseUnmanagedResources"/> to clean up native handles,
-        /// memory allocations, or file streams before the object is reclaimed.
-        /// </remarks>
-        ~PdfFileWriterObserverContext()
+        // Pointer passed to native code as the user data of the callbacks
+        internal IntPtr GetUserData()
         {
-            ReleaseUnmanagedResources();
+            if (Volatile.Read(ref _disposed) != 0) {
+                throw new ObjectDisposedException(GetType().Name);
+            }
+
+            return GCHandle.ToIntPtr(_handle);
         }
     }
 }

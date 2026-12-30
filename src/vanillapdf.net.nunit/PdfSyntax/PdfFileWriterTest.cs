@@ -71,6 +71,16 @@ namespace vanillapdf.net.nunit.PdfSyntax
         }
 
         [Test]
+        public void TestDisposeContextTwice()
+        {
+            var context = new PdfCustomFileWriterObserverContext();
+            context.DisposeConcurrently();
+            context.AssertDisposeKeepsOtherHandles();
+
+            Assert.Throws<ObjectDisposedException>(() => PdfFileWriterObserver.CreateCustom(context));
+        }
+
+        [Test]
         public void TestLicensing()
         {
             try {
