@@ -30,7 +30,7 @@ namespace vanillapdf.net.PdfContents.Extensions
         }
 
         /// <summary>
-        /// Upgrades to the most derived operation type (Generic, TextShow, TextShowArray, TextFont).
+        /// Upgrades to the most derived operation type (Generic, TextShow, TextShowArray, TextFont, BeginText, EndText).
         /// </summary>
         internal static PdfContentOperation Upgrade(this PdfContentOperation operation)
         {
@@ -44,6 +44,10 @@ namespace vanillapdf.net.PdfContents.Extensions
                     return PdfContentOperationTextShowArray.FromContentOperation(operation);
                 case PdfContentOperationType.TextFont:
                     return PdfContentOperationTextFont.FromContentOperation(operation);
+                case PdfContentOperationType.BeginText:
+                    return PdfContentOperationBeginText.FromContentOperation(operation);
+                case PdfContentOperationType.EndText:
+                    return PdfContentOperationEndText.FromContentOperation(operation);
                 default:
                     throw new vanillapdf.net.Utils.PdfManagedException($"Cannot upgrade operation with unknown type: {operationType}");
             }

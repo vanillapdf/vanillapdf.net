@@ -212,6 +212,54 @@ namespace vanillapdf.net.Utils
         }
     }
 
+    internal sealed class PdfContentOperationBeginTextSafeHandle : PdfSafeHandle
+    {
+        protected override bool ReleaseHandle() => NativeMethods.ContentOperationBeginText_Release(handle) == PdfReturnValues.ERROR_SUCCESS;
+
+        // The conversions are trivial native functions, which do not set the last error
+        public static implicit operator PdfContentOperationSafeHandle(PdfContentOperationBeginTextSafeHandle handle)
+        {
+            UInt32 result = NativeMethods.ContentOperationBeginText_ToContentOperation(handle, out PdfContentOperationSafeHandle data);
+            if (result != PdfReturnValues.ERROR_SUCCESS) {
+                throw PdfErrors.GetErrorException(result);
+            }
+            return data;
+        }
+
+        public static implicit operator PdfContentOperationBeginTextSafeHandle(PdfContentOperationSafeHandle handle)
+        {
+            UInt32 result = NativeMethods.ContentOperationBeginText_FromContentOperation(handle, out PdfContentOperationBeginTextSafeHandle data);
+            if (result != PdfReturnValues.ERROR_SUCCESS) {
+                throw PdfErrors.GetErrorException(result);
+            }
+            return data;
+        }
+    }
+
+    internal sealed class PdfContentOperationEndTextSafeHandle : PdfSafeHandle
+    {
+        protected override bool ReleaseHandle() => NativeMethods.ContentOperationEndText_Release(handle) == PdfReturnValues.ERROR_SUCCESS;
+
+        // The conversions are trivial native functions, which do not set the last error
+        public static implicit operator PdfContentOperationSafeHandle(PdfContentOperationEndTextSafeHandle handle)
+        {
+            UInt32 result = NativeMethods.ContentOperationEndText_ToContentOperation(handle, out PdfContentOperationSafeHandle data);
+            if (result != PdfReturnValues.ERROR_SUCCESS) {
+                throw PdfErrors.GetErrorException(result);
+            }
+            return data;
+        }
+
+        public static implicit operator PdfContentOperationEndTextSafeHandle(PdfContentOperationSafeHandle handle)
+        {
+            UInt32 result = NativeMethods.ContentOperationEndText_FromContentOperation(handle, out PdfContentOperationEndTextSafeHandle data);
+            if (result != PdfReturnValues.ERROR_SUCCESS) {
+                throw PdfErrors.GetErrorException(result);
+            }
+            return data;
+        }
+    }
+
     internal sealed class PdfContentParserSafeHandle : PdfSafeHandle
     {
         protected override bool ReleaseHandle() => NativeMethods.ContentParser_Release(handle) == PdfReturnValues.ERROR_SUCCESS;
