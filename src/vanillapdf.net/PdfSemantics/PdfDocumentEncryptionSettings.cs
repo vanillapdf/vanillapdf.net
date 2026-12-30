@@ -56,6 +56,10 @@ namespace vanillapdf.net.PdfSemantics
         /// <summary>
         /// Owner password to be used for document encryption
         /// </summary>
+        /// <remarks>
+        /// The owner password gives full access to the document. When it is empty, the user password is also
+        /// the owner password, so the user access permissions do not restrict anyone.
+        /// </remarks>
         public PdfBuffer OwnerPassword
         {
             get { return GetOwnerPassword(); }
