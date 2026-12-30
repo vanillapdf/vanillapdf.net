@@ -36,7 +36,7 @@ namespace vanillapdf.net.PdfUtils
             UInt32 result = NativeMethods.Logging_SetCallbackLogger(
                 Marshal.GetFunctionPointerForDelegate(onSinkLogDelegate),
                 Marshal.GetFunctionPointerForDelegate(onSinkFlushDelegate),
-                GCHandle.ToIntPtr(context.Handle));
+                context.GetUserData());
             if (result != PdfReturnValues.ERROR_SUCCESS) {
                 throw PdfErrors.GetLastErrorException();
             }

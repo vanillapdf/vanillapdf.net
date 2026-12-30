@@ -33,6 +33,16 @@ namespace vanillapdf.net.nunit.PdfUtils
         }
 
         [Test]
+        public void TestDisposeContextTwice()
+        {
+            var context = new PdfCustomSigningContext();
+            context.DisposeConcurrently();
+            context.AssertDisposeKeepsOtherHandles();
+
+            Assert.Throws<ObjectDisposedException>(() => PdfSigningKey.CreateCustom(context));
+        }
+
+        [Test]
         public void TestLicensing()
         {
             try {
